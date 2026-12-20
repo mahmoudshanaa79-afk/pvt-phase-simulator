@@ -6,6 +6,8 @@ import csv
 import json
 from pathlib import Path
 
+from pvt_phase_simulator.experimental_validation import REQUIRED_SYSTEMS
+
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = " ".join(
     (ROOT / "docs/SECOND_SOURCE_PLAN.md").read_text(encoding="utf-8").split()
@@ -36,8 +38,13 @@ def test_the_ch4_c3_numbers() -> None:
 def test_the_real_file_reproduction_equals_the_record() -> None:
     """The desktop's run on the real May (2015) file gives the record's metrics."""
 
+    # That run read the CH4+C2 and CH4+C3 file; the butanes have their own file.
     with RECORD.open(encoding="utf-8", newline="") as stream:
-        rows = list(csv.DictReader(stream))
+        rows = [
+            row
+            for row in csv.DictReader(stream)
+            if row["system_id"] in REQUIRED_SYSTEMS
+        ]
     assert len(rows) == 40
     for direction in ("bubble", "dew"):
         converged = [row for row in rows if row[f"{direction}_status"] == "converged"]

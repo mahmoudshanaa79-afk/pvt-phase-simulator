@@ -57,7 +57,9 @@ recomputed from the engine by the tests.
   dependencies on every push.
 - Experimental bubble pressures (record regenerated after P7 and P8):
   - CH4+C2: 1.02 % AARD, 17 of 17 states;
-  - CH4+C3: 1.01 % AARD, 23 of 23 states.
+  - CH4+C3: 1.01 % AARD, 23 of 23 states;
+  - CH4+iC4: 3.42 % AARD, 17 of 17 states (validation only);
+  - CH4+nC4: 3.55 % AARD, 19 of 19 states (validation only).
 - Certified critical point of 50/50 methane/propane: 321.58 K, 8.534 MPa.
 - [Dew investigation](DEW_INVESTIGATION.md): the large CH4+C3 dew-pressure
   error comes mostly from an ill-posed question and from hidden second roots,
@@ -88,7 +90,7 @@ recomputed from the engine by the tests.
 
 | Item | Where | Effect |
 |---|---|---|
-| Butane Table 5 values | `docs/BUTANES_ADMISSION_PLAN.md` and the draft butanes PR | Admits isobutane and n-butane (validation only) |
+| Butanes: merge | Draft PR 47, `docs/EXPERIMENTAL_VALIDATION.md` section E | Isobutane and n-butane are admitted on the branch for validation only, with Table 5 values. The owner reviews the accuracy before the merge. |
 | P10 (b): turn off the app envelope's global fallback | `docs/ENGINE_CHANGE_PROPOSALS.md`, `docs/investigations/p10_survey.md` | Survey of 16 cases (15 Nov): identical envelope points and termination reasons on all 32 branches; the fallback never rescued a step; 20.7 % less envelope time. Recommended: approve as a one-line app setting change. |
 | Release v1.9.0 | Draft release PR 72 (its release notes are in that PR) | P12 (b) note, P10 survey, second-source attempt, adapters mutation testing; not tagged |
 | Faculty review | review brief (private artifact) | Six scientific questions for a reviewer |
@@ -99,8 +101,8 @@ recomputed from the engine by the tests.
 - Volume translation in the solvers or in exports. The optional Péneloux table
   on Overview is display-only and fitted to pure saturated liquids, so liquid
   densities of mixtures are still not quantitative.
-- Components beyond C1–C3 (butanes waiting for verified constants; CO2 and N2
-  not started).
+- Components beyond C1–C3 in the app (the butanes are in the engine and the
+  validation record only; CO2 and N2 not started).
 - Fitted kij as a default: kij is optional and user-supplied, never applied
   silently.
 - More than one experimental source.
@@ -114,8 +116,9 @@ recomputed from the engine by the tests.
 3. **Owner:** decide P10 (b), using `docs/investigations/p10_survey.md`. The
    survey supports it; adopting it is a one-line app setting change plus a
    test.
-4. Supply the six Yang & Richter (2025) Table 5 values and finish the butanes
-   draft PR 47 (validation only); its description lists the owner's steps.
+4. **Owner:** review the butane accuracy and approve or decline merging PR 47
+   (validation only). After that, plan step 6 (rerun the kij and dew studies
+   with the final constants) and step 5 (a) (the butanes in the app).
 5. **Desktop:** follow the "Next attempt" checklist in
    `docs/SECOND_SOURCE_PLAN.md` (ThermoML search API, the archive page, the
    2026 Int. J. Thermophys. paper's supplementary data), then run
@@ -128,6 +131,25 @@ recomputed from the engine by the tests.
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-20, desktop (butanes admitted on the draft branch, not merged):**
+  - Done: the six Table 5 values were read from the open-access article, shown
+    to the owner and entered with approval; `tools/admit_butanes.py` ran in
+    final mode. CH4+C2 and CH4+C3 rows and the golden master are
+    byte-identical. Bubble: CH4+iC4 3.42 % AARD (17 of 17), CH4+nC4 3.55 %
+    (19 of 19), mostly outside the measurement uncertainty. Dew: 0 of 36
+    unique. New tests recompute every quoted butane number, and a separate
+    Peng–Robinson solver that imports nothing from the engine reproduces all
+    76 bubble pressures. The Validation page says the butanes are
+    validation only.
+  - Known on this computer, also on unmodified `master`:
+    `test_the_proposal_table_matches_the_reproducer` fails because two starts
+    tie and rounding decides which is named (0.65 here, 0.6 in the table). The
+    test was not changed.
+  - Open PRs: 47 (butanes, draft, owner review) and 72 (v1.9.0 draft, awaiting
+    the owner).
+  - Next: the owner reviews the butane accuracy and decides the merge; then
+    plan step 6 (kij and dew studies with the final constants).
 
 - **2026-12-20, desktop (butanes draft brought up to date):**
   - Done: merged `master` into the butanes draft (PR 47). The only conflict

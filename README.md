@@ -94,6 +94,8 @@ at kij = 0:
 |---|---|---|
 | methane + ethane | 1.02 % AARD, 17 of 17 states | 8 of 17 states |
 | methane + propane | 1.01 % AARD, 23 of 23 states | 1 of 23 states |
+| methane + isobutane | 3.42 % AARD, 17 of 17 states | 0 of 17 states |
+| methane + n-butane | 3.55 % AARD, 19 of 19 states | 0 of 19 states |
 
 Most dew failures are not solver crashes. At those states PR itself has two
 dew pressures, and the engine reports *inconclusive* instead of picking one
@@ -111,9 +113,10 @@ dew pressures, and the engine reports *inconclusive* instead of picking one
   (2015).
 - **Dew pressures** are often not unique in PR near the maximum vapour
   composition. The app then reports none, by design.
-- **Three components only.** Isobutane and n-butane are prepared on a draft
-  branch but wait for the owner's check of the published constants
-  ([`docs/BUTANES_ADMISSION_PLAN.md`](docs/BUTANES_ADMISSION_PLAN.md)).
+- **Three components in the app.** Isobutane and n-butane are in the engine and
+  the validation record, but not yet in the app's inputs
+  ([`docs/BUTANES_ADMISSION_PLAN.md`](docs/BUTANES_ADMISSION_PLAN.md)). Their
+  bubble pressures are less accurate than those of ethane and propane.
 - **Near a critical point**, the stability test can wrongly call a state
   stable. Treat near-critical classifications with caution.
 - **The first phase envelope of a case is slow** (the page states the expected

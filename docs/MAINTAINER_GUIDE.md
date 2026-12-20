@@ -170,15 +170,10 @@ The web sessions' network proxy blocks pushing tags and `gh release`, so
 
 ## Finishing the butanes
 
-PR 47 ("Butanes: DRAFT, do not merge until Table 5 values arrive") holds
-everything except the six published constants. Its description lists the
-owner's remaining steps:
-
-1. Enter the Yang & Richter (2025) Table 5 values in the values file that
-   branch adds (data/butanes_table5_values.json).
-2. Run `uv run python tools/admit_butanes.py --report admission.json`.
-3. Run the full suite.
-4. Update `docs/EXPERIMENTAL_VALIDATION.md`.
+Isobutane and n-butane were admitted for validation only with
+`tools/admit_butanes.py`, from the Table 5 values in
+`data/butanes_table5_values.json`. The command refuses to run twice. Two steps
+remain: the app's inputs (plan step 5 (a)) and the follow-on studies (step 6).
 
 The plan is `docs/BUTANES_ADMISSION_PLAN.md`.
 

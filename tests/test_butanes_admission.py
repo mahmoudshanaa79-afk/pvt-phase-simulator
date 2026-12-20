@@ -46,9 +46,8 @@ def test_the_main_dataset_is_unchanged() -> None:
 
 
 def test_admission_state_is_consistent() -> None:
-    # On the draft branch nothing is admitted: the verified-provenance gate
-    # keeps provisional rows out of the shared database, and only the final
-    # step adds them. After the final step all three move together.
+    # The database rows, the record rows and the engine's optional systems are
+    # admitted together by the final step, or not at all.
     text = (ROOT / admit_butanes.RECORD).read_text(encoding="utf-8")
     _, _, butane_rows = admit_butanes._rows_by_system(text)
     database = (ROOT / admit_butanes.DATABASE_FILES[0]).read_text(encoding="utf-8")
@@ -60,14 +59,69 @@ def test_admission_state_is_consistent() -> None:
 
 
 def _provisional() -> dict:
-    return admit_butanes.read_values(ROOT / admit_butanes.VALUES, provisional=True)
+    """The CoolProp 6.6.0 values of the dry run, kept here as a sample only."""
+
+    return {
+        "status": "provisional",
+        "read_by": None,
+        "read_on": None,
+        "components": {
+            "isobutane": {
+                "critical_temperature_k": 407.817,
+                "critical_pressure_kpa": 3629.0,
+                "acentric_factor": 0.183532,
+                "original_source_as_printed": None,
+            },
+            "n_butane": {
+                "critical_temperature_k": 425.125,
+                "critical_pressure_kpa": 3796.0,
+                "acentric_factor": 0.20081,
+                "original_source_as_printed": None,
+            },
+        },
+    }
 
 
-def test_the_values_file_is_provisional_and_refused_as_final() -> None:
-    values = _provisional()
-    assert values["status"] == "provisional"
+def test_a_provisional_values_file_is_refused_as_final(tmp_path: Path) -> None:
+    path = tmp_path / "values.json"
+    path.write_text(json.dumps(_provisional()), encoding="utf-8")
+    assert admit_butanes.read_values(path, provisional=True) == _provisional()
     with pytest.raises(admit_butanes.AdmissionError, match="not marked table5"):
-        admit_butanes.read_values(ROOT / admit_butanes.VALUES, provisional=False)
+        admit_butanes.read_values(path, provisional=False)
+
+
+def test_the_committed_values_are_table_5_as_printed() -> None:
+    # Yang & Richter (2025), doi:10.1021/acs.jced.5c00110, Table 5.
+    values = admit_butanes.read_values(ROOT / admit_butanes.VALUES, provisional=False)
+    assert values["components"] == {
+        "isobutane": {
+            "critical_temperature_k": 407.810,
+            "critical_pressure_kpa": 3629.00,
+            "acentric_factor": 0.184000,
+            "original_source_as_printed": "REFPROP",
+        },
+        "n_butane": {
+            "critical_temperature_k": 425.125,
+            "critical_pressure_kpa": 3796.00,
+            "acentric_factor": 0.201000,
+            "original_source_as_printed": "REFPROP",
+        },
+    }
+    with pytest.raises(admit_butanes.AdmissionError, match="status provisional"):
+        admit_butanes.read_values(ROOT / admit_butanes.VALUES, provisional=True)
+
+
+def test_the_database_rows_are_exactly_what_the_values_file_gives() -> None:
+    values = admit_butanes.read_values(ROOT / admit_butanes.VALUES, provisional=False)
+    expected = admit_butanes.database_rows(values, provisional=False)
+    for name in admit_butanes.DATABASE_FILES:
+        with (ROOT / name).open(encoding="utf-8", newline="") as stream:
+            rows = [
+                row
+                for row in csv.DictReader(stream)
+                if row["component_id"] in admit_butanes.COMPONENTS
+            ]
+        assert rows == expected
 
 
 def test_a_final_values_file_needs_who_read_it_and_the_original_source(

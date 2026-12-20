@@ -88,7 +88,11 @@ from pvt_phase_simulator_ui.exports import (
     export_sweep_csv_bytes,
 )
 from pvt_phase_simulator_ui.learn import render_learn_panel
-from pvt_phase_simulator_ui.model_scope import ModelScope, load_model_scope
+from pvt_phase_simulator_ui.model_scope import (
+    ModelScope,
+    load_model_scope,
+    validation_dataset_sentence,
+)
 from pvt_phase_simulator_ui.reports import export_engineering_report_html
 from pvt_phase_simulator_ui.solver_codes import (
     CODE_GLOSSARY,
@@ -1496,8 +1500,7 @@ def render_validation() -> None:
     render_learn_panel("validation")
     units = unit_preferences()
     st.info(
-        "Existing experimental dataset: 40 methane/ethane and methane/propane "
-        "VLE states. "
+        f"{validation_dataset_sentence(_model_scope())} "
         "Production predictions use kij = 0 with no fitted interaction parameters. "
         "Figures report only fields present in the protected Module 17 records."
     )

@@ -1,21 +1,21 @@
 {
-  "status": "provisional",
+  "status": "table5",
   "status_help": "provisional: CoolProp 6.6.0 values, used only for the dry run; never verified. table5: the owner has entered the Yang & Richter (2025) Table 5 values exactly as printed, and filled read_by, read_on and original_source_as_printed.",
-  "source": "PROVISIONAL: CoolProp 6.6.0 reference equations of state (PropsSI Tcrit, pcrit, acentric); reproduce with the command in tools/run_butane_preview.py. These are NOT the Yang & Richter (2025) Table 5 values.",
-  "read_by": null,
-  "read_on": null,
+  "source": "Yang & Richter (2025), J. Chem. Eng. Data 70 (8) 2911-2946, Table 5, doi:10.1021/acs.jced.5c00110 (open access); values entered as printed.",
+  "read_by": "Claude (desktop session), with the project owner's approval",
+  "read_on": "2026-12-20",
   "components": {
     "isobutane": {
-      "critical_temperature_k": 407.817,
+      "critical_temperature_k": 407.81,
       "critical_pressure_kpa": 3629.0,
-      "acentric_factor": 0.183532,
-      "original_source_as_printed": null
+      "acentric_factor": 0.184,
+      "original_source_as_printed": "REFPROP"
     },
     "n_butane": {
       "critical_temperature_k": 425.125,
       "critical_pressure_kpa": 3796.0,
-      "acentric_factor": 0.20081,
-      "original_source_as_printed": null
+      "acentric_factor": 0.201,
+      "original_source_as_printed": "REFPROP"
     }
   }
 }

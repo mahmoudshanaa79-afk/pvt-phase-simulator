@@ -1,5 +1,9 @@
 # Butanes admission: dry run of the final step
 
+> **Superseded on 20 December 2026.** The final step has now run on the Table 5
+> values. Current results: `docs/EXPERIMENTAL_VALIDATION.md`, section E. This
+> page is kept as the record of the dry run.
+
 Web session, 8 November 2026. Draft only: nothing here is merged, and every
 butane number below comes from **provisional** CoolProp 6.6.0 constants, not
 from Yang & Richter (2025) Table 5. All of them will change once the Table 5

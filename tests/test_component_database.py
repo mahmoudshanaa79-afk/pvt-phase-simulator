@@ -58,6 +58,8 @@ SOURCED_VALUES = {
     "methane": ("Methane", 190.564, 4_599_200.0, 0.011420),
     "ethane": ("Ethane", 305.322, 4_872_200.0, 0.099500),
     "propane": ("Propane", 369.890, 4_251_200.0, 0.152100),
+    "isobutane": ("Isobutane", 407.81, 3629000.0, 0.184),
+    "n_butane": ("n-Butane", 425.125, 3796000.0, 0.201),
 }
 SOURCE_REFERENCE_NAME = "Yang & Richter (2025), Journal of Chemical & Engineering Data"
 SOURCE_DOI = "10.1021/acs.jced.5c00110"
@@ -65,6 +67,8 @@ SOURCE_RECORDS = {
     "methane": "74-82-8",
     "ethane": "74-84-0",
     "propane": "74-98-6",
+    "isobutane": "75-28-5",
+    "n_butane": "106-97-8",
 }
 PROJECT_DATABASE_PATH = (
     Path(__file__).resolve().parents[1] / "data" / "component_properties.csv"
