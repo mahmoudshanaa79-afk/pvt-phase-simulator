@@ -99,7 +99,10 @@ def test_a_sample_of_states_resolves_to_the_committed_numbers(model: str) -> Non
             )
             committed = rows[(point.system_id, point.source_point_id, kind, model)]
             assert fresh.status == committed["status"]
-            assert (
-                study._cell(fresh.predicted_pressure_pa)
-                == (committed["predicted_pressure_pa"])
-            )
+            if fresh.predicted_pressure_pa is None:
+                assert committed["predicted_pressure_pa"] == ""
+            else:
+                # Same cross-platform standard as the kij and butane studies.
+                assert fresh.predicted_pressure_pa == pytest.approx(
+                    float(committed["predicted_pressure_pa"]), rel=1e-9
+                )
