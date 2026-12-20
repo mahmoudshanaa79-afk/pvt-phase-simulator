@@ -6,6 +6,8 @@ run it.
 ## Current: read these first
 
 - [Project status, open decisions and session log](PROJECT_STATUS.md)
+- [State of OpenPhase: a short summary for a faculty reader](STATE_OF_OPENPHASE.md)
+- [Maintainer guide: commands, CI, tests, proposals, releases, troubleshooting](MAINTAINER_GUIDE.md)
 - [User guide](USER_GUIDE.md)
 - [Streamlit application: pages, behaviour, deployment](STREAMLIT_APPLICATION.md)
 - [Experimental VLE validation (Module 17)](EXPERIMENTAL_VALIDATION.md)
@@ -17,6 +19,8 @@ run it.
 - [Next components: butanes proposal](NEW_COMPONENTS_PROPOSAL.md) and
   [butanes admission plan](BUTANES_ADMISSION_PLAN.md)
 - [CO2 and N2 admission plan (documentation only)](CO2_N2_ADMISSION_PLAN.md)
+- [Second experimental source: plan and ready-to-run tools](SECOND_SOURCE_PLAN.md) and
+  [framework design for a second source](SECOND_SOURCE_FRAMEWORK_DESIGN.md)
 - [Changelog](../CHANGELOG.md) and [release notes](release_notes/)
 
 ### Teaching
@@ -25,6 +29,9 @@ run it.
 - [Lab 2: methane–ethane bubble pressures and the P–x–y diagram](teaching/LAB_02_METHANE_ETHANE.md)
 - [Lab 3: how composition moves the phase envelope](teaching/LAB_03_COMPOSITION_AND_THE_ENVELOPE.md)
 - [Lab 4: what kij does (methane + propane)](teaching/LAB_04_BINARY_INTERACTION.md)
+- [Lab 5: liquid density and volume translation](teaching/LAB_05_LIQUID_DENSITY.md)
+- [Lab 6: phase stability and the flash](teaching/LAB_06_STABILITY_AND_FLASH.md)
+- [Lab 7: the critical point, the envelope and retrograde condensation](teaching/LAB_07_CRITICAL_POINT_AND_RETROGRADE.md)
 
 ### Investigations (evidence behind decisions)
 
@@ -33,6 +40,7 @@ run it.
 - [Validation with and without Newton refinement (P4)](investigations/validation_newton_comparison.md)
 - [App performance, before and after P9](investigations/app_performance.md)
 - [Usability review](investigations/usability_review.md)
+- [Health check, November 2026](investigations/health_check_2026_11.md)
 - The CSV and JSON files next to them are the data each study reads.
 
 ## Design references (describe the current engine)

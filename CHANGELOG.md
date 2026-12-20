@@ -5,7 +5,68 @@ v1.0–v1.5, and `docs/release_notes/` from v1.6 on. Every version keeps the sam
 Peng–Robinson model (classical mixing, kij = 0 by default); engine changes are
 made only with the owner's approval and are named below.
 
-## Unreleased (on `master`)
+## Unreleased (on `master`, after v1.8.0)
+
+**Engine (owner-approved 15 November 2026: P12, part (b) only)**
+- **A stable verdict that rests only on trivial trials is labelled.** When the
+  stability verdict is *stable* and both production trials returned the
+  trivial solution, the stability result carries the diagnostic
+  `STABILITY_TRIVIAL_TRIALS_ONLY` in a new field, `verdict_diagnostics`. The
+  verdict is unchanged. Every pre-existing field of every result is
+  byte-identical: the engine fingerprint (801 cases, new field left out of the
+  comparison), the golden master and the Module 17 validation record all match.
+  Part (a) of P12, extra trial starts near the feed, is not approved.
+
+**App and teaching**
+- When the diagnostic is present, the Overview shows one short note under the
+  single-phase message, and the Diagnostics page lists the code with its
+  glossary meaning. Labs 6 and 7 say what the note means.
+
+## 1.8.0 (15 November 2026)
+
+Full notes: [`docs/release_notes/v1.8.0.md`](docs/release_notes/v1.8.0.md).
+
+**App and teaching**
+- **Lab 5: liquid density and volume translation**
+  (`docs/teaching/LAB_05_LIQUID_DENSITY.md`).
+- **Lab 6: phase stability and the flash** and **Lab 7: the critical point,
+  the envelope and retrograde condensation**, with instructor keys. Both teach
+  honestly where the near-critical stability test misses a two-phase state.
+  One new Learn-mode exercise each for Labs 5–7. Every number is recomputed
+  by a test.
+- **Plain-language glossary of every engine diagnostic code** on the
+  Diagnostics page, and a "Meaning" column in the flash diagnostics table. A
+  test reads the codes from the engine, so a new code cannot go unexplained.
+- **Clearer error messages.** A refused case file says how to get a valid
+  one, and an all-zero composition says what to enter.
+- **Visible keyboard focus.** A solid focus ring on sidebar page links and
+  input fields.
+
+**Engine findings (proposals only; the engine is unchanged)**
+- **P12: near-critical false "stable" verdicts**, with a reproducer
+  (`tools/reproduce_near_critical_false_stable.py`).
+
+**Evidence and robustness**
+- **Health check** (`docs/investigations/health_check_2026_11.md`), with a
+  rerunnable real-browser walk of every page (`tools/browser_walk.py`).
+- **Tests:**
+  - property-based tests of the app layer;
+  - independent engine-invariant checks (flash, stability, bubble and dew);
+  - tests from mutation testing of `units.py`, `case_files.py` and
+    `adapters.py`;
+  - claims tests for the status page, the guides and the faculty summary.
+- **Offline data tools for a second experimental source**, ready for the
+  desktop: `tools/compare_thermoml_vle.py` and
+  `tools/compare_liquid_density.py`, the plan `docs/SECOND_SOURCE_PLAN.md`
+  (every candidate not yet verified) and a framework design note.
+
+**Documentation**
+- `docs/MAINTAINER_GUIDE.md` and `docs/STATE_OF_OPENPHASE.md`.
+
+## 1.7.0 (9 November 2026; tagged and published 15 November 2026)
+
+Full notes: [`docs/release_notes/v1.7.0.md`](docs/release_notes/v1.7.0.md).
+
 
 - **Engine speed-up, P9 (owner approval A).** Repeated validation of the same
   immutable inputs is skipped. Every result is byte-identical: 801 of 801
@@ -19,14 +80,16 @@ made only with the owner's approval and are named below.
   translated phase volumes and densities to Overview. The shifts are fitted
   at T_r = 0.7 to the pure-component reference file; there is no
   mixture-density validation (`docs/VOLUME_TRANSLATION.md`).
-- **Sweep fix.** Repeating the same sweep no longer fails on the cache hit.
 - **Polish.** The operating point is marked on the envelope plot. Every
   download is named `openphase-…`. The Validation direction labels are
   capitalised. A test checks that every file the docs mention exists.
+- **CO2 and N2 plan (owner approval D).** Documentation only
+  (`docs/CO2_N2_ADMISSION_PLAN.md`); every candidate dataset is marked not
+  verified.
 - **Docs.** A new README, a user guide (`docs/USER_GUIDE.md`), a documentation
   index that separates current from historical documents, and this changelog.
 
-## 1.6.0 (version on `master` since 8 November 2026; not yet tagged)
+## 1.6.0 (9 November 2026)
 
 Full notes: [`docs/release_notes/v1.6.0.md`](docs/release_notes/v1.6.0.md).
 

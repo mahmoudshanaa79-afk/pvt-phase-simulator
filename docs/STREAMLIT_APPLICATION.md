@@ -301,7 +301,7 @@ uv run pytest -q tests/test_app_browser.py
 
 ## Public deployment
 
-The application is published as the **public deployment** (v1.6 once Streamlit
+The application is published as the **public deployment** (v1.8 once Streamlit
 Community Cloud has picked up `master`). It is the released application rather
 than a candidate, and it inherits every
 applicability limit recorded above.
@@ -431,7 +431,7 @@ each page:
   stability, reading a P-T envelope, the two critical-point conditions, sweeps,
   verification versus validation, diagnostics);
 - "Try this" exercises on the shipped default case;
-- links to the four teaching labs in `docs/teaching/`.
+- links to the seven teaching labs in `docs/teaching/`.
 
 Learn mode is off by default. It never runs a calculation, changes an input or
 alters a result. Every number an exercise quotes was produced with the unchanged

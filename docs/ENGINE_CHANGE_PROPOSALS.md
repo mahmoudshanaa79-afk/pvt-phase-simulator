@@ -334,7 +334,26 @@ after tables) and the golden-master suite.
 
 ## P10. Faster envelope continuation that changes recorded results
 
-**Status: proposed (web session, 8 November 2026). Awaiting owner decision.**
+**Status: proposed (web session, 8 November 2026). Wider survey of option (b)
+done on 15 November 2026, at the owner's request; no engine or app setting was
+changed. Awaiting owner decision.**
+
+**Survey result (15 November 2026,** `docs/investigations/p10_survey.md`**).**
+On the 16 cases of `tools/run_envelope_survey.py`:
+- the app's envelope with and without the global fallback has identical
+  accepted points (values and complete records) and identical termination
+  reasons on all 32 branches;
+- the fallback was tried 56 times and never produced an accepted point, so
+  turning it off removes only those 56 failed attempts from the
+  rejected-attempt records;
+- the total envelope time is 20.7 % lower (346.7 s → 274.9 s), all of the
+  saving in the 10 cases where the fallback was tried.
+
+**Recommendation:** approve (b) as a one-line change to the app's envelope
+settings, with a test that pins the survey's identity. A state where the
+fallback rescues a step cannot be ruled out in general. If one exists, the
+envelope would stop early with the engine's own reason rather than give a
+wrong point. (a) stays not recommended.
 Nothing in the engine has been changed. Both options below change the result
 objects, so they were outside the byte-identical speed-up (P9) and were measured
 only on a scratch copy, by replacing the engine function or setting at run time.
@@ -404,3 +423,70 @@ the same day as a new optional module, off by default.**
   `docs/VOLUME_TRANSLATION.md`: the liquid-density AARD falls by a factor of 2
   to 3, but the worst near-critical error gets slightly worse.
 - **Not validated.** There is no mixture-density validation.
+
+
+## P12. Near-critical false "stable" verdicts: extra stability starts near the feed
+
+**Status: (b) implemented, owner-approved 15 Nov 2026; (a) not approved.**
+Part (b) adds the diagnostic `STABILITY_TRIVIAL_TRIALS_ONLY` to a new field,
+`MixturePhaseStabilityResult.verdict_diagnostics`, when the verdict is stable
+and both production trials are trivial. The verdict does not change, and
+every pre-existing result field is byte-identical (engine fingerprint, golden
+master and Module 17 record; see the implementing pull request). The app shows
+a short note on the Overview, and Labs 6 and 7 explain it. Part (a), extra
+trial starts near the feed, is not approved, so the 314–320 K verdicts below
+are still *stable*. Proposed by the web session on 15 November 2026.
+Reproducer:
+`tools/reproduce_near_critical_false_stable.py` (read-only; its evidence is
+checked by `tests/test_reproduce_near_critical_false_stable.py`).
+
+**Question.** The README already warns that near a critical point the bounded
+stability test can call a two-phase state stable. Can this be shown on a
+specific state and fixed without changing results elsewhere?
+
+**Evidence.** 50/50 methane/propane at 8.534 MPa, just below the certified
+critical point (321.58 K, 8.534 MPa):
+
+| T (K) | Production flash | Both trials trivial | Extended-envelope bubble pressure (MPa) | Inside the envelope | Extra start near the feed |
+|---:|---|---|---:|---|---|
+| 312.0 | two-phase, unstable | no | 8.7984 | yes | TPD -0.001334 (x_C1 = 0.6) |
+| 314.0 | single-phase, **stable** | yes | 8.7601 | yes | **TPD -0.000868 (x_C1 = 0.6)** |
+| 316.0 | single-phase, **stable** | yes | 8.7218 | yes | no extra trial converged |
+| 318.0 | single-phase, **stable** | yes | 8.6835 | yes | no extra trial converged |
+| 320.0 | single-phase, **stable** | yes | 8.6185 | yes | no extra trial converged |
+
+From 314 K to 320 K, both production trials (the Wilson starts and the
+bounded fallback starts) return the trivial solution. The engine then reports
+*stable*, yet the extended envelope puts every one of these states inside the
+two-phase region. At 314 K a single extra start at x_C1 = 0.6, through the
+engine's own public `run_phase_stability_trial`, converges to a negative
+tangent-plane distance, so the state is demonstrably unstable. From 316 K to
+320 K the extra starts do not converge; the tangent plane is nearly flat
+there.
+
+**Suggested change (two parts; part (b) alone changes no number).**
+
+(a) When both production trials return the trivial solution, run a few more
+starts on a small composition grid around the feed (for example
+z ± 0.05, ± 0.1 and ± 0.15 in each component direction, renormalized). Report
+*unstable* if any converges to a non-trivial negative tangent-plane distance.
+
+(b) When the verdict still rests only on trivial trials, add a diagnostic
+(for example `STABILITY_TRIVIAL_TRIALS_ONLY`) to the stability result, so the
+app can say that "stable" here means "no instability found" rather than
+"proven stable".
+
+**Effect.**
+- (a) changes the flash verdict at near-critical states such as 314 K above,
+  and possibly some golden-master stability or flash cases near critical
+  points, so it needs the golden-master check and the owner's approval. The
+  Module 17 validation record uses the saturation solver, not the flash, and
+  should be unchanged; this must be confirmed with
+  `tools/run_module17_validation.py`.
+- (b) adds a diagnostic only. The app's code glossary
+  (`tests/test_code_glossary.py`) would then require an explanation for it.
+
+**Not proposed:** reporting *inconclusive* whenever both trials are trivial.
+That would also flag ordinary compressed liquids and vapours far from any
+critical point (for example 50/50 at 300 K and 20 MPa, where both trials are
+trivial and the feed is genuinely single-phase).

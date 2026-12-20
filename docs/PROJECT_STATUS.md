@@ -1,7 +1,10 @@
 # Project status
 
-Last updated: 8 November 2026 (v1.6.0 is being published from PR #36; the
-next release, v1.7.0, will be prepared for the owner).
+Last updated: 15 November 2026. v1.8.0 is approved and merged at `5ed8aeb`;
+the desktop tags it there (no `v1.8.0` tag existed at the end of the web
+session). v1.9.0 is prepared as a draft release PR, awaiting the owner.
+v1.7.0 is at `923d492`. For a short overview see [STATE_OF_OPENPHASE.md](STATE_OF_OPENPHASE.md);
+for how to work on the project see [MAINTAINER_GUIDE.md](MAINTAINER_GUIDE.md).
 
 This page brings together what OpenPhase does today, what supports it, and what
 waits on a decision. Details live in the linked documents.
@@ -12,7 +15,8 @@ waits on a decision. Details live in the linked documents.
 
 - Peng–Robinson EOS with classical mixing for verified methane, ethane and
   propane; kij = 0 by default, with optional user-supplied kij.
-- Tangent-plane-distance stability and two-phase flash.
+- Tangent-plane-distance stability and two-phase flash. A "stable" verdict
+  that rests only on trivial trials is labelled (P12 (b)).
 - Bubble and dew pressures with an optional Newton refinement, and honest
   reporting of hidden, multiple and unbracketed roots (P2, P7, P8).
 - P–T envelope tracing with natural and pseudo-arclength continuation.
@@ -40,13 +44,15 @@ waits on a decision. Details live in the linked documents.
 - A supported input range of 50–1000 K and 1 Pa–1 GPa, checked before any
   engine call.
 
-**Teaching.** Four labs in [docs/teaching](teaching/) (methane–propane,
-methane–ethane, composition and the envelope, what kij does), each with an
-instructor key whose numbers are recomputed from the engine by the tests.
+**Teaching.** Seven labs in [docs/teaching](teaching/) (methane–propane,
+methane–ethane, composition and the envelope, what kij does, liquid density
+and volume translation, phase stability and the flash, the critical point and
+retrograde condensation), each with an instructor key whose numbers are
+recomputed from the engine by the tests.
 
 ## Evidence
 
-- About 1,800 test cases. CI runs lint, types, the full suite in parallel, a
+- A large automated test suite. CI runs lint, types, the full suite in parallel, a
   real-browser test, a localhost health check and a run with only the deployed
   dependencies on every push.
 - Experimental bubble pressures (record regenerated after P7 and P8):
@@ -73,6 +79,7 @@ instructor key whose numbers are recomputed from the engine by the tests.
 | P6: non-zero kij | Option 2, owner-approved (2 Nov 2026): kij = 0 stays the default and the validation reference; the app offers an optional, labelled kij input (PR #32). Study: `docs/investigations/kij_study.md` (CH4+C3 fitted kij +0.0021). |
 | P7: refine boundaries when the scan finds no root | Done, owner-approved (1 Nov 2026). All nine `not_found` bubble states of the record now converge (CH4+C2 bubble 11 → 17, CH4+C3 20 → 23); 7 agree with the Newton option to 1e-8 and 250 K agrees with the independent envelope reference to 5e-14. |
 | P8: check past a failed walk step | Done, owner-approved (1 Nov 2026). CH4+C2 dew 008, 009, 013 and 017 have an upper root the solver missed and are now ambiguous; CH4+C2 dew 12 states at 5.34 % → 8 states at 2.07 %. Lab 2 updated. |
+| P12: near-critical false "stable" verdicts | Owner decision of 15 Nov 2026: (b) implemented, (a) not approved. A stable verdict that rests only on trivial trials now carries `STABILITY_TRIVIAL_TRIALS_ONLY` in a new field; the verdict and every pre-existing result field are byte-identical. The Overview shows a short note. |
 | P9: skip repeated validation of the same inputs | Owner-approved (8 Nov 2026) on the condition that every result stays byte-identical; see PR #43 and `tools/engine_fingerprint.py`. |
 | Parallel CI | Accepted default: the full suite runs with pytest-xdist (`-n auto --dist loadfile`); every test still runs once. |
 | Supported input range | Accepted default: 50–1000 K and 1 Pa–1 GPa, checked by the form, sweeps and case files (`adapters.py`). |
@@ -81,17 +88,17 @@ instructor key whose numbers are recomputed from the engine by the tests.
 
 | Item | Where | Effect |
 |---|---|---|
-| Release v1.6.0 | PR #36 (being published by the desktop session) | Public app picks up v1.6 |
-| Release v1.7.0 | prepared at the end of the 8 November session | Not released or tagged until approved |
 | Butane Table 5 values | `docs/BUTANES_ADMISSION_PLAN.md` and the draft butanes PR | Admits isobutane and n-butane (validation only) |
-| P10: faster envelope continuation that changes recorded results | `docs/ENGINE_CHANGE_PROPOSALS.md` | Option (b) about 25 % faster with identical envelope points on six states |
+| P10 (b): turn off the app envelope's global fallback | `docs/ENGINE_CHANGE_PROPOSALS.md`, `docs/investigations/p10_survey.md` | Survey of 16 cases (15 Nov): identical envelope points and termination reasons on all 32 branches; the fallback never rescued a step; 20.7 % less envelope time. Recommended: approve as a one-line app setting change. |
+| Release v1.9.0 | Draft release PR 72 (its release notes are in that PR) | P12 (b) note, P10 survey, second-source attempt, adapters mutation testing; not tagged |
 | Faculty review | review brief (private artifact) | Six scientific questions for a reviewer |
 
 ## Not implemented (by design, for now)
 
 - Three-phase or multiphase flash.
-- Volume translation (approved as an optional module; not yet built). Liquid
-  densities are not quantitative.
+- Volume translation in the solvers or in exports. The optional Péneloux table
+  on Overview is display-only and fitted to pure saturated liquids, so liquid
+  densities of mixtures are still not quantitative.
 - Components beyond C1–C3 (butanes waiting for verified constants; CO2 and N2
   not started).
 - Fitted kij as a default: kij is optional and user-supplied, never applied
@@ -100,19 +107,280 @@ instructor key whose numbers are recomputed from the engine by the tests.
 
 ## Suggested next steps, in order
 
-1. Publish v1.6.0 and, after review, v1.7.0.
-2. Supply the six Yang & Richter (2025) Table 5 values and finish the butanes
-   draft PR (validation only).
-3. Decide on P10 (b).
-4. Volume translation as an optional module, then a CO2/N2 plan with measured
-   VLE data.
-5. A second experimental source for methane + propane, to test kij beyond one
-   laboratory.
+1. **Desktop:** tag and publish v1.8.0 at `5ed8aeb`, PR 66's merge commit
+   (master CI passed there), as in `docs/MAINTAINER_GUIDE.md`.
+2. **Owner:** approve or decline v1.9.0 (draft PR 72). After approval: merge
+   it once CI is green, then the desktop tags v1.9.0 at its merge commit.
+3. **Owner:** decide P10 (b), using `docs/investigations/p10_survey.md`. The
+   survey supports it; adopting it is a one-line app setting change plus a
+   test.
+4. Supply the six Yang & Richter (2025) Table 5 values and finish the butanes
+   draft PR 47 (validation only); its description lists the owner's steps.
+5. **Desktop:** follow the "Next attempt" checklist in
+   `docs/SECOND_SOURCE_PLAN.md` (ThermoML search API, the archive page, the
+   2026 Int. J. Thermophys. paper's supplementary data), then run
+   `tools/compare_thermoml_vle.py` and `tools/compare_liquid_density.py`. This
+   would be the first test of the record against a second laboratory.
+6. Follow `docs/CO2_N2_ADMISSION_PLAN.md` once its measured VLE datasets are
+   verified.
 
 ## Session log
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-20, desktop (butanes draft brought up to date):**
+  - Done: merged `master` into the butanes draft (PR 47). The only conflict
+    was this log; every entry is kept. No value was changed: the butanes are
+    still provisional and not admitted. The owner's local project folder
+    moved, so its Python environment was repaired; no tracked file changed.
+  - Open PRs: 47 (butanes draft, Table 5 values) and 72 (v1.9.0 draft,
+    awaiting the owner).
+  - Next: the owner reads the six Table 5 values; then the final step in
+    PR 47. The owner also decides v1.9.0.
+
+- **2026-11-15, web (final handoff of the web session):**
+  - Done: merged PR 66 (v1.8.0, merge commit `5ed8aeb`), PR 68 (P12 (b),
+    byte-identical results), PR 69 (second-source desktop findings), PR 70
+    (P10 survey) and PR 71 (adapters mutation testing, 95.0 %). Opened draft
+    PR 72 (v1.9.0). Recheck of the final tree, run in the session: gates
+    clean; full suite 2221 passed; `tests/test_app_browser.py` and the
+    keyboard-focus tests passed; browser walk 32 of 32; deploy and smoke
+    checks passed with runtime-only dependencies.
+  - Open PRs: 47 (butanes draft, Table 5 values) and 72 (v1.9.0 draft,
+    awaiting the owner).
+  - Next: the desktop tags v1.8.0 at `5ed8aeb`; the owner decides v1.9.0
+    and P10 (b); then the butanes and the second-source checklist.
+
+- **2026-11-15, web (adapters.py mutation testing completed):**
+  - Done: cosmic-ray ran all 884 mutants of `adapters.py`. Excluding the 165
+    annotation-only mutants, the score went from 75.9 % to 95.0 % with two
+    new test files (envelope-location, error, kij, refusal and view helpers).
+    The 36 survivors are listed and explained in
+    `docs/investigations/health_check_2026_11.md`: 34 are equivalent, and 2
+    change the kij widget's step constant.
+  - Open PRs: 47 (butanes draft) and this one.
+  - Next: recheck master; draft v1.9.0; handoff.
+
+- **2026-11-15, web (P10 survey, investigation only):**
+  - Done: `tools/run_p10_survey.py` ran the app's envelope with and without
+    the global fallback on the 16 survey cases. All 32 branches have identical
+    accepted points and termination reasons; the fallback was tried 56 times
+    and never rescued a step; the envelope time is 20.7 % lower without it.
+    `docs/investigations/p10_survey.md` and its CSV, with a test that
+    recomputes every number. No setting changed; P10 still waits for the
+    owner.
+  - Open PRs: 47 (butanes draft), 68 (P12 (b)), 69 (second-source plan) and
+    this one.
+  - Next: owner decides P10 (b); adapters mutation run.
+
+- **2026-11-15, web (second-source plan: desktop findings recorded):**
+  - Done: `docs/SECOND_SOURCE_PLAN.md` records the desktop's attempt: the
+    ThermoML search API returned 503; four candidate DOIs have no ThermoML
+    record (404), including the new Int. J. Thermophys. (2026) methane +
+    propane paper; the VLE tool reproduces the record on the real May (2015)
+    file (SHA-256 recorded; a test recomputes the numbers from the record).
+    Every candidate is still NOT VERIFIED. A "next attempt" checklist for the
+    desktop is added.
+  - Open PRs: 47 (butanes draft), 68 (P12 (b)) and this one.
+  - Next: P10 survey; adapters mutation run.
+
+- **2026-11-15, web (v1.8.0 merged; P12 (b) implemented, owner-approved):**
+  - Done: merged PR 66 (v1.8.0) with merge commit `5ed8aeb` for the desktop
+    to tag. P12 (b): a stable verdict that rests only on trivial trials now
+    carries `STABILITY_TRIVIAL_TRIALS_ONLY` in a new stability-result field,
+    `verdict_diagnostics`; the verdict is unchanged. The Overview shows a short
+    note, the Diagnostics page lists the code, and Labs 6 and 7 explain it.
+    Proofs on one machine: engine fingerprint 801 of 801 identical with the
+    new field left out; golden-master comparison report identical to
+    master's; Module 17 record byte-identical. P12 (a) is not approved.
+  - Open PRs: 47 (butanes draft) and this one.
+  - Next: P10 survey; second-source plan update; adapters mutation run.
+
+- **2026-11-15, desktop (v1.8.0 released, owner-approved):**
+  - Done: the owner approved v1.8.0, P12 (b) only, and a P10 survey with no
+    engine change. Merged master into the release PR, dropped the "awaiting
+    approval" wording, and released v1.8.0 from this PR's merge commit.
+  - Open PRs: 47 (butanes draft, Table 5 values).
+  - Next: P12 (b) diagnostic; P10 survey; second-source downloads (desktop).
+
+- **2026-11-15, web (release v1.8.0 prepared, draft, not merged):**
+  - Done: version 1.8.0 (`uv lock`), `docs/release_notes/v1.8.0.md` (merged
+    work only, honest known limits; numbers checked by
+    `tests/test_release_notes_v1_8.py`), CHANGELOG section. Draft PR
+    "Release v1.8.0 (awaiting owner approval)".
+  - Open PRs: this release draft; 47 (butanes draft, Table 5 values).
+  - Next: the owner approves v1.8.0; then merge, and the desktop tags it
+    (tags and `gh release` are blocked in the web sessions).
+
+- **2026-11-15, web (final web session: handoff):**
+  - Done today, all merged:
+    - error hints (PR 55);
+    - handover documents (56);
+    - property tests (57);
+    - code glossary (58);
+    - health check and browser walk (59);
+    - engine invariants (60);
+    - P12 reproducer and proposal (61);
+    - Labs 6 and 7 (62);
+    - offline second-source tools (63);
+    - keyboard focus (64);
+    - mutation tests (65).
+    Full suite 2163 passed on the release branch; the browser walk had 31 of
+    31 checks pass.
+  - Open PRs: the v1.8.0 release draft (owner approval) and 47 (butanes
+    draft, Table 5 values).
+  - Next: the six "Suggested next steps" above, in order. This web account
+    ends today; the desktop session continues from this log.
+
+- **2026-11-15, web (mutation testing and the tests it called for):**
+  - Done: cosmic-ray on `units.py`, `case_files.py` and `adapters.py`.
+    Without annotation-only mutants:
+    - units 83.9 % -> 95.0 %;
+    - case files 76.4 % -> 89.3 %;
+    - adapters (time-boxed, 475 of 872 mutants) 54.4 % -> 75.4 %.
+    New tests: `tests/test_units_known_values.py`,
+    `tests/test_case_files_edges.py` and `tests/test_adapters_boundaries.py`
+    (for example a 1.1.0 case file losing its kij, and `true` accepted as a
+    number). Results in `docs/investigations/health_check_2026_11.md`. The
+    CHANGELOG "Unreleased" section now lists everything since v1.7.0.
+  - Next: rerun the adapters mutants with the envelope-helper tests; draft
+    v1.8.0.
+
+- **2026-11-15, web (visible keyboard focus):**
+  - Done: a keyboard probe of the real page found that a focused sidebar page
+    link got only a 15 % background tint and a focused number field no ring at
+    all. `styles.FOCUS_STYLE` adds a solid focus ring in the theme's link
+    colour (sidebar links, number fields, inputs, selects); nothing else in the
+    theme changes. `tests/test_app_keyboard_focus.py` (Chromium, keyboard
+    Tab) fails on the old code and passes now.
+  - Next: mutation-testing results, draft v1.8.0.
+
+- **2026-11-15, web (offline data tools for a second source):**
+  - Done: `tools/compare_thermoml_vle.py` reads a ThermoML JSON record, pairs
+    P and y by (T, x) and runs the frozen engine's bubble and dew at kij = 0
+    (or `--kij`). On a fixture built from committed May (2015) rows it
+    reproduces the validation record's statuses, pressures, reasons and
+    codes. `tools/compare_liquid_density.py` compares measured liquid
+    densities with PR with and without the shipped Péneloux shift. Also
+    `docs/SECOND_SOURCE_PLAN.md`, with every candidate NOT VERIFIED and the
+    exact desktop commands, and `docs/SECOND_SOURCE_FRAMEWORK_DESIGN.md`
+    (design only; the adapter is untouched).
+  - Next: the desktop downloads candidates and runs the tools; draft v1.8.0.
+
+- **2026-11-15, web (Labs 6 and 7):**
+  - Done: Lab 6, phase stability and the flash: TPD at four pressures,
+    Rachford-Rice by hand, Wilson vs converged K-values, and a near-critical
+    "stable" verdict that the envelope contradicts. Lab 7, the critical point,
+    the envelope and retrograde condensation: certified critical point from
+    two seeds, cricondenbar and cricondentherm, a retrograde isotherm at
+    327 K, and the states just inside the dew curve that the flash calls
+    single phase (both tie to proposal P12). Every number is recomputed by
+    `tests/test_teaching_lab_06.py` and `tests/test_teaching_lab_07.py`. One
+    Learn-mode exercise each for Labs 5-7 (`tests/test_learn_labs_5_7.py`).
+    Linked from Learn mode, README, user guide and docs index.
+  - Next: mutation testing results, offline data tools, draft v1.8.0.
+
+- **2026-11-15, web (engine finding: proposal P12):**
+  - Done: `tools/reproduce_near_critical_false_stable.py` and proposal P12 in
+    `docs/ENGINE_CHANGE_PROPOSALS.md`. For 50/50 C1/C3 at 8.534 MPa, the flash
+    reports "stable" from 314 K to 320 K (both stability trials trivial), yet
+    the extended envelope puts every state inside the two-phase region. At
+    314 K one extra start near the feed finds a negative tangent-plane
+    distance. Suggested: (a) extra starts near the feed when both trials are
+    trivial; (b) a diagnostic when "stable" rests only on trivial trials.
+    `tests/test_reproduce_near_critical_false_stable.py` pins the evidence.
+    The engine is unchanged.
+  - Next: owner decides P12; Labs 6-7.
+
+- **2026-11-15, web (engine invariants, read-only):**
+  - Done: `tests/test_engine_invariants.py` (171 checks, about 5 s) recomputes
+    from the engine's public functions, with the engine's own tolerances:
+    flash material balance, normalized phases, equal fugacities and
+    K = y/x; each trial's tangent-plane distance and the verdict that
+    follows; bubble/dew K-values and equal fugacities at the reported
+    pressure. The grid covers 25 converged two-phase flashes, 29 stable feeds
+    and 7 converged bubble/dew points. Every invariant holds, so no engine
+    proposal was needed.
+  - Next: mutation testing, Labs 6-7, offline data tools.
+
+- **2026-11-15, web (health check and browser walk):**
+  - Done: `docs/investigations/health_check_2026_11.md`. On fresh master:
+    - every gate passed; full suite 1861 passed in 245 s; coverage 89.1 %
+      (app 93.1 %);
+    - the deployed-only environment passed;
+    - the bad-input probe found two weak messages (fixed in PR 55);
+    - only 4 of 42 diagnostic codes were explained (fixed in PR 58).
+    New `tools/browser_walk.py` runs every action twice, parses every
+    download, does save/reload/load, kij, volume translation and 390 px
+    checks: 31 of 31 passed. New `tests/test_status_claims.py` checks the
+    status page's and the guides' current-state numbers.
+  - Next: engine invariants, mutation testing, Labs 6-7, offline data tools.
+
+- **2026-11-15, web (plain-language glossary of every engine code):**
+  - Done: the app explained 4 of the engine's 42 diagnostic codes. The
+    Diagnostics page now shows a glossary table of all 42, and the flash
+    diagnostics table has a "Meaning" column. `tests/test_code_glossary.py`
+    reads the codes from the engine source, so a new code without an entry
+    (or an entry for a removed code) fails the test. Codes and engine
+    messages are still shown verbatim.
+  - Next: engine invariants and mutation testing.
+
+- **2026-11-15, web (property-based tests for the app layer):**
+  - Done: `tests/test_app_properties.py` (hypothesis, derandomized, about 2 s)
+    covers several properties: every unit conversion round-trips; inputs
+    inside 50-1000 K and 1 Pa-1 GPa are accepted unchanged and those outside
+    are refused with the limits in the message; compositions not totalling
+    100 mol % and out-of-range kij are refused; save-then-load gives the same
+    case; arbitrary bytes and corrupted fields give a case-file error; every
+    export parses and contains its inputs; the report shows the inputs and
+    the engine's status; sweep requests are accepted exactly when the range
+    and point count are valid.
+  - Next: diagnostic-code glossary, engine invariants, mutation testing.
+
+- **2026-11-15, web (handover documents):**
+  - Done: `docs/MAINTAINER_GUIDE.md` covers setup, daily commands, what CI
+    runs, adding a test, the frozen-engine rule and proposals, the release
+    procedure (tags and `gh release` from the desktop) and troubleshooting.
+    `docs/STATE_OF_OPENPHASE.md` is a short faculty-facing summary with
+    recommendations for each open decision; every number in it is checked by
+    `tests/test_state_of_openphase.py`. Also a CHANGELOG "Unreleased" section,
+    the docs index, and stale status lines (five labs; v1.7.0 published).
+  - Open PRs: 47 (butanes draft, Table 5 values).
+  - Next: the health-check report and the browser walk.
+
+- **2026-11-15, web (error messages say how to fix them):**
+  - Recorded: the desktop tagged and published v1.7.0 on 15 Nov 2026 at
+    `923d492` (GitHub release "OpenPhase v1.7") and checked the live app: it
+    woke in 31 s and a flash ran with no errors.
+  - Done: a refused case file now adds "Choose a .json file made with Save
+    case in OpenPhase, or enter the inputs in the form instead", and an
+    all-zero composition says to enter a positive mol % for at least one
+    component. Found in the 2026-11 health check;
+    `tests/test_error_hints.py` fails on the old code and passes now.
+  - Open PRs: 47 (butanes draft, Table 5 values).
+  - Next: the rest of the health check (browser walk, docs truth).
+
+- **2026-11-10, web (v1.7.0 tag blocked; Lab 5):**
+  - v1.7.0: master CI on `923d492` passed, but this web session could not
+    push the annotated tag `v1.7.0` (the git proxy refused the tag push four
+    times) and has no tool to create a GitHub release. Neither the tag nor
+    the release exists yet. The desktop runs `git tag -a v1.7.0 923d492` and
+    `git push origin v1.7.0`, then the `gh release create v1.7.0 ...` command
+    from the owner's instructions.
+  - Second CH4+C3 source and measured mixture densities: not done.
+    trc.nist.gov (ThermoML), doi.org and the publishers are blocked by this
+    session's network proxy (403), so nothing was downloaded or parsed and no
+    dataset is called verified.
+  - Done: Lab 5, liquid density and volume translation
+    (`docs/teaching/LAB_05_LIQUID_DENSITY.md`, with an instructor key). It
+    covers pure propane by hand, the saturation-curve errors before and after
+    the shift, and a two-phase C1/C3 mixture. Every number is recomputed by
+    `tests/test_teaching_lab_05.py`. Linked from Learn mode, the README, the
+    user guide and the docs index.
+  - Open PRs: 47 (butanes draft, Table 5 values).
+  - Next: tag and release v1.7.0 (desktop). Allow trc.nist.gov in the web
+    environment to run the second-source and mixture-density studies.
 
 - **2026-11-09, web (butanes DRAFT, owner approval B, not merged):**
   - Done: draft PR "Butanes: DRAFT, do not merge until Table 5 values
@@ -126,6 +394,15 @@ work and added in that task's PR. Sessions read only the latest few entries.
     3.45 % (C1+iC4) and 3.56 % (C1+nC4); all 36 dew states stop with the
     engine's own reason. See `docs/investigations/butanes_admission_dry_run.md`.
   - Next: the owner enters the Table 5 values and runs the final step.
+
+- **2026-11-09, desktop (v1.7.0 released, owner-approved):**
+  - Done: the owner approved publishing v1.7.0. Dropped the "awaiting approval"
+    wording from the changelog and this page, then merged the release PR; the
+    tag `v1.7.0` and the GitHub release come from its merge commit once master
+    CI passes. Also corrected "volume translation not yet built" here.
+  - Open PRs: 47 (butanes draft, Table 5 values).
+  - Next: the owner supplies the six Table 5 values, then the butanes consumer
+    updates; the owner decides P10.
 
 - **2026-11-09, desktop (volume translation table was hidden):**
   - Done: flipping "Show volume-translated densities" changed nothing visible,
@@ -146,6 +423,16 @@ work and added in that task's PR. Sessions read only the latest few entries.
     a laptop, so the note now says one to three minutes.
   - Open PRs: 51 (release v1.7.0, owner), 47 (butanes draft, Table 5 values).
   - Next: owner decides v1.7.0, P10 and P11 defaults.
+
+- **2026-11-08, web (release v1.7.0 prepared, not merged):**
+  - Done: on fresh master (after PRs 43, 44, 46, 48, 49, 50) the full suite,
+    `tests/test_app_browser.py`, `tools/streamlit_smoke.py` and
+    `tools/deploy_check.py` (runtime-only environment) passed. Version 1.7.0
+    (`uv lock`), `docs/release_notes/v1.7.0.md` (only what merged; numbers
+    checked by `tests/test_release_notes.py`), changelog section.
+  - Open PRs: this release PR (do not merge without the owner), butanes
+    draft (do not merge).
+  - Next: owner approves v1.7.0; tag v1.6.0 first if it is still wanted.
 
 - **2026-11-08, web (CO2/N2 plan, owner approval D, docs only):**
   - Done: `docs/CO2_N2_ADMISSION_PLAN.md`: why CO2 and N2 are harder (kij,
