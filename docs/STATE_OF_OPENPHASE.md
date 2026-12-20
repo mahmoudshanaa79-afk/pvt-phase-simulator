@@ -1,4 +1,4 @@
-# The state of OpenPhase (November 2026)
+# The state of OpenPhase (December 2026)
 
 A short summary for a faculty reader. Every number on this page is recomputed
 from the engine or from a committed record by `tests/test_state_of_openphase.py`.
@@ -8,7 +8,8 @@ from the engine or from a committed record by `tests/test_state_of_openphase.py`
 OpenPhase is an educational phase-behaviour simulator for light hydrocarbons,
 built on the Peng–Robinson equation of state with classical mixing rules. It
 covers methane, ethane and propane, whose critical constants come from Yang &
-Richter (2025). It calculates:
+Richter (2025). Isobutane and n-butane are in the engine for validation only,
+not in the app. It calculates:
 - phase stability (tangent-plane distance);
 - two-phase flashes;
 - bubble and dew pressures;
@@ -28,6 +29,11 @@ such, never replaced by a guess.
 |---|---|---|
 | methane + ethane | 1.02 % AARD at 17 of 17 states | 8 of 17 states, 2.07 % AARD |
 | methane + propane | 1.01 % AARD at 23 of 23 states | 1 of 23 states |
+| methane + isobutane | 3.42 % AARD at 17 of 17 states | 0 of 17 states |
+| methane + n-butane | 3.55 % AARD at 19 of 19 states | 0 of 19 states |
+
+The butane errors are mostly larger than the measurement uncertainty, so they
+are a real weakness of the model at kij = 0.
 
 **Dew points are often ill-posed in PR, not wrong.** At most methane +
 propane states, PR has two dew pressures for the measured vapour, so the
@@ -62,9 +68,8 @@ alter results.
   liquid-density error of the held-out pure states from 8.74 % to 2.64 %
   (methane), but makes the worst near-critical error worse, and no measured
   mixture density has been compared.
-- **Components C1–C3 only.** Isobutane and n-butane are prepared on a draft
-  branch and wait for the owner's check of the published constants. CO2 and
-  N2 exist only as a plan.
+- **C1–C3 in the app.** Isobutane and n-butane are validated in the engine but
+  cannot be chosen in the app yet. CO2 and N2 exist only as a plan.
 - **Near a critical point** the stability test can wrongly call a state
   stable. No three-phase flash, C7+ characterisation or EOS tuning.
 
@@ -72,7 +77,7 @@ alter results.
 
 | Decision | Recommendation |
 |---|---|
-| Supply the six Yang & Richter (2025) Table 5 values for the butanes | **Do it.** Admission is one command, already dry-run on provisional values with the methane–ethane and methane–propane results unchanged (draft PR 47). |
+| Offer isobutane and n-butane in the app | **Do it as a separate change**, with the 3–4 % bubble-pressure error and the missing dew pressures stated next to the inputs (plan step 5 (a)). |
 | P10: faster envelope options that change result objects | **Approve option (b) only after a wider survey** shows no lost envelope points. Reject (a): it loses a branch and the hidden-root safety net. |
 | A second experimental source | **Fetch NIST ThermoML data from the desktop** (the web sessions' proxy blocks trc.nist.gov) and run the ready tools in `docs/SECOND_SOURCE_PLAN.md`. It is the most useful next piece of evidence. |
 | Volume translation default | **Keep it off** until measured mixture liquid densities are compared. |

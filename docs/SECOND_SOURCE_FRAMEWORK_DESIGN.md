@@ -38,7 +38,7 @@ Validation page show it with **its own provenance**. Nothing about the May
 1. **A source registry file**, for example `data/experimental/<sources>.json`
    (a frozen path; owner approval needed). It holds one entry per admitted source: source ID,
    data CSV path, manifest path and the systems it covers. Today it would have
-   one entry, May (2015) C1–C3. PR 47 would add the butanes file.
+   one entry, May (2015) C1–C3. PR 47 adds the butanes file.
 2. **One loader per source, one dataset pair per source.** The adapter
    becomes:
    - `load_validation_evidence(root) -> ValidationAdaptation`;

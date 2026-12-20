@@ -697,15 +697,15 @@ def test_app_code_contains_labels_but_no_thermodynamic_implementation() -> None:
         ),
         (
             "data/component_properties.csv",
-            "C6F6BA9AE9C2F4C7F257BBC09A75DF0D7065255868AA46BF3E8C81AC5A8B9B3A",
+            "73839CEEEE702E7DF92D0BEACE65E89E0553D90540DEE5AEAFDA461643C96449",
         ),
         (
             "docs/validation/module17_vle_validation.csv",
-            "EB924553F2F62692032C77016F5BD4B873C3ED97B5135EE84EB9990FC0CC5614",
+            "EB4945FFD359C0793F23009D1B0D811598D27AD9048FBB8A74A84A9F0CD92383",
         ),
         (
             "docs/validation/module17_vle_validation_summary.json",
-            "033A40234745133806E827062F72D86D4EBCD6E4191116C1DB292DAE3642F465",
+            "40FBE404D147752DE48F5E457766FEF427A70ED4F0AEE92BE3EFDBDAB1F739E7",
         ),
     ),
 )

@@ -142,3 +142,23 @@ def load_model_scope(repository_root: Path) -> ModelScope:
         ),
         validation_artifact=VALIDATION_ARTIFACT,
     )
+
+
+def validation_dataset_sentence(scope: ModelScope) -> str:
+    """Say which measured systems the record holds, and which the app lacks."""
+
+    names = scope.validation_system_names
+    listed = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
+    sentence = (
+        f"Existing experimental dataset: {scope.validation_state_count} measured "
+        f"VLE states of {listed}."
+    )
+    components = dict.fromkeys(part for name in names for part in name.split(" + "))
+    available = scope.verified_component_names
+    missing = [name for name in components if name not in available]
+    if missing:
+        sentence += (
+            f" {' and '.join(missing)} are here for validation only; "
+            "you cannot choose them in the app."
+        )
+    return sentence
