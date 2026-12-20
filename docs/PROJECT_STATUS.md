@@ -133,6 +133,21 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-21, desktop (second data source: Kandil et al. 2010):**
+  - The owner approved downloading the NIST ThermoML record for Kandil et al.
+    (2010), methane + isobutane at 151-251 K (doi 10.1021/je900971r; 19,978
+    bytes, SHA-256 in the manifest; not redistributed, same policy as May 2015).
+  - Done, on `kandil-2010-check` (stacked on `ppr78-study`): a read-only,
+    out-of-sample check (`docs/investigations/kandil_2010_check.md`), with a
+    checked extractor (the record gives the isobutane fraction, not methane's;
+    rows paired by state). Bubble AARD on its 10 states: kij = 0 3.08 %
+    (2/10 within U), PPR78 2004 1.68 % (8/10), E-PPR78 1.66 % (8/10), the
+    May-fitted 0.012 1.32 % (10/10). The May-fitted kij survives a data set it
+    never saw. The three states below 180 K (89-92 % methane) stay about 2.6-
+    3.7 % low under every model: kij has little leverage there (0.25-0.43 %
+    per 0.01) and they would need kij 0.06-0.14, so that error is not a kij
+    problem; they also carry the largest relative U(p) (7.2 and 4.2 %).
+  - Not changed: engine, data/, validation, defaults. Draft PR for review.
 - **2026-12-20, desktop (merged PR 47 and PR 74; predicted kij study):**
   - The owner approved merging PR 47 (butanes for validation) and PR 74 (the
     butane study); both merged, CI green on `master`. PR 75 (butanes in the app)
