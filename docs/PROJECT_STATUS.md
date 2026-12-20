@@ -133,6 +133,22 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-20, desktop (merged PR 47 and PR 74; predicted kij study):**
+  - The owner approved merging PR 47 (butanes for validation) and PR 74 (the
+    butane study); both merged, CI green on `master`. PR 75 (butanes in the app)
+    now targets `master` and stays a draft.
+  - Done, on `ppr78-study`: a read-only test of a published, predictive kij,
+    PPR78 (Jaubert & Mutelet 2004) and E-PPR78 (2022), on all 76 states
+    (`docs/investigations/ppr78_study.md`). Nothing is fitted. PPR78 (2004),
+    which predates the data, lowers the butane bubble AARD (3.42 -> 1.32 %,
+    3.50 -> 2.61 % on shared states) but raises it for ethane (0.92 -> 1.26 %)
+    and propane (1.01 -> 1.46 %). E-PPR78 is worse for propane and n-butane.
+    No published kij beats kij = 0 everywhere, so kij = 0 stays the default.
+  - Constants read from the torch-flash transcriptions; the 2004 set reproduces
+    the paper's Appendix A example, the 2022 set agrees with the tables on
+    wiki.whitson.com. The papers' PDFs were not downloaded.
+  - Next: the owner decides on PR 75 and on a second data source.
+
 - **2026-12-20, desktop (butane study and per-system accuracy table):**
   - Done, on `butanes-followup`, stacked on PR 47: plan step 6 with the Table 5
     constants (`docs/investigations/butane_study.md`). Fitted kij +0.0120

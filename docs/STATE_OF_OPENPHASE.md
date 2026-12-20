@@ -61,6 +61,9 @@ alter results.
 - **One experimental source.** Every measured state comes from May et al.
   (2015), one laboratory. A fitted kij of +0.0021 for methane + propane is
   calibration on that source, not validation.
+- **No predictive kij helps everywhere.** The published PPR78 kij roughly halves
+  the butane bubble-pressure error but makes ethane and propane worse
+  ([PPR78 study](investigations/ppr78_study.md)), so kij = 0 stays the default.
 - **Dew ambiguity.** Most measured methane + propane dew states have no
   unique PR answer, and the app shows none.
 - **Volume translation is not validated for mixtures.** The optional Péneloux
