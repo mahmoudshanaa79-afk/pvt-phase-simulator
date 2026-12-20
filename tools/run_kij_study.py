@@ -51,7 +51,10 @@ from pvt_phase_simulator.eos.saturation_pressure import (
     SaturationStatus,
     calculate_saturation_pressure,
 )
-from pvt_phase_simulator.experimental_validation import load_experimental_vle_dataset
+from pvt_phase_simulator.experimental_validation import (
+    COMPONENT_OBJECTS,
+    load_experimental_vle_dataset,
+)
 from pvt_phase_simulator.fluid_models import (
     ETHANE,
     METHANE,
@@ -79,6 +82,10 @@ BOOTSTRAP_RESAMPLES = 1000
 BOOTSTRAP_SEED = 20261101
 #: Temperatures closer than this belong to the same isotherm.
 ISOTHERM_GAP_K = 1.0
+
+#: Heavy-component names used by ``tools/run_butane_study.py`` for the verified
+#: Table 5 butanes; this study's own butane rows keep the provisional constants.
+VERIFIED_BUTANES = {"isobutane_table5": "isobutane", "n_butane_table5": "n_butane"}
 
 SUMMARY_FILE = "docs/investigations/kij_study.csv"
 STATES_FILE = "docs/investigations/kij_study_states.csv"
@@ -164,6 +171,8 @@ def heavy_component(name: str) -> Component:
         return ETHANE
     if name == "propane":
         return PROPANE
+    if name in VERIFIED_BUTANES:
+        return COMPONENT_OBJECTS[VERIFIED_BUTANES[name]]
     from tools import run_butane_preview as butanes
 
     return butanes.PROVISIONAL_COMPONENTS[name]

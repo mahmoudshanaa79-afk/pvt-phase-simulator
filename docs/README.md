@@ -36,6 +36,7 @@ run it.
 ### Investigations (evidence behind decisions)
 
 - [kij study (P6)](investigations/kij_study.md)
+- [Butane study: kij and the dew question](investigations/butane_study.md)
 - [Extended-envelope survey](investigations/envelope_survey.md)
 - [Validation with and without Newton refinement (P4)](investigations/validation_newton_comparison.md)
 - [App performance, before and after P9](investigations/app_performance.md)

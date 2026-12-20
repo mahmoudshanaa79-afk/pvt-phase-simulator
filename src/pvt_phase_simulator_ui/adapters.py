@@ -550,6 +550,43 @@ def validation_pressure_error_summary(
     return len(records), len(values), median(values) * 100.0, max(values) * 100.0
 
 
+def validation_error_by_system(
+    records: Sequence[ValidationPlotRecord], direction: str
+) -> tuple[tuple[str, int, int, float | None, float | None, float | None], ...]:
+    """Per system: id, states, converged, AARD, bias and worst error in percent.
+
+    Errors are over converged states only; a system with none has no error, not
+    a zero one.
+    """
+
+    if direction not in {"bubble", "dew"}:
+        raise ValueError("direction must be 'bubble' or 'dew'")
+    rows: list[tuple[str, int, int, float | None, float | None, float | None]] = []
+    for system in dict.fromkeys(record.system_id for record in records):
+        chosen = [record for record in records if record.system_id == system]
+        errors = [
+            100.0 * float(value)
+            for record in chosen
+            if (value := getattr(record, f"{direction}_pressure_relative_error"))
+            is not None
+        ]
+        if not errors:
+            rows.append((system, len(chosen), 0, None, None, None))
+            continue
+        sizes = [abs(error) for error in errors]
+        rows.append(
+            (
+                system,
+                len(chosen),
+                len(errors),
+                sum(sizes) / len(sizes),
+                sum(errors) / len(errors),
+                max(sizes),
+            )
+        )
+    return tuple(rows)
+
+
 def status_text(value: object) -> str:
     raw = value.value if hasattr(value, "value") else str(value)
     return str(raw).replace("_", " ").capitalize()

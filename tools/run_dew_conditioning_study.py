@@ -39,6 +39,7 @@ from pvt_phase_simulator.eos.saturation_pressure import (
     calculate_saturation_pressure,
 )
 from pvt_phase_simulator.experimental_validation import (
+    COMPONENT_OBJECTS,
     ExperimentalVLEPoint,
     load_experimental_vle_dataset,
 )
@@ -51,7 +52,12 @@ from pvt_phase_simulator.fluid_models import (
     MixtureComponent,
 )
 
-HEAVY: dict[str, Component] = {"ethane": ETHANE, "propane": PROPANE}
+HEAVY: dict[str, Component] = {"ethane": ETHANE, "propane": PROPANE} | {
+    # Used by tools/run_butane_study.py; this tool's own output is CH4+C2 and CH4+C3.
+    name: COMPONENT_OBJECTS[name]
+    for name in ("isobutane", "n_butane")
+    if name in COMPONENT_OBJECTS
+}
 #: Liquid CH4 fractions at which PR's isotherm is sampled. Only converged bubble
 #: solves are kept, so an isolated failure inside the range is simply skipped.
 GRID = tuple(round(0.01 * index, 2) for index in range(1, 100))

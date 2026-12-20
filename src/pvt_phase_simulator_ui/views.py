@@ -68,6 +68,7 @@ from pvt_phase_simulator_ui.adapters import (
     location_relative_to_envelope,
     stability_verdict_note,
     status_text,
+    validation_error_by_system,
     validation_pressure_error_summary,
 )
 from pvt_phase_simulator_ui.context import session, unit_preferences
@@ -92,6 +93,7 @@ from pvt_phase_simulator_ui.model_scope import (
     ModelScope,
     load_model_scope,
     validation_dataset_sentence,
+    validation_system_name,
 )
 from pvt_phase_simulator_ui.reports import export_engineering_report_html
 from pvt_phase_simulator_ui.solver_codes import (
@@ -1548,6 +1550,28 @@ def render_validation() -> None:
     summary[1].metric(f"{selected.capitalize()} error records", str(error_count))
     summary[2].metric("Median absolute pressure error", _optional(median_error) + "%")
     summary[3].metric("Worst absolute pressure error", _optional(worst_error) + "%")
+    st.dataframe(
+        pd.DataFrame(
+            {
+                "System": validation_system_name(system),
+                "States": states,
+                "Converged": converged,
+                "Average error, AARD (%)": aard,
+                "Bias (%)": bias,
+                "Worst error (%)": worst,
+            }
+            for system, states, converged, aard, bias, worst in (
+                validation_error_by_system(records, selected)
+            )
+        ).round(2),
+        hide_index=True,
+        width="stretch",
+        key="validation_by_system",
+    )
+    st.caption(
+        f"{selected.capitalize()} pressure errors over converged states only. "
+        "An empty error means no state converged to a unique pressure."
+    )
     with st.status("Rendering Module 21 validation figures…") as status:
         figures = (
             _presentation_figure(

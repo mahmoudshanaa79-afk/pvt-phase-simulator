@@ -140,10 +140,10 @@ METHOD = """## Method
 BUTANE_INTRO = """## Provisional butane evidence
 
 CH4+isobutane and CH4+n-butane, May et al. (2015), from the butane preview.
-The butane critical constants are **provisional** (CoolProp 6.6.0, not yet
-checked against the project's source of record), and these points are not part
-of the validation record. The results are shown separately and are not used in
-the recommendation.
+The butane critical constants here are **provisional** (CoolProp 6.6.0). The
+results are shown separately and are not used in the recommendation. They are
+**superseded**: `docs/investigations/butane_study.md` repeats them with the
+verified Table 5 constants.
 """
 
 
@@ -256,8 +256,8 @@ def limits() -> str:
 
 - **One source.** Every state comes from May et al. (2015), one laboratory and
   one apparatus. A kij fitted here could absorb that source's systematic error.
-- **Two binaries.** CH4+C2 and CH4+C3 only; the butane results use provisional
-  constants.
+- **Two binaries.** CH4+C2 and CH4+C3 only; the butane results here use
+  provisional constants (see `docs/investigations/butane_study.md`).
 - **kij is constant.** Its temperature dependence is ignored. The
   leave-one-isotherm-out table is the only check of that assumption, and most
   isotherms hold one or two states.

@@ -117,8 +117,9 @@ recomputed from the engine by the tests.
    survey supports it; adopting it is a one-line app setting change plus a
    test.
 4. **Owner:** review the butane accuracy and approve or decline merging PR 47
-   (validation only). After that, plan step 6 (rerun the kij and dew studies
-   with the final constants) and step 5 (a) (the butanes in the app).
+   (validation only), then the follow-up PR with the butane study and the
+   per-system accuracy table. After that, plan step 5 (a) (the butanes in the
+   app), where a suggested, never silent, kij is worth deciding on.
 5. **Desktop:** follow the "Next attempt" checklist in
    `docs/SECOND_SOURCE_PLAN.md` (ThermoML search API, the archive page, the
    2026 Int. J. Thermophys. paper's supplementary data), then run
@@ -131,6 +132,19 @@ recomputed from the engine by the tests.
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-20, desktop (butane study and per-system accuracy table):**
+  - Done, on `butanes-followup`, stacked on PR 47: plan step 6 with the Table 5
+    constants (`docs/investigations/butane_study.md`). Fitted kij +0.0120
+    (CH4+iC4) and +0.0098 (CH4+nC4) bring the bubble AARD to about 1.1 % and
+    1.6 % over all states, but the highest-pressure CH4+nC4 states get worse
+    (state 008: +4.5 % to +6.7 %). This is
+    calibration on one source and is applied nowhere. The two `not_found`
+    dew states have no PR dew pressure to find. The Validation page now shows
+    accuracy per system. The published CH4+C2 and CH4+C3 studies are unchanged.
+  - Open PRs: 47 (butanes, draft), its follow-up (draft) and 72 (v1.9.0 draft).
+  - Next: the owner reviews the butanes; then the butanes in the app (plan
+    step 5 (a)).
 
 - **2026-12-20, desktop (butanes admitted on the draft branch, not merged):**
   - Done: the six Table 5 values were read from the open-access article, shown

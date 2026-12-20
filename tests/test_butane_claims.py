@@ -9,7 +9,12 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+from streamlit.testing.v1 import AppTest
 
+from pvt_phase_simulator_ui.adapters import (
+    load_module17_records,
+    validation_error_by_system,
+)
 from pvt_phase_simulator_ui.model_scope import (
     load_model_scope,
     validation_dataset_sentence,
@@ -148,3 +153,51 @@ def test_the_validation_page_says_the_butanes_are_validation_only() -> None:
         "and n-Butane are here for validation only; you cannot choose them in the "
         "app."
     )
+
+
+@pytest.mark.parametrize("direction", ("bubble", "dew"))
+def test_the_per_system_table_matches_the_protected_summary(direction: str) -> None:
+    rows = validation_error_by_system(load_module17_records(ROOT), direction)
+    systems = json.loads(SUMMARY.read_text(encoding="utf-8"))["systems"]
+    assert [row[0] for row in rows] == [item["system_id"] for item in systems]
+    for (_, states, converged, aard, bias, worst), item in zip(
+        rows, systems, strict=True
+    ):
+        metrics = item[f"production_selected_{direction}_metrics"]
+        assert (states, converged) == (
+            metrics["source_count"],
+            metrics["success_count"],
+        )
+        for shown, key in (
+            (aard, "pressure_aard_percent"),
+            (bias, "pressure_bias_percent"),
+            (worst, "pressure_maximum_absolute_relative_percent"),
+        ):
+            recorded = metrics[key]
+            assert shown == (
+                None if recorded is None else pytest.approx(recorded, rel=1e-9)
+            )
+    with pytest.raises(ValueError, match="direction"):
+        validation_error_by_system((), "flash")
+
+
+@pytest.mark.parametrize("direction", ("bubble", "dew"))
+def test_the_validation_page_shows_the_table(direction: str) -> None:
+    app = AppTest.from_file(ROOT / "streamlit_app.py", default_timeout=60).run()
+    app.switch_page("src/pvt_phase_simulator_ui/pages/validation.py").run()
+    app.session_state["validation_direction"] = direction
+    app.run()
+    assert not app.exception
+    table = next(
+        item.value for item in app.dataframe if "Worst error (%)" in item.value
+    )
+    assert list(table["System"]) == [
+        "Methane + Ethane",
+        "Methane + Propane",
+        "Methane + Isobutane",
+        "Methane + n-Butane",
+    ]
+    if direction == "dew":
+        assert table["Average error, AARD (%)"].isna().tolist()[2:] == [True, True]
+    else:
+        assert table["Average error, AARD (%)"].tolist() == [1.02, 1.01, 3.42, 3.55]
