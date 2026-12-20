@@ -36,6 +36,7 @@ from pvt_phase_simulator.eos.saturation_pressure import (
     SaturationStatus,
     calculate_saturation_pressure,
 )
+from pvt_phase_simulator.fluid_models import FluidMixture
 from pvt_phase_simulator.plotting import (
     CompositionDisplay,
     plot_critical_solver_conditioning,
@@ -54,7 +55,7 @@ from pvt_phase_simulator.plotting import (
     PressureUnit as PlotPressureUnit,
 )
 from pvt_phase_simulator_ui.adapters import (
-    COMPONENT_NAMES,
+    ALL_COMPONENT_NAMES,
     MAXIMUM_PRESSURE_PA,
     MAXIMUM_TEMPERATURE_K,
     MINIMUM_PRESSURE_PA,
@@ -552,7 +553,14 @@ def _status_rows(rows: list[tuple[str, object, str]]) -> None:
     )
 
 
+def _names(mixture: FluidMixture) -> tuple[str, ...]:
+    """Component names of a result, in the order of its compositions."""
+
+    return tuple(item.component.name for item in mixture.components)
+
+
 def _composition_table(result: TwoPhaseFlashResult) -> None:
+    names = _names(result.feed_mixture)
     rows: dict[str, tuple[float, ...]] = {
         "Feed": tuple(
             100.0 * item.mole_fraction for item in result.feed_mixture.components
@@ -565,11 +573,11 @@ def _composition_table(result: TwoPhaseFlashResult) -> None:
     if result.vapor_phase is not None:
         rows["Vapor"] = tuple(100.0 * value for value in result.vapor_phase.composition)
     st.dataframe(
-        pd.DataFrame(rows, index=COMPONENT_NAMES).T,
+        pd.DataFrame(rows, index=names).T,
         width="stretch",
         column_config={
             name: st.column_config.NumberColumn(name, format="%.6g mol %%")
-            for name in COMPONENT_NAMES
+            for name in names
         },
     )
 
@@ -602,7 +610,7 @@ def _flash_details(result: TwoPhaseFlashResult) -> None:
         ]
     )
     component_rows: list[dict[str, object]] = []
-    for index, name in enumerate(COMPONENT_NAMES):
+    for index, name in enumerate(_names(result.feed_mixture)):
         component_rows.append(
             {
                 "Component": name,
@@ -680,7 +688,7 @@ def _render_model_scope_panel() -> None:
     scope = _model_scope()
     units = unit_preferences()
     components = ", ".join(scope.verified_component_names)
-    systems = " and ".join(scope.validation_system_names)
+    systems = ", ".join(scope.validation_system_names)
     temperature_min, temperature_max = (
         _display_temperature(value, units)
         for value in scope.validation_temperature_range_k
@@ -1029,7 +1037,9 @@ def _incipient_text(result: SaturationPressureResult) -> str:
     composition = " / ".join(
         f"{name} {100.0 * value:.4g}"
         for name, value in zip(
-            COMPONENT_NAMES, result.incipient_composition, strict=True
+            ALL_COMPONENT_NAMES[: len(result.incipient_composition)],
+            result.incipient_composition,
+            strict=True,
         )
     )
     return f"Incipient {phase}: {composition} mol % · "
@@ -1256,7 +1266,8 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
         "Pressure or temperature turning indicators are continuation geometry, "
         "not certified critical points."
     )
-    component = st.selectbox("Composition component", COMPONENT_NAMES)
+    names = _names(result.feed_mixture)
+    component = st.selectbox("Composition component", names)
     branch = cast(
         Literal["bubble", "dew"],
         st.segmented_control(
@@ -1273,7 +1284,7 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
                     plot_phase_compositions(
                         result,
                         branch=branch,
-                        component_index=COMPONENT_NAMES.index(component),
+                        component_index=names.index(component),
                         display=CompositionDisplay.MOL_PERCENT,
                         pressure_unit=PlotPressureUnit.PA,
                     ),

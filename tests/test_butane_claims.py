@@ -146,12 +146,10 @@ def test_the_summary_pages(system: str) -> None:
     )
 
 
-def test_the_validation_page_says_the_butanes_are_validation_only() -> None:
+def test_the_validation_page_names_every_measured_system() -> None:
     assert validation_dataset_sentence(load_model_scope(ROOT)) == (
         "Existing experimental dataset: 76 measured VLE states of Methane + Ethane, "
-        "Methane + Propane, Methane + Isobutane and Methane + n-Butane. Isobutane "
-        "and n-Butane are here for validation only; you cannot choose them in the "
-        "app."
+        "Methane + Propane, Methane + Isobutane and Methane + n-Butane."
     )
 
 

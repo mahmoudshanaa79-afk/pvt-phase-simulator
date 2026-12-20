@@ -11,6 +11,8 @@ import streamlit as st
 
 from pvt_phase_simulator.eos.flash import calculate_two_phase_flash
 from pvt_phase_simulator_ui.adapters import (
+    BUTANE_NOTE,
+    COMPONENT_NAMES,
     KIJ_HELP,
     KIJ_KEYS,
     KIJ_MAXIMUM,
@@ -194,6 +196,20 @@ def _kij_inputs(values: tuple[float, ...]) -> tuple[float, float, float]:
     return (entered[0], entered[1], entered[2])
 
 
+def _butane_inputs() -> tuple[float, float]:
+    """The optional butane amounts, with what is known about their accuracy."""
+
+    with st.expander("More components: butanes", expanded=False):
+        isobutane = st.number_input(
+            "Isobutane (mol %)", format="%.15g", key="isobutane_pct"
+        )
+        n_butane = st.number_input(
+            "n-Butane (mol %)", format="%.15g", key="n_butane_pct"
+        )
+        st.caption(BUTANE_NOTE)
+    return isobutane, n_butane
+
+
 def _input_form() -> tuple[ScientificInputs | None, bool]:
     with st.sidebar:
         # Capture any field edits from the prior browser event before building
@@ -265,7 +281,7 @@ def _input_form() -> tuple[ScientificInputs | None, bool]:
                 key="pressure_value",
             )
             if selected_example is None:
-                values = (methane, ethane, propane)
+                values: tuple[float, ...] = (methane, ethane, propane)
             else:
                 values = (
                     selected_example.methane_pct,
@@ -275,6 +291,13 @@ def _input_form() -> tuple[ScientificInputs | None, bool]:
                 temperature = float(session()["temperature_value"])
                 pressure = float(session()["pressure_value"])
             kij = _kij_inputs(values)
+            butanes = _butane_inputs()
+            if selected_example is not None:
+                butanes = (
+                    selected_example.isobutane_pct,
+                    selected_example.n_butane_pct,
+                )
+            values += butanes
             try:
                 # Validate the displayed fields, but construct scientific identity
                 # from the authoritative SI state maintained by the unit callback.
@@ -332,14 +355,19 @@ def _header() -> None:
     st.caption("OPENPHASE")
     st.title("Hydrocarbon Phase Behavior")
     submitted = session().get("submitted_inputs")
+    count = len(COMPONENT_NAMES)
+    if isinstance(submitted, ScientificInputs):
+        count = len(submitted.component_names)
     if isinstance(submitted, ScientificInputs) and submitted.uses_kij:
         st.badge(USER_KIJ_BADGE, icon=":material/tune:", color="orange")
         st.caption(
-            "Peng-Robinson EOS - 3 verified components - "
+            f"Peng-Robinson EOS - {count} verified components - "
             f"{submitted.binary_interaction_assumption}"
         )
     else:
-        st.caption("Peng-Robinson EOS - 3 verified components - kij = 0")
+        st.caption(f"Peng-Robinson EOS - {count} verified components - kij = 0")
+    if isinstance(submitted, ScientificInputs) and submitted.uses_butanes:
+        st.warning(BUTANE_NOTE, icon=":material/info:")
 
 
 def run_app() -> None:

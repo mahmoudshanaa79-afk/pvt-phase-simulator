@@ -89,6 +89,9 @@ def test_streamlit_apptest_starts_and_exposes_explicit_form_boundary() -> None:
         "kij C1–C2 (not in mixture)",
         "kij C1–C3",
         "kij C2–C3 (not in mixture)",
+        # The optional butanes (collapsed), zero unless entered.
+        "Isobutane (mol %)",
+        "n-Butane (mol %)",
     ]
     assert [button.label for button in app.button] == ["Load case", "RUN FLASH"]
     assert app.button[0].disabled
@@ -269,10 +272,15 @@ def test_overview_exposes_repository_backed_model_and_limitations_panel() -> Non
 def test_model_scope_reads_recorded_component_and_validation_provenance() -> None:
     scope = load_model_scope(ROOT)
 
-    # The butanes are admitted for validation only (plan option b): they join
-    # the validation record, not the app's calculation components.
+    # The butanes are in the validation record and optional in the app.
     admitted = butanes_admitted()
-    assert scope.verified_component_names == ("Methane", "Ethane", "Propane")
+    assert scope.verified_component_names == (
+        "Methane",
+        "Ethane",
+        "Propane",
+        "Isobutane",
+        "n-Butane",
+    )
     assert scope.validation_state_count == (76 if admitted else 40)
     assert scope.validation_system_names == (
         "Methane + Ethane",
@@ -306,6 +314,8 @@ def test_example_selection_populates_inputs_without_populating_results() -> None
         0.0,  # kij C1–C2
         0.0,  # kij C1–C3
         0.0,  # kij C2–C3
+        0.0,  # isobutane
+        0.0,  # n-butane
     ]
     assert app.session_state["submitted_inputs"] is None
     assert app.session_state["results"] == {}
