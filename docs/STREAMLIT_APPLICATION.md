@@ -448,6 +448,13 @@ engine for the stated case:
 model without a failing test. The real-browser smoke test turns Learn mode on
 and off.
 
+## Validation page: accuracy per system
+
+After **GENERATE VALIDATION FIGURES**, a table gives the states, converged
+states, average error (AARD), bias and worst error for each binary, so the
+larger butane errors are visible and not averaged into the others. Errors cover
+converged states only. A system with none shows an empty error, never zero.
+
 ## Validation page: further evidence
 
 Below the Module 17 figures, the Validation page shows three evidence tabs. Each

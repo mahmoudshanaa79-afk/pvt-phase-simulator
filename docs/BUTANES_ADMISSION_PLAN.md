@@ -160,6 +160,14 @@ separate app PR with its own AppTests and browser test.
 
 ## Step 6: follow-on evidence (not frozen)
 
+**Done on 20 December 2026, in a narrower form.** A separate tool,
+`tools/run_butane_study.py`, repeats the kij and dew-conditioning studies on the
+butanes with the Table 5 constants
+([report](investigations/butane_study.md)). The published CH4+C2 and CH4+C3
+study files were not regenerated, because the app and Lab 4 quote them.
+`tools/run_hidden_dew_root_check.py` was not extended to the butanes: none of
+their dew states is reported as unique. The original step was:
+
 - Rerun `tools/run_kij_study.py`. The butane systems become production systems
   instead of "provisional butane evidence". Move them from
   `PROVISIONAL_SYSTEMS` to `PRODUCTION_SYSTEMS`, and drop the preview loader.

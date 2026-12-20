@@ -103,7 +103,9 @@ def _property_sources() -> tuple[RecordedSource, ...]:
     return tuple(sources.values())
 
 
-def _validation_system_name(system_id: str) -> str:
+def validation_system_name(system_id: str) -> str:
+    """Display name of a record system, for example Methane + Ethane."""
+
     component_ids = SYSTEM_COMPONENTS.get(system_id)
     if component_ids is None:
         return system_id
@@ -129,9 +131,7 @@ def load_model_scope(repository_root: Path) -> ModelScope:
         verified_component_names=_verified_component_names(),
         interaction_policy=BinaryInteractionPolicy.DEFAULT_ZERO,
         validation_state_count=len(records),
-        validation_system_names=tuple(
-            _validation_system_name(item) for item in systems
-        ),
+        validation_system_names=tuple(validation_system_name(item) for item in systems),
         validation_temperature_range_k=(min(temperatures), max(temperatures)),
         validation_pressure_range_pa=(min(pressures_pa), max(pressures_pa)),
         property_sources=_property_sources(),
