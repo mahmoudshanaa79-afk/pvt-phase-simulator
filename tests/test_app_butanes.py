@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from pvt_phase_simulator.eos.critical_point import solve_mixture_critical_point
 from pvt_phase_simulator.eos.flash import calculate_two_phase_flash
 from pvt_phase_simulator.experimental_validation import COMPONENT_OBJECTS
 from pvt_phase_simulator.fluid_models import METHANE, FluidMixture, MixtureComponent
@@ -82,6 +83,28 @@ def test_the_flash_equals_the_engine_on_the_plain_binary() -> None:
     assert app.vapor_phase.composition[4] == pytest.approx(
         binary.vapor_phase.composition[1], rel=1e-8
     )
+
+
+@pytest.mark.parametrize(
+    ("temperature_k", "pressure_pa", "status"),
+    ((340.0, 11.0e6, "converged"), (300.0, 5.0e6, "line_search_failed")),
+)
+def test_absent_components_do_not_change_the_critical_solver(
+    temperature_k: float, pressure_pa: float, status: str
+) -> None:
+    """A distant start fails, and is reported so, with or without the zeros."""
+
+    inputs = validate_scientific_inputs(FIVE, 300.0, 5.0)
+    plain = FluidMixture(
+        tuple(item for item in inputs.mixture().components if item.mole_fraction > 0.0)
+    )
+    with_zeros = solve_mixture_critical_point(
+        inputs.mixture(), temperature_k, pressure_pa
+    )
+    without = solve_mixture_critical_point(plain, temperature_k, pressure_pa)
+    assert with_zeros.status.value == without.status.value == status
+    assert with_zeros.temperature_k == pytest.approx(without.temperature_k, rel=1e-9)
+    assert with_zeros.pressure_pa == pytest.approx(without.pressure_pa, rel=1e-9)
 
 
 def test_a_user_kij_says_that_the_butane_pairs_stay_at_zero() -> None:
