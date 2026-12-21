@@ -133,6 +133,19 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-21, desktop (critical points and a retrograde dew curve):**
+  - Done, on `phase-boundary-check`: `tools/run_phase_boundary_check.py`
+    compares Peng-Robinson (kij = 0) with three measured methane + propane
+    critical points (Seneviratne et al. 2017) and seven phase-boundary points of
+    a lean natural gas (Cristancho et al. 2011). GERG-2008 values are generated
+    offline with CoolProp 6.6.0.
+  - Critical points: the envelope start finds 3/3, Kay's rule 1/3. PR is within
+    6.2 K of GERG-2008; both miss the methane-rich measurement by about 27 K.
+  - Dew curve: at 4 of 7 temperatures PR has two dew pressures and the solver
+    returns `MULTIPLE_SATURATION_ROOTS`; the measurements lie on both branches.
+    PR's cricondentherm is at least 0.98 K too cold (GERG-2008: 1.31 K).
+  - Not changed: engine, `data/`, validation artifacts, defaults.
+
 - **2026-12-21, desktop (verification against an independent program):**
   - Done, on `coolprop-verification`: the engine solved the same 364 PR cases
     as CoolProp 6.6.0 (its own cubic backend and algorithms, loaded with the
