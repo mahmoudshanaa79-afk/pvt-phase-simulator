@@ -142,7 +142,7 @@ def test_the_known_limits_name_components_kij_source_and_input_range() -> None:
     scope = load_model_scope(ROOT)
     app = AppTest.from_file(ROOT / "streamlit_app.py", default_timeout=60).run()
     text = " ".join(item.value for item in app.markdown)
-    assert "**Methane, Ethane, Propane**" in text
+    assert "**Methane, Ethane, Propane, Isobutane, n-Butane**" in text
     assert "**kij = 0**" in text
     source = short_citation(scope.validation_source.citation)
     assert source == "May et al. (2015)"
