@@ -117,6 +117,12 @@ dew pressures, and the engine reports *inconclusive* instead of picking one
   n-butane (sidebar, *More components: butanes*). Butane bubble pressures are
   less accurate, and mixtures of a butane with ethane or propane have not been
   compared with data.
+- **CO2, N2 and H2S are in the engine but not yet in the app.** Their pairs use
+  predicted (PPR78) kij values. Against 801 measured bubble pressures the
+  typical error is 2 % (median), and 3.8 % on average; seven gas pairs have no
+  measurements to compare with
+  ([`docs/investigations/gas_study.md`](docs/investigations/gas_study.md)).
+  Mixtures with CO2 are refused below 216.6 K, where solid CO2 can form.
 - **Near a critical point**, the stability test can wrongly call a state
   stable. Treat near-critical classifications with caution.
 - **The first phase envelope of a case is slow** (the page states the expected

@@ -42,6 +42,17 @@ type CanonicalBinaryInteractionPairs = tuple[CanonicalBinaryInteractionPair, ...
 
 DERIVED_PARAMETER_ERROR_FACTOR: Final = 32.0
 
+#: Below this temperature a mixture containing CO2 is refused. It is the triple
+#: point of pure CO2, 216.592 K, rounded up. It is a safety limit, not a
+#: freezing-point calculation: under high pressure pure CO2 freezes a few kelvin
+#: higher, and a mixture poor in CO2 may stay fluid well below it.
+CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K: Final = 216.6
+CARBON_DIOXIDE_NAME: Final = "Carbon dioxide"
+
+
+class SolidCarbonDioxideError(ValueError):
+    """The state may contain solid CO2, which this fluid-only model lacks."""
+
 
 class BinaryInteractionPolicy(StrEnum):
     """Policy for omitted off-diagonal dimensionless ``k_ij`` values.
@@ -680,6 +691,27 @@ def calculate_mixture_B_parameter(
     return B_mix
 
 
+def require_no_solid_carbon_dioxide(
+    mixture: FluidMixture, temperature_k: float
+) -> None:
+    """Refuse a CO2 mixture at a temperature where pure CO2 can freeze.
+
+    Every equation-of-state evaluation of a mixture passes through here, so no
+    solver can return a fluid-only answer for such a state.
+    """
+
+    if temperature_k >= CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K:
+        return
+    for item in mixture.components:
+        if item.component.name == CARBON_DIOXIDE_NAME and item.mole_fraction > 0.0:
+            raise SolidCarbonDioxideError(
+                "Mixtures containing carbon dioxide are not calculated below "
+                f"{CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K:g} K: solid CO2 can form "
+                "there and this model has no solid phase "
+                f"(requested temperature {temperature_k:g} K)."
+            )
+
+
 def calculate_peng_robinson_mixture_parameters(
     mixture: FluidMixture,
     temperature_k: float,
@@ -694,9 +726,14 @@ def calculate_peng_robinson_mixture_parameters(
     ``DEFAULT_ZERO`` records every omitted off-diagonal pair as an explicit
     modelling assumption. ``REQUIRE_ALL_PAIRS`` rejects any omitted pair;
     explicitly supplied zero coefficients count as supplied data.
+
+    A mixture containing carbon dioxide is refused below
+    ``CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K``: solid CO2 can form there and this
+    model has no solid phase.
     """
 
     _require_non_negative(pressure_pa, "pressure_pa")
+    require_no_solid_carbon_dioxide(mixture, temperature_k)
     component_parameters = tuple(
         calculate_pure_component_mixture_parameters(item, temperature_k)
         for item in mixture.components

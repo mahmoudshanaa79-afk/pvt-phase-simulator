@@ -133,6 +133,20 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-21, desktop (CO2, N2 and H2S in the engine; draft PR):**
+  - Owner approved step 1: the three gases in the frozen `data/` and engine,
+    PPR78 kij for their pairs, and a block on CO2 mixtures below 216.6 K.
+    Hydrocarbon pairs keep kij = 0, so the golden master and validation
+    records are byte-identical; only the `component_properties.csv` pin moved.
+  - Constants: Yang & Richter (2025) Table 5, read on 2026-12-21, methane read
+    as a control. PPR78 group constants: Privat's thesis (2008) Table II.4, all
+    28 used checked against a second copy.
+  - Evidence: `tools/run_gas_study.py` scores 801 bubble pressures (14 NIST
+    ThermoML records, 11 pairs): average error 15.7 % at kij = 0, 3.8 % with
+    PPR78, on the 722 states both solve. Seven pairs have no data.
+  - Not done: app support (kij depends on temperature, so the envelope pages
+    need a decision), mixtures of three or more gases against data, dew points.
+
 - **2026-12-21, desktop (merged PRs 75 to 81; two wording corrections):**
   - The owner approved the merges; PRs 75, 76, 77, 79, 78, 80 and 81 are in
     `master` with CI green. The app now has the butanes and the envelope start.

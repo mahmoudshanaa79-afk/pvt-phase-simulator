@@ -1,10 +1,17 @@
 # Carbon dioxide and nitrogen: admission plan
 
-**Status: plan only (owner approval D, 8 November 2026: documentation only).**
-Nothing in `data/`, the engine or the app is changed. Every literature source
-below is marked **not verified**: from the web session, the NIST ThermoML
-pages (trc.nist.gov), doi.org and the publishers' sites did not resolve, so no
-record could be opened. No number from an unverified source is used here.
+**Status, 21 December 2026: engine step done, app not yet.** With the owner's
+approval, CO2, N2 and H2S are in the component database (Yang & Richter 2025,
+Table 5; `data/gases_table5_values.json`), pairs that contain them take the
+PPR78 kij(T) of `pvt_phase_simulator.eos.predictive_kij`, and every mixture
+containing CO2 is refused below 216.6 K (no solid phase). The engine was scored
+against 801 measured bubble pressures from 14 papers:
+[`investigations/gas_study.md`](investigations/gas_study.md). The app does not
+offer these gases yet.
+
+The plan below is kept as it was written on 8 November 2026 (owner approval D:
+documentation only). Its "not verified" marks describe that day; the sources
+actually used are listed in the study.
 
 ## Why these two
 

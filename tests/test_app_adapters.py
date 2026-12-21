@@ -697,7 +697,7 @@ def test_app_code_contains_labels_but_no_thermodynamic_implementation() -> None:
         ),
         (
             "data/component_properties.csv",
-            "73839CEEEE702E7DF92D0BEACE65E89E0553D90540DEE5AEAFDA461643C96449",
+            "50B369DC2296EAB471E0C760B86D0D06C66B63A84BC87A7A2AB0BE6EB79BFE03",
         ),
         (
             "docs/validation/module17_vle_validation.csv",

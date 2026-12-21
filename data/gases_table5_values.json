@@ -1,0 +1,35 @@
+{
+  "source": "Yang & Richter (2025), J. Chem. Eng. Data 70 (8) 2911-2946, Table 5, doi:10.1021/acs.jced.5c00110 (open access); values entered as printed.",
+  "read_by": "Claude (desktop session), with the project owner's approval",
+  "read_on": "2026-12-21",
+  "control": "The methane row of the same table was read at the same time and equals the value already in the database (190.564 K, 4599.20 kPa, 0.011420).",
+  "components": {
+    "carbon_dioxide": {
+      "canonical_name": "Carbon dioxide",
+      "aliases": "CO2",
+      "cas": "124-38-9",
+      "critical_temperature_k": "304.128",
+      "critical_pressure_kpa": "7377.30",
+      "acentric_factor": "0.223940",
+      "original_source_as_printed": "REFPROP"
+    },
+    "nitrogen": {
+      "canonical_name": "Nitrogen",
+      "aliases": "N2",
+      "cas": "7727-37-9",
+      "critical_temperature_k": "126.192",
+      "critical_pressure_kpa": "3395.80",
+      "acentric_factor": "0.037200",
+      "original_source_as_printed": "REFPROP"
+    },
+    "hydrogen_sulfide": {
+      "canonical_name": "Hydrogen sulfide",
+      "aliases": "H2S",
+      "cas": "7783-06-4",
+      "critical_temperature_k": "373.100",
+      "critical_pressure_kpa": "9000.00",
+      "acentric_factor": "0.100500",
+      "original_source_as_printed": "REFPROP"
+    }
+  }
+}

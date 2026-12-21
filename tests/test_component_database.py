@@ -60,6 +60,9 @@ SOURCED_VALUES = {
     "propane": ("Propane", 369.890, 4_251_200.0, 0.152100),
     "isobutane": ("Isobutane", 407.81, 3629000.0, 0.184),
     "n_butane": ("n-Butane", 425.125, 3796000.0, 0.201),
+    "carbon_dioxide": ("Carbon dioxide", 304.128, 7377300.0, 0.22394),
+    "nitrogen": ("Nitrogen", 126.192, 3395800.0, 0.0372),
+    "hydrogen_sulfide": ("Hydrogen sulfide", 373.1, 9000000.0, 0.1005),
 }
 SOURCE_REFERENCE_NAME = "Yang & Richter (2025), Journal of Chemical & Engineering Data"
 SOURCE_DOI = "10.1021/acs.jced.5c00110"
@@ -69,6 +72,9 @@ SOURCE_RECORDS = {
     "propane": "74-98-6",
     "isobutane": "75-28-5",
     "n_butane": "106-97-8",
+    "carbon_dioxide": "124-38-9",
+    "nitrogen": "7727-37-9",
+    "hydrogen_sulfide": "7783-06-4",
 }
 PROJECT_DATABASE_PATH = (
     Path(__file__).resolve().parents[1] / "data" / "component_properties.csv"
@@ -117,7 +123,11 @@ def test_default_database_loads_all_components_in_stable_order() -> None:
         "methane",
         "ethane",
         "propane",
-    ) + (("isobutane", "n_butane") if butanes_admitted() else ())
+    ) + (("isobutane", "n_butane") if butanes_admitted() else ()) + (
+        "carbon_dioxide",
+        "nitrogen",
+        "hydrogen_sulfide",
+    )
     assert database.records == load_component_database().records
 
 
