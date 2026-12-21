@@ -101,8 +101,8 @@ recomputed from the engine by the tests.
 - Volume translation in the solvers or in exports. The optional Péneloux table
   on Overview is display-only and fitted to pure saturated liquids, so liquid
   densities of mixtures are still not quantitative.
-- Components beyond C1–C3 in the app (the butanes are in the engine and the
-  validation record only; CO2 and N2 not started).
+- Components beyond C1–C4 (CO2 and N2 not started), and a kij input for the
+  butane pairs.
 - Fitted kij as a default: kij is optional and user-supplied, never applied
   silently.
 - More than one experimental source.
@@ -118,8 +118,8 @@ recomputed from the engine by the tests.
    test.
 4. **Owner:** review the butane accuracy and approve or decline merging PR 47
    (validation only), then the follow-up PR with the butane study and the
-   per-system accuracy table. After that, plan step 5 (a) (the butanes in the
-   app), where a suggested, never silent, kij is worth deciding on.
+   per-system accuracy table. Last, the draft with the butanes in the app (plan
+   step 5 (a)). An optional kij for the butane pairs is worth deciding on then.
 5. **Desktop:** follow the "Next attempt" checklist in
    `docs/SECOND_SOURCE_PLAN.md` (ThermoML search API, the archive page, the
    2026 Int. J. Thermophys. paper's supplementary data), then run
@@ -132,6 +132,19 @@ recomputed from the engine by the tests.
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-20, desktop (butanes as optional inputs in the app, draft):**
+  - Done, on `butanes-in-app`, stacked on the butane study PR: plan step 5 (a).
+    Isobutane and n-butane can be entered under *More components: butanes*. A
+    case without them is unchanged: same mixture, case-file bytes and exports.
+    A butane case is saved as case schema 1.2.0, names all five components in
+    tables, exports and reports, and shows the accuracy note. Butane kij pairs
+    stay 0 and volume translation says it has no butane shift.
+  - Needs the owner: one sentence in the frozen `docs/EXPERIMENTAL_VALIDATION.md`
+    ("The app still calculates with methane, ethane and propane only") must go
+    when this merges. It was not edited.
+  - Open PRs: 47, 74 and this one (all drafts, merge in that order), and 72.
+  - Next: the owner reviews the butanes; then decide on a butane kij input.
 
 - **2026-12-20, desktop (butane study and per-system accuracy table):**
   - Done, on `butanes-followup`, stacked on PR 47: plan step 6 with the Table 5
