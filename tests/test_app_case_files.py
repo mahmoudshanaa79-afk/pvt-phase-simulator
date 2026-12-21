@@ -14,6 +14,7 @@ from pvt_phase_simulator_ui.case_files import (
     CASE_SCHEMA,
     CASE_SCHEMA_VERSION,
     CASE_SCHEMA_VERSION_WITH_BUTANES,
+    CASE_SCHEMA_VERSION_WITH_GASES,
     CASE_SCHEMA_VERSION_WITH_KIJ,
     CaseFileError,
     apply_case_to_state,
@@ -356,7 +357,8 @@ def test_unknown_and_future_schema_versions_are_refused(version: str) -> None:
         f"Unsupported case schema version {version!r}; "
         f"supported versions are {CASE_SCHEMA_VERSION}, "
         f"{CASE_SCHEMA_VERSION_WITH_KIJ}, "
-        f"{CASE_SCHEMA_VERSION_WITH_BUTANES}."
+        f"{CASE_SCHEMA_VERSION_WITH_BUTANES}, "
+        f"{CASE_SCHEMA_VERSION_WITH_GASES}."
     )
 
 

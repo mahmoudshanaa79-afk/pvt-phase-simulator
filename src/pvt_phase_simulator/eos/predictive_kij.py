@@ -30,7 +30,7 @@ the solvers evaluate it at every temperature they visit, with its exact slope
 from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
-from math import sqrt
+from math import isfinite, sqrt
 from types import MappingProxyType
 from typing import Final
 
@@ -239,10 +239,13 @@ class PPR78Interactions(TemperatureDependentInteractions):
     """PPR78 ``kij(T)`` for the gas pairs of ``components``, at any temperature.
 
     Hydrocarbon pairs are left out at every temperature, so they keep the
-    validated ``kij = 0``.
+    validated ``kij = 0``, unless ``fixed_interactions`` gives them a constant
+    value, as ``(first name, second name, kij)`` once per pair. A fixed value
+    for a pair with a gas is refused: those pairs are predicted.
     """
 
     components: tuple[Component, ...]
+    fixed_interactions: tuple[tuple[str, str, float], ...] = ()
 
     def __post_init__(self) -> None:
         names = [component.name for component in self.components]
@@ -251,17 +254,50 @@ class PPR78Interactions(TemperatureDependentInteractions):
         for component in self.components:
             if component.name not in COMPONENT_GROUPS:
                 raise ValueError(f"no PPR78 groups are defined for {component.name}.")
+        seen: set[frozenset[str]] = set()
+        for first, second, value in self.fixed_interactions:
+            pair = frozenset((first, second))
+            if first == second or not pair <= set(names) or pair in seen:
+                raise ValueError(f"fixed kij {first}-{second} is not a valid pair.")
+            if pair & PREDICTED_KIJ_COMPONENTS:
+                raise ValueError(
+                    f"{first}-{second} has a predicted kij and cannot be fixed."
+                )
+            if not isfinite(value):
+                raise ValueError("fixed kij values must be finite.")
+            seen.add(pair)
 
     @classmethod
-    def for_mixture(cls, mixture: FluidMixture) -> "PPR78Interactions":
-        return cls(tuple(item.component for item in mixture.components))
+    def for_mixture(
+        cls,
+        mixture: FluidMixture,
+        fixed_interactions: tuple[tuple[str, str, float], ...] = (),
+    ) -> "PPR78Interactions":
+        return cls(
+            tuple(item.component for item in mixture.components), fixed_interactions
+        )
 
     def values_at(self, temperature_k: float) -> BinaryInteractionMapping:
         _require_positive(temperature_k, "temperature_k")
-        return _ppr78_mappings(self.components, float(temperature_k))[0]
+        return _with_fixed(self, float(temperature_k))
 
     def temperature_derivatives_at(
         self, temperature_k: float
     ) -> BinaryInteractionMapping:
         _require_positive(temperature_k, "temperature_k")
+        # Fixed values do not change with temperature.
         return _ppr78_mappings(self.components, float(temperature_k))[1]
+
+
+@lru_cache(maxsize=4096)
+def _with_fixed(
+    model: PPR78Interactions, temperature_k: float
+) -> BinaryInteractionMapping:
+    predicted = _ppr78_mappings(model.components, temperature_k)[0]
+    if not model.fixed_interactions:
+        return predicted
+    values = dict(predicted)
+    for first, second, value in model.fixed_interactions:
+        values[(first, second)] = value
+        values[(second, first)] = value
+    return MappingProxyType(values)

@@ -45,10 +45,10 @@ def test_zero_butanes_are_exactly_the_three_component_case() -> None:
 def test_butanes_reach_the_engine_in_order() -> None:
     inputs = validate_scientific_inputs(FIVE, 300.0, 5.0, kij=(0.0, 0.01, 0.0))
     assert inputs.uses_butanes
-    assert inputs.component_names == adapters.ALL_COMPONENT_NAMES
+    assert inputs.component_names == adapters.ALL_COMPONENT_NAMES[:5]
     mixture = inputs.mixture()
     assert [item.component for item in mixture.components] == list(
-        adapters.ALL_COMPONENTS
+        adapters.ALL_COMPONENTS[:5]
     )
     assert [item.mole_fraction for item in mixture.components] == [
         0.6,
@@ -172,7 +172,7 @@ def test_a_butane_case_round_trips() -> None:
     document = json.loads(payload)
     assert document["schema_version"] == "1.2.0"
     assert [item["name"] for item in document["inputs"]["components"]] == list(
-        adapters.ALL_COMPONENT_NAMES
+        adapters.ALL_COMPONENT_NAMES[:5]
     )
     restored = _state()
     case = case_files.load_case(payload)
@@ -202,7 +202,9 @@ def test_exports_name_every_component() -> None:
     inputs = validate_scientific_inputs(FIVE, 300.0, 5.0)
     document = build_export_document(inputs)
     components = document["case"]["components"]  # type: ignore[index]
-    assert [item["name"] for item in components] == list(adapters.ALL_COMPONENT_NAMES)
+    assert [item["name"] for item in components] == list(
+        adapters.ALL_COMPONENT_NAMES[:5]
+    )
     assert [item["composition_mol_percent"] for item in components] == list(FIVE)
 
 
@@ -243,7 +245,7 @@ def test_the_app_runs_a_butane_case_and_shows_the_note() -> None:
     table = next(
         item.value for item in app.dataframe if "n-Butane" in list(item.value.columns)
     )
-    assert list(table.columns) == list(adapters.ALL_COMPONENT_NAMES)
+    assert list(table.columns) == list(adapters.ALL_COMPONENT_NAMES[:5])
     assert table.loc["Feed"].tolist() == pytest.approx(list(FIVE))
     for page in (
         "phase_envelope",

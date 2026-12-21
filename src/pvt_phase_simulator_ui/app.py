@@ -13,6 +13,7 @@ from pvt_phase_simulator.eos.flash import calculate_two_phase_flash
 from pvt_phase_simulator_ui.adapters import (
     BUTANE_NOTE,
     COMPONENT_NAMES,
+    GAS_NOTE,
     KIJ_HELP,
     KIJ_KEYS,
     KIJ_MAXIMUM,
@@ -210,6 +211,25 @@ def _butane_inputs() -> tuple[float, float]:
     return isobutane, n_butane
 
 
+def _gas_inputs() -> tuple[float, float, float]:
+    """The optional gas amounts, with what is known about their accuracy."""
+
+    with st.expander("More components: CO2, N2, H2S", expanded=False):
+        carbon_dioxide = st.number_input(
+            "Carbon dioxide, CO2 (mol %)", format="%.15g", key="carbon_dioxide_pct"
+        )
+        nitrogen = st.number_input(
+            "Nitrogen, N2 (mol %)", format="%.15g", key="nitrogen_pct"
+        )
+        hydrogen_sulfide = st.number_input(
+            "Hydrogen sulfide, H2S (mol %)",
+            format="%.15g",
+            key="hydrogen_sulfide_pct",
+        )
+        st.caption(GAS_NOTE)
+    return carbon_dioxide, nitrogen, hydrogen_sulfide
+
+
 def _input_form() -> tuple[ScientificInputs | None, bool]:
     with st.sidebar:
         # Capture any field edits from the prior browser event before building
@@ -297,7 +317,14 @@ def _input_form() -> tuple[ScientificInputs | None, bool]:
                     selected_example.isobutane_pct,
                     selected_example.n_butane_pct,
                 )
-            values += butanes
+            gases = _gas_inputs()
+            if selected_example is not None:
+                gases = (
+                    selected_example.carbon_dioxide_pct,
+                    selected_example.nitrogen_pct,
+                    selected_example.hydrogen_sulfide_pct,
+                )
+            values += butanes + gases
             try:
                 # Validate the displayed fields, but construct scientific identity
                 # from the authoritative SI state maintained by the unit callback.
@@ -358,8 +385,11 @@ def _header() -> None:
     count = len(COMPONENT_NAMES)
     if isinstance(submitted, ScientificInputs):
         count = len(submitted.component_names)
-    if isinstance(submitted, ScientificInputs) and submitted.uses_kij:
-        st.badge(USER_KIJ_BADGE, icon=":material/tune:", color="orange")
+    if isinstance(submitted, ScientificInputs) and (
+        submitted.uses_kij or submitted.uses_gases
+    ):
+        if submitted.uses_kij:
+            st.badge(USER_KIJ_BADGE, icon=":material/tune:", color="orange")
         st.caption(
             f"Peng-Robinson EOS - {count} verified components - "
             f"{submitted.binary_interaction_assumption}"
@@ -368,6 +398,8 @@ def _header() -> None:
         st.caption(f"Peng-Robinson EOS - {count} verified components - kij = 0")
     if isinstance(submitted, ScientificInputs) and submitted.uses_butanes:
         st.warning(BUTANE_NOTE, icon=":material/info:")
+    if isinstance(submitted, ScientificInputs) and submitted.uses_gases:
+        st.warning(GAS_NOTE, icon=":material/info:")
 
 
 def run_app() -> None:

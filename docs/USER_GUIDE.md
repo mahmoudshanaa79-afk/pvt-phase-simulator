@@ -19,7 +19,9 @@ In the sidebar:
 
 1. Choose an **Example case**, or type a composition in mol % for methane,
    ethane and propane. For isobutane or n-butane, open **More components:
-   butanes** and read the note on accuracy. The composition must add up to 100 %. The app refuses
+   butanes** and read the note on accuracy; for CO2, nitrogen or H2S, open
+   **More components: CO2, N2, H2S**. Mixtures with CO2 need at least 216.6 K.
+   The composition must add up to 100 %. The app refuses
    other totals instead of rescaling them.
 2. Enter the temperature and pressure. **Display and entry units** lets you
    choose K, °C or °F and Pa, MPa, bar or psi. The engine always works in K

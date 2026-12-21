@@ -133,6 +133,18 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-21, desktop (kij follows temperature; gases in the app):**
+  - PR 83 (gases in the engine) merged after CI passed, with the owner's yes.
+  - Owner approved making kij follow temperature. Every solver accepts a
+    temperature-dependent kij; the envelope checks each point at its own
+    temperature, arclength tracing adds the exact -(dkij/dT) sqrt(ai aj) term,
+    and the critical solver uses kij at each trial temperature. Fixed mappings
+    take the old code paths: engine fingerprint 801 of 801 identical.
+  - App: optional CO2, N2 and H2S (case schema 1.3.0), PPR78 kij(T) for gas
+    pairs, the user's hydrocarbon kij kept, CO2 refused below 216.6 K at input,
+    envelope and scan starts kept above it, an accuracy note from the study.
+  - Not done: data for seven gas pairs and for multicomponent gas mixtures.
+
 - **2026-12-21, desktop (CO2, N2 and H2S in the engine; draft PR):**
   - Owner approved step 1: the three gases in the frozen `data/` and engine,
     PPR78 kij for their pairs, and a block on CO2 mixtures below 216.6 K.

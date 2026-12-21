@@ -233,3 +233,32 @@ def test_the_critical_point_is_consistent_with_kij_at_its_temperature() -> None:
 def test_duplicate_or_unknown_components_are_refused() -> None:
     with pytest.raises(ValueError, match="distinct"):
         PPR78Interactions((METHANE, METHANE))
+
+
+def test_fixed_hydrocarbon_values_join_the_predicted_ones() -> None:
+    model = PPR78Interactions.for_mixture(GAS, (("Methane", "Propane", 0.0021),))
+    values = model.values_at(250.0)
+    assert values[("Propane", "Methane")] == values[("Methane", "Propane")] == 0.0021
+    assert (
+        values[("Methane", "Carbon dioxide")]
+        == MODEL.values_at(250.0)[("Methane", "Carbon dioxide")]
+    )
+    assert ("Methane", "Propane") not in model.temperature_derivatives_at(250.0)
+    assert model.values_at(250.0) is model.values_at(250.0)
+
+
+@pytest.mark.parametrize(
+    "fixed",
+    (
+        (("Methane", "Carbon dioxide", 0.1),),
+        (("Methane", "Ethane", 0.0),),
+        (("Methane", "Methane", 0.0),),
+        (("Methane", "Propane", 0.0), ("Propane", "Methane", 0.0)),
+        (("Methane", "Propane", float("inf")),),
+    ),
+)
+def test_bad_fixed_values_are_refused(
+    fixed: tuple[tuple[str, str, float], ...],
+) -> None:
+    with pytest.raises(ValueError):
+        PPR78Interactions.for_mixture(GAS, fixed)

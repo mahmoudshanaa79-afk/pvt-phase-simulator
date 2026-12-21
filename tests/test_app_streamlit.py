@@ -92,6 +92,10 @@ def test_streamlit_apptest_starts_and_exposes_explicit_form_boundary() -> None:
         # The optional butanes (collapsed), zero unless entered.
         "Isobutane (mol %)",
         "n-Butane (mol %)",
+        # The optional gases (collapsed), zero unless entered.
+        "Carbon dioxide, CO2 (mol %)",
+        "Nitrogen, N2 (mol %)",
+        "Hydrogen sulfide, H2S (mol %)",
     ]
     assert [button.label for button in app.button] == ["Load case", "RUN FLASH"]
     assert app.button[0].disabled
@@ -280,6 +284,9 @@ def test_model_scope_reads_recorded_component_and_validation_provenance() -> Non
         "Propane",
         "Isobutane",
         "n-Butane",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen sulfide",
     )
     assert scope.validation_state_count == (76 if admitted else 40)
     assert scope.validation_system_names == (
@@ -316,6 +323,9 @@ def test_example_selection_populates_inputs_without_populating_results() -> None
         0.0,  # kij C2–C3
         0.0,  # isobutane
         0.0,  # n-butane
+        0.0,  # CO2
+        0.0,  # N2
+        0.0,  # H2S
     ]
     assert app.session_state["submitted_inputs"] is None
     assert app.session_state["results"] == {}
