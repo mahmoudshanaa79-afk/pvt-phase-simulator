@@ -133,6 +133,22 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-21, desktop (three independent VLE data sets):**
+  - Done, on `independent-vle` (stacked on `ppr78-study`): bubble pressures
+    against three NIST ThermoML records from laboratories outside the May
+    group (`docs/investigations/independent_vle_check.md`): Han et al. 2012
+    methane + ethane (60 mixture states, 126-140 K), Seong et al. 2008
+    propane + n-butane (70) and Lim et al. 2004 propane + isobutane (36), the
+    last two new binaries. Checked extractor; raw files hashed, not
+    redistributed; pure-component ends scored separately.
+  - kij = 0: 3.09 % AARD (20/60 within U) for methane + ethane, 0.76 %
+    (62/70) for propane + n-butane, 0.40 % (36/36) for propane + isobutane.
+    Every state converged under every model. Against Raoult's law built from
+    each record's own pure pressures, the measured propane + butane vapour
+    fractions lie 1.6-1.9 times as far from ideal as PR: a consistency
+    indication about the vapour data, not proof.
+  - Not changed: engine, data/, validation, defaults. Draft PR for review.
+
 - **2026-12-21, desktop (second data source: Kandil et al. 2010):**
   - The owner approved downloading the NIST ThermoML record for Kandil et al.
     (2010), methane + isobutane at 151-251 K (doi 10.1021/je900971r; 19,978
