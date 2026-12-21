@@ -17,9 +17,6 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from pvt_phase_simulator.eos.critical_point import (
-    solve_mixture_critical_point,
-)
 from pvt_phase_simulator.eos.flash import calculate_two_phase_flash
 from pvt_phase_simulator.eos.phase_envelope import (
     EnvelopeContinuationSettings,
@@ -47,6 +44,7 @@ from pvt_phase_simulator_ui.case_files import (
     load_case,
     serialize_case,
 )
+from pvt_phase_simulator_ui.critical_start import find_critical_point
 from pvt_phase_simulator_ui.exports import (
     build_export_document,
     build_sweep_export_document,
@@ -126,6 +124,7 @@ def _engine_calls(
 ) -> dict[str, list[object]]:
     """Run every app engine call site once with the engine replaced."""
 
+    import pvt_phase_simulator_ui.critical_start as critical_start
     import pvt_phase_simulator_ui.envelope_extension as extension
     import pvt_phase_simulator_ui.sweeps as sweeps
 
@@ -134,7 +133,8 @@ def _engine_calls(
         "sweep": (sweeps, "calculate_two_phase_flash"),
         "envelope": (views, "calculate_phase_envelope"),
         "saturation": (views, "calculate_saturation_pressure"),
-        "critical": (views, "solve_mixture_critical_point"),
+        "critical": (critical_start, "solve_mixture_critical_point"),
+        "critical_trace": (critical_start, "trace_pseudo_arclength_branch"),
         "map": (views, "scan_mixture_criticality"),
         "extended": (extension, "trace_pseudo_arclength_branch"),
     }
@@ -240,9 +240,9 @@ def test_with_kij_zero_the_app_pages_hold_the_same_results(
     assert results["saturation"][0] == calculate_saturation_pressure(
         mixture, 300.0, SaturationKind.BUBBLE_POINT
     )
-    assert results["critical"] == solve_mixture_critical_point(
-        mixture, 300.0, 5.0e6, initialization_source="streamlit_user_conditions"
-    )
+    search = find_critical_point(mixture, 300.0, 5.0e6)
+    assert results["critical"] == search.result
+    assert results["critical_attempts"] == search.attempts
     assert not [item for item in app.warning if "user-supplied kij" in item.value]
     assert "Peng-Robinson EOS - 3 verified components - kij = 0" in [
         item.value for item in app.caption

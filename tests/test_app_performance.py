@@ -54,7 +54,7 @@ CACHED: dict[str, tuple[Any, Any, str]] = {
         "calculate_saturation_pressure",
     ),
     "extended": (views._calculate_extended_envelope, views, "trace_extended_envelope"),
-    "critical": (views._calculate_critical, views, "solve_mixture_critical_point"),
+    "critical": (views._calculate_critical, views, "find_critical_point"),
     "scan": (views._calculate_scan, views, "scan_mixture_criticality"),
 }
 
@@ -261,7 +261,7 @@ def test_the_app_gives_the_same_results_and_exports_cold_and_warm(
         _direct("envelope"),
         _direct("extended"),
         _direct("saturation"),
-        _direct("critical"),
+        _direct("critical").result,
     )
     assert cold_results == pickle.dumps(direct)
 

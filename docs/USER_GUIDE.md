@@ -54,7 +54,11 @@ the answer to the new inputs.
   called closed only when both extended branches reach the engine's
   near-critical guard.
 - **Critical Point.** **RUN CRITICAL SOLVER** looks for the mixture critical
-  point from a seed. Only a *converged* result is a certified critical point.
+  point. The solver needs a start close to the answer, so the app follows the
+  dew curve, then the bubble curve, to its near-critical end and starts there;
+  your temperature and pressure are tried last. The page lists every start and
+  its outcome. Only a *converged* result is a certified critical point. Mixtures
+  of very similar components, such as the two butanes, may find none.
   **RUN CRITICALITY MAP** shows the stability curvature around it.
 - **Engineering Sweeps.** Choose pressure or temperature, set the bounds and
   press **RUN SWEEP**. Each point is an ordinary flash. A failed point stays

@@ -21,7 +21,6 @@ from pvt_phase_simulator.eos.critical_point import (
     CriticalPointScanSettings,
     MixtureCriticalPointResult,
     scan_mixture_criticality,
-    solve_mixture_critical_point,
 )
 from pvt_phase_simulator.eos.flash import TwoPhaseFlashResult
 from pvt_phase_simulator.eos.phase_envelope import (
@@ -73,6 +72,11 @@ from pvt_phase_simulator_ui.adapters import (
     validation_pressure_error_summary,
 )
 from pvt_phase_simulator_ui.context import session, unit_preferences
+from pvt_phase_simulator_ui.critical_start import (
+    CriticalPointSearch,
+    CriticalStartAttempt,
+    find_critical_point,
+)
 from pvt_phase_simulator_ui.envelope_extension import (
     CLOSURE_NOTE,
     DISPLAY_ONLY_NOTE,
@@ -409,6 +413,18 @@ ENVELOPE_TIME_NOTE: Final = (
     "The first run of a case takes about one to three minutes, depending on how "
     "busy the server is; running the same case again is answered from the cache "
     "at once."
+)
+
+
+CRITICAL_START_NOTE: Final = (
+    "The solver needs a start close to the answer, so the app follows the dew curve, "
+    "then the bubble curve, towards the critical region and starts from where the "
+    "engine stops the curve. The submitted temperature and pressure are tried last. "
+    "Every start is listed with its outcome."
+)
+CRITICAL_TIME_NOTE: Final = (
+    "This usually takes seconds, and longer for mixtures of very similar components "
+    "such as the two butanes, where every start may fail."
 )
 
 
@@ -1298,13 +1314,12 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
 
 
 @st.cache_resource(show_spinner=False, max_entries=SMALL_RESULT_CACHE_ENTRIES)
-def _calculate_critical(inputs: ScientificInputs) -> MixtureCriticalPointResult:
-    return solve_mixture_critical_point(
+def _calculate_critical(inputs: ScientificInputs) -> CriticalPointSearch:
+    return find_critical_point(
         inputs.mixture(),
         inputs.temperature_k,
         inputs.pressure_pa,
         binary_interactions=inputs.binary_interactions(),
-        initialization_source="streamlit_user_conditions",
     )
 
 
@@ -1324,6 +1339,49 @@ def _calculate_scan(inputs: ScientificInputs) -> CriticalPointScanResult:
     )
 
 
+def _critical_attempts_table(units: UnitPreferences) -> None:
+    """List every start that was tried, failed ones included."""
+
+    attempts = cast(
+        tuple[CriticalStartAttempt, ...] | None,
+        get_result(session(), "critical_attempts"),
+    )
+    if not attempts:
+        return
+    st.markdown("**Starts tried, in order**")
+    st.dataframe(
+        [
+            {
+                "Start": attempt.start,
+                "Trace ended": (
+                    "not traced"
+                    if attempt.trace_outcome == "not_traced"
+                    else status_text(attempt.trace_outcome)
+                ),
+                f"Start T ({units.temperature.value})": (
+                    None
+                    if attempt.start_temperature_k is None
+                    else _display_temperature(attempt.start_temperature_k, units)
+                ),
+                f"Start P ({units.pressure.value})": (
+                    None
+                    if attempt.start_pressure_pa is None
+                    else _display_pressure(attempt.start_pressure_pa, units)
+                ),
+                "Solver": (
+                    "not run"
+                    if attempt.solver_status is None
+                    else status_text(attempt.solver_status)
+                ),
+                "Engine reason": attempt.reason,
+            }
+            for attempt in attempts
+        ],
+        hide_index=True,
+        width="stretch",
+    )
+
+
 def render_critical_point(inputs: ScientificInputs | None) -> None:
     st.header("Critical point")
     render_learn_panel("critical_point")
@@ -1333,6 +1391,7 @@ def render_critical_point(inputs: ScientificInputs | None) -> None:
         "A zero minimum stability eigenvalue alone identifies a spinodal condition, "
         "not a critical point."
     )
+    st.caption(CRITICAL_START_NOTE)
     action_inputs = _action_inputs(inputs)
     with st.container(horizontal=True):
         run_solver = st.button(
@@ -1350,13 +1409,14 @@ def render_critical_point(inputs: ScientificInputs | None) -> None:
     if run_solver:
         assert action_inputs is not None
         begin_result_attempt(session(), "critical")
+        begin_result_attempt(session(), "critical_attempts")
         with st.status("Solving production critical conditions…") as status:
+            status.caption(CRITICAL_TIME_NOTE)
             try:
+                search = _calculate_critical(action_inputs)
+                store_result(session(), "critical", search.result, action_inputs)
                 store_result(
-                    session(),
-                    "critical",
-                    _calculate_critical(action_inputs),
-                    action_inputs,
+                    session(), "critical_attempts", search.attempts, action_inputs
                 )
                 status.update(label="Critical solver complete", state="complete")
             except Exception as error:  # noqa: BLE001 - a safe application boundary
@@ -1456,6 +1516,7 @@ def render_critical_point(inputs: ScientificInputs | None) -> None:
                 ),
             ]
         )
+        _critical_attempts_table(units)
         if st.toggle("Show critical solver figures", key="critical_figures"):
             if result.history:
                 _wide_chart(
