@@ -1,0 +1,52 @@
+{
+  "status": "Investigation data only; not part of data/ or the validation gates.",
+  "access_date": "2026-12-21",
+  "raw_snapshot_retained": false,
+  "raw_snapshot_policy": "Same policy as data/experimental/may_2015_*_manifest.json: each NIST JSON was inspected and hashed but is not redistributed.",
+  "points_csv": "docs/investigations/independent_vle_points.csv",
+  "points_csv_sha256": "A1C6F4FC42B30D8365B45FE811B8CD0B3D629ACAA06C467556A43518385C293D",
+  "sources": [
+    {
+      "source_id": "han2012",
+      "system_id": "ch4_c2",
+      "citation": "Han et al., J. Chem. Eng. Data 57 (2012) 3242-3246",
+      "doi": "10.1021/je300843n",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1021/je300843n.json",
+      "raw_json_bytes": 89625,
+      "raw_json_sha256": "560EB00C7768F160F3DA4DD7DAD722FE127D85AB384E65BDB24E72DB5ADC077B",
+      "pressure_dataset_number": 2,
+      "vapour_dataset_number": 3,
+      "rows": 68,
+      "mixture_states": 60,
+      "pure_end_states": 8
+    },
+    {
+      "source_id": "seong2008",
+      "system_id": "c3_nc4",
+      "citation": "Seong, Yoo and Lim, J. Chem. Eng. Data 53 (2008) 2783-2786",
+      "doi": "10.1021/je800377b",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1021/je800377b.json",
+      "raw_json_bytes": 110200,
+      "raw_json_sha256": "39EA795131023F1779FAC78B3CD5F4F0F28882AAC7CA114BA7C17EE6DF8372B2",
+      "pressure_dataset_number": 3,
+      "vapour_dataset_number": 4,
+      "rows": 82,
+      "mixture_states": 70,
+      "pure_end_states": 12
+    },
+    {
+      "source_id": "lim2004",
+      "system_id": "c3_ic4",
+      "citation": "Lim, Ho, Park and Lee, J. Chem. Eng. Data 49 (2004) 192-198",
+      "doi": "10.1021/je030106k",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1021/je030106k.json",
+      "raw_json_bytes": 64747,
+      "raw_json_sha256": "E941D1514F960D536E9F59970E4E2FAF4F6E0E25A58402ADAD994E31F8120429",
+      "pressure_dataset_number": 3,
+      "vapour_dataset_number": 4,
+      "rows": 44,
+      "mixture_states": 36,
+      "pure_end_states": 8
+    }
+  ]
+}
