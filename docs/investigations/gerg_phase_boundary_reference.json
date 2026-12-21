@@ -1,0 +1,1010 @@
+{
+  "generator": "tools/generate_gerg_phase_boundary_reference.py",
+  "coolprop_version": "6.6.0",
+  "coolprop_gitrevision": "ba21c74fd1c3a4934bbecbf459936983dec424c2",
+  "model": "GERG-2008 (CoolProp HEOS backend, Kunz-JCED-2012 mixture parameters)",
+  "critical_point_selection": "stable, positive pressure, and between the pure critical temperatures (190.564, 369.89) K",
+  "methane_propane_critical_points": [
+    {
+      "methane_mole_fraction": 0.8344,
+      "temperature_k": 245.12305999328208,
+      "pressure_pa": 9110267.113650072,
+      "all_points_returned": [
+        {
+          "temperature_k": 245.12305999328208,
+          "pressure_pa": 9110267.113650072,
+          "stable": true
+        },
+        {
+          "temperature_k": 92.07377897241975,
+          "pressure_pa": -59254189.76248656,
+          "stable": false
+        }
+      ]
+    },
+    {
+      "methane_mole_fraction": 0.724,
+      "temperature_k": 274.05407285234116,
+      "pressure_pa": 9947300.749229372,
+      "all_points_returned": [
+        {
+          "temperature_k": 274.05407285234116,
+          "pressure_pa": 9947300.749229372,
+          "stable": true
+        },
+        {
+          "temperature_k": 90.4379058996096,
+          "pressure_pa": -56717709.96192047,
+          "stable": false
+        }
+      ]
+    },
+    {
+      "methane_mole_fraction": 0.5762,
+      "temperature_k": 302.7723565031645,
+      "pressure_pa": 9274460.23126828,
+      "all_points_returned": [
+        {
+          "temperature_k": 302.7723565031645,
+          "pressure_pa": 9274460.23126828,
+          "stable": true
+        },
+        {
+          "temperature_k": 72.11131070583659,
+          "pressure_pa": 64726510.93424561,
+          "stable": true
+        }
+      ]
+    }
+  ],
+  "natural_gas": {
+    "mole_fractions": [
+      0.95039,
+      0.03961,
+      0.01
+    ],
+    "critical_points": [
+      {
+        "temperature_k": 203.0144396899865,
+        "pressure_pa": 5543717.751429966
+      }
+    ],
+    "envelope": [
+      {
+        "temperature_k": 114.78547936692995,
+        "pressure_pa": 100.00000307742488,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 115.02448918910294,
+        "pressure_pa": 105.21847025665846,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 115.26465366765362,
+        "pressure_pa": 110.70988126201101,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 115.50598213278894,
+        "pressure_pa": 116.48855337208308,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 115.74848402221264,
+        "pressure_pa": 122.56955052633305,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 116.2256259166346,
+        "pressure_pa": 135.38177508752693,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 117.15120623395408,
+        "pressure_pa": 163.75053130517995,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 117.49718066149227,
+        "pressure_pa": 175.6659235484098,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 117.84554012621568,
+        "pressure_pa": 188.45048272864918,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 118.19631220591793,
+        "pressure_pa": 202.16778525671512,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 118.54952493075322,
+        "pressure_pa": 216.8860736778987,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 118.9052067923586,
+        "pressure_pa": 232.67859201539946,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 119.53256220391991,
+        "pressure_pa": 263.08293169886673,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 120.16769924317398,
+        "pressure_pa": 297.4710268560221,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 120.81078048467873,
+        "pressure_pa": 336.36642855142077,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 121.46197329864329,
+        "pressure_pa": 380.36172938380435,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 122.1214500200103,
+        "pressure_pa": 430.12768694416485,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 122.12145002001003,
+        "pressure_pa": 430.12768875622237,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 122.78938812275128,
+        "pressure_pa": 486.4235867542104,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 123.46597039927967,
+        "pressure_pa": 550.1089575115744,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 124.15138514481431,
+        "pressure_pa": 622.1568615575313,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 124.84582634647238,
+        "pressure_pa": 703.6689381030071,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 125.54949387677539,
+        "pressure_pa": 795.8924716657951,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 125.5494938767751,
+        "pressure_pa": 795.892472806275,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 126.26259369117994,
+        "pressure_pa": 900.2396995848127,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 126.9853380291103,
+        "pressure_pa": 1018.3097041611995,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 127.71794561786261,
+        "pressure_pa": 1151.913250349156,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 128.460641878598,
+        "pressure_pa": 1303.1008775711016,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 129.21365913346514,
+        "pressure_pa": 1474.1947686371072,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 129.2136591334651,
+        "pressure_pa": 1474.1947691887704,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 129.97723681269747,
+        "pressure_pa": 1667.8248739864543,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 130.7516216603053,
+        "pressure_pa": 1886.9698140455876,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 131.53706793671023,
+        "pressure_pa": 2135.0032769644695,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 132.33383761636935,
+        "pressure_pa": 2415.7465710507317,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 133.14220057808348,
+        "pressure_pa": 2733.5281887311316,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 133.14220057808348,
+        "pressure_pa": 2733.528188536384,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 133.96243478527668,
+        "pressure_pa": 3093.251320520765,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 134.79482645307243,
+        "pressure_pa": 3500.4703432893525,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 135.63967019845492,
+        "pressure_pa": 3961.477532205998,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 136.49726916919363,
+        "pressure_pa": 4483.4012643124015,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 137.36793514650128,
+        "pressure_pa": 5074.317342612855,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 137.3679351465013,
+        "pressure_pa": 5074.317342363627,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 138.25198861560202,
+        "pressure_pa": 5743.375077662971,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 139.149758797448,
+        "pressure_pa": 6500.940130114446,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 140.06158363378802,
+        "pressure_pa": 7358.756330916305,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 140.9878097165727,
+        "pressure_pa": 8330.12888941611,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 141.92879215131458,
+        "pressure_pa": 9430.131865619993,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 141.9287921513148,
+        "pressure_pa": 9430.131865162766,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 142.8848943424421,
+        "pressure_pa": 10675.843033697041,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 143.85648768690362,
+        "pressure_pa": 12086.609648520236,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 144.8439511602277,
+        "pressure_pa": 13684.349196356678,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 145.84767077692032,
+        "pressure_pa": 15493.88944530355,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 146.8680389044279,
+        "pressure_pa": 17543.35295187802,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 146.86803890442778,
+        "pressure_pa": 17543.352952263165,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 147.90545340688394,
+        "pressure_pa": 19864.59151249665,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 148.96031659142164,
+        "pressure_pa": 22493.676812184975,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 150.03303392594643,
+        "pressure_pa": 25471.454302329483,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 151.12401249284477,
+        "pressure_pa": 28844.16779561397,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 152.23365913809675,
+        "pressure_pa": 32664.163466359576,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 152.23365913809675,
+        "pressure_pa": 32664.16346676152,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 153.36237826959157,
+        "pressure_pa": 36990.68252025106,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 154.51056925203892,
+        "pressure_pa": 41890.75270682783,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 155.67862333863613,
+        "pressure_pa": 47440.190026650984,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 156.86692007150498,
+        "pressure_pa": 53724.72236176309,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 158.0758230737426,
+        "pressure_pa": 60841.24820819958,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 158.07582307374273,
+        "pressure_pa": 60841.24820792265,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 159.30567514566917,
+        "pressure_pa": 68899.2440462212,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 160.55679256633414,
+        "pressure_pa": 78022.33459503013,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 161.8294584885501,
+        "pressure_pa": 88350.04087401848,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 163.12391530145683,
+        "pressure_pa": 100039.72031872306,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 164.4403558188717,
+        "pressure_pa": 113268.71356191052,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 164.44035581887164,
+        "pressure_pa": 113268.71356236748,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 165.77891313434867,
+        "pressure_pa": 128236.71065408092,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 167.13964896489935,
+        "pressure_pa": 145168.3474771978,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 168.52254028476378,
+        "pressure_pa": 164316.04008491384,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 169.92746402850656,
+        "pressure_pa": 185963.0584904287,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 171.35417961925964,
+        "pressure_pa": 210426.83518118528,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 171.35417961925964,
+        "pressure_pa": 210426.83518089112,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 172.80230905346332,
+        "pressure_pa": 238062.49235552683,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 174.2713142484947,
+        "pressure_pa": 269266.55779460684,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 175.76047133485287,
+        "pressure_pa": 304480.82093198685,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 177.2688415512226,
+        "pressure_pa": 344196.25374002603,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 178.79523838044489,
+        "pressure_pa": 388956.88969102025,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 178.795238380445,
+        "pressure_pa": 388956.8896904271,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 180.3381905498371,
+        "pressure_pa": 439363.5096023338,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 181.895900514415,
+        "pressure_pa": 496076.9278619906,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 183.4661980520856,
+        "pressure_pa": 559820.602809821,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 185.0464886339035,
+        "pressure_pa": 631382.2029822622,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 186.63369630196703,
+        "pressure_pa": 711613.6512436655,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 188.2242009105901,
+        "pressure_pa": 801429.0269866833,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 189.81376979096103,
+        "pressure_pa": 901799.5355791091,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 191.397484227896,
+        "pressure_pa": 1013744.5455705286,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 192.96966165290308,
+        "pressure_pa": 1138317.4463942018,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 194.52377525378492,
+        "pressure_pa": 1276584.7897937298,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 194.52377525378486,
+        "pressure_pa": 1276584.7897938434,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 196.0523739119857,
+        "pressure_pa": 1429596.8560078235,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 197.54700719237283,
+        "pressure_pa": 1598347.4423265355,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 198.99816277335694,
+        "pressure_pa": 1783720.350958891,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 200.39522751295107,
+        "pressure_pa": 1986419.8119492193,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 201.7264885798951,
+        "pressure_pa": 2206882.0596310655,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 201.72648857989518,
+        "pressure_pa": 2206882.059638682,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 202.97919783013654,
+        "pressure_pa": 2445165.6751705846,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 204.13973034991344,
+        "pressure_pa": 2700819.457540798,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 205.19387471762852,
+        "pressure_pa": 2972728.956769885,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 206.1272924782213,
+        "pressure_pa": 3258946.9604477007,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 206.9261652592298,
+        "pressure_pa": 3556519.6145204334,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 206.92616525922975,
+        "pressure_pa": 3556519.6145203346,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 208.0767882049566,
+        "pressure_pa": 4171283.2490029423,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 208.35490507217366,
+        "pressure_pa": 4416593.810724542,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 208.52076124870888,
+        "pressure_pa": 4654448.895249962,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 208.57130319657196,
+        "pressure_pa": 4863726.14639383,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 208.57096627116488,
+        "pressure_pa": 4880116.245049672,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 208.5008867061202,
+        "pressure_pa": 5088398.630594304,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 208.30322694760318,
+        "pressure_pa": 5273699.496748786,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 207.96685781513068,
+        "pressure_pa": 5430105.966413161,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 207.47585886353204,
+        "pressure_pa": 5551441.303733412,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 206.80771932561544,
+        "pressure_pa": 5631128.335334585,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 205.93522825177388,
+        "pressure_pa": 5662629.465509147,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 205.8151122586712,
+        "pressure_pa": 5662996.025699556,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 205.5859415156478,
+        "pressure_pa": 5661773.097414338,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 205.2139792574725,
+        "pressure_pa": 5655283.9412921,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 204.82245929125648,
+        "pressure_pa": 5643667.544977637,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 204.41399883401056,
+        "pressure_pa": 5627376.949453105,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 203.98847250630502,
+        "pressure_pa": 5606452.814771636,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 203.84055447981947,
+        "pressure_pa": 5598263.293381672,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 203.53672812060904,
+        "pressure_pa": 5579941.467211163,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 202.50909915058799,
+        "pressure_pa": 5366961.707857686,
+        "vapour_quality": 1.0
+      },
+      {
+        "temperature_k": 201.38789315283327,
+        "pressure_pa": 5398973.583854403,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 201.18629912502544,
+        "pressure_pa": 5378649.984205594,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 200.97893289496344,
+        "pressure_pa": 5357367.4659578195,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 200.5484152611641,
+        "pressure_pa": 5312114.4967770185,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 199.61897909450917,
+        "pressure_pa": 5210477.646512654,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 198.56764593512213,
+        "pressure_pa": 5090740.56648464,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 197.3601380978427,
+        "pressure_pa": 4949141.313577307,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 194.37014323820733,
+        "pressure_pa": 4591564.234048396,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 190.25315398405775,
+        "pressure_pa": 4107590.635695219,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 184.61027921465106,
+        "pressure_pa": 3487832.2580888094,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 182.25190611183095,
+        "pressure_pa": 3246681.9673386794,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 176.84412066367852,
+        "pressure_pa": 2735014.568752223,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 170.30847974749693,
+        "pressure_pa": 2192119.3288181946,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 162.4801175795519,
+        "pressure_pa": 1644694.5052095437,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 159.5010850448227,
+        "pressure_pa": 1463955.2179528186,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 153.0691322484265,
+        "pressure_pa": 1121750.0618049772,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 145.89452216067343,
+        "pressure_pa": 811275.9374042309,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 143.2985264951254,
+        "pressure_pa": 715839.2382228829,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 137.86112774336314,
+        "pressure_pa": 542414.5029936057,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 132.04522908630423,
+        "pressure_pa": 392956.61305446696,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 125.8378663216755,
+        "pressure_pa": 269333.0019555441,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 123.08009851357514,
+        "pressure_pa": 224854.4172118057,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 117.37258317788024,
+        "pressure_pa": 150457.80075174425,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 114.39337613386157,
+        "pressure_pa": 119961.91261117527,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 111.33910333550388,
+        "pressure_pa": 93841.39564587767,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 108.20949561756886,
+        "pressure_pa": 71854.94767284357,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 105.00447611934345,
+        "pressure_pa": 53709.946788679605,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 101.72421159579416,
+        "pressure_pa": 39067.680941819024,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 98.3691853931103,
+        "pressure_pa": 27551.220496268514,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 94.94030319415243,
+        "pressure_pa": 18756.029665575683,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 94.24578214188976,
+        "pressure_pa": 17286.76343854665,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 93.54837886254471,
+        "pressure_pa": 15906.209172714633,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 92.84810992397787,
+        "pressure_pa": 14610.994533400437,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 92.14499335330859,
+        "pressure_pa": 13397.758729024012,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 91.43904874531592,
+        "pressure_pa": 12263.157842066013,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 89.657516507471,
+        "pressure_pa": 9743.244038754878,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 87.85874768820817,
+        "pressure_pa": 7645.041856967253,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 86.04321701574608,
+        "pressure_pa": 5918.746616686387,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 84.21150414261118,
+        "pressure_pa": 4516.672541459151,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 82.36431608115382,
+        "pressure_pa": 3393.7262221209094,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 80.50251477357067,
+        "pressure_pa": 2507.831051345225,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 78.62715083608727,
+        "pressure_pa": 1820.2867021169818,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 76.73950460706804,
+        "pressure_pa": 1296.0487706446975,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 74.8411356358347,
+        "pressure_pa": 903.915945500208,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 72.93394159809178,
+        "pressure_pa": 616.6154638194255,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 72.55163857830608,
+        "pressure_pa": 569.6114201170764,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 72.1690938016996,
+        "pressure_pa": 525.6855190642221,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 71.78632867818106,
+        "pressure_pa": 484.6753511131302,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 71.40336544706594,
+        "pressure_pa": 446.4244676117209,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 71.02022720505217,
+        "pressure_pa": 410.78229303609646,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 70.63693793462078,
+        "pressure_pa": 377.60405837192957,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 70.25352253281396,
+        "pressure_pa": 346.7507014167919,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 69.87000684032884,
+        "pressure_pa": 318.0887827766365,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 69.48641767085994,
+        "pressure_pa": 291.4903971533402,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 69.10278284061282,
+        "pressure_pa": 266.833060816414,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 68.14249218790509,
+        "pressure_pa": 212.86504919176116,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 67.18258133101855,
+        "pressure_pa": 168.6426485627697,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 66.2235770355169,
+        "pressure_pa": 132.6629293969744,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 65.26605338705276,
+        "pressure_pa": 103.60353866532145,
+        "vapour_quality": 0.0
+      },
+      {
+        "temperature_k": 64.31063437646937,
+        "pressure_pa": 80.31050394997739,
+        "vapour_quality": 0.0
+      }
+    ]
+  }
+}

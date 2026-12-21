@@ -52,7 +52,7 @@ MOLAR_MASS = {
 BINARY_FRACTIONS = (0.1, 0.3, 0.5, 0.7, 0.9)
 #: Saturation temperatures as fractions of the mole-fraction-weighted Tc.
 SATURATION_REDUCED_T = (0.6, 0.75, 0.9)
-#: Multicomponent cases: a lean natural gas (Cristancho et al. 2010 feed) and
+#: Multicomponent cases: a lean natural gas (Cristancho et al. 2011 feed) and
 #: an equimolar five-component mixture.
 MULTICOMPONENT = {
     "natural_gas_c1_c2_c3": {"methane": 0.95039, "ethane": 0.03961, "propane": 0.01},
