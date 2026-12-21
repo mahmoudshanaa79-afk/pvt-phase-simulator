@@ -8,8 +8,8 @@ from the engine or from a committed record by `tests/test_state_of_openphase.py`
 OpenPhase is an educational phase-behaviour simulator for light hydrocarbons,
 built on the Peng–Robinson equation of state with classical mixing rules. It
 covers methane, ethane and propane, whose critical constants come from Yang &
-Richter (2025). Isobutane and n-butane are in the engine for validation only,
-not in the app. It calculates:
+Richter (2025). Isobutane and n-butane are optional in the app, with their
+lower accuracy stated beside the inputs. It calculates:
 - phase stability (tangent-plane distance);
 - two-phase flashes;
 - bubble and dew pressures;
@@ -71,8 +71,8 @@ alter results.
   liquid-density error of the held-out pure states from 8.74 % to 2.64 %
   (methane), but makes the worst near-critical error worse, and no measured
   mixture density has been compared.
-- **C1–C3 in the app.** Isobutane and n-butane are validated in the engine but
-  cannot be chosen in the app yet. CO2 and N2 exist only as a plan.
+- **Five components.** Methane to n-butane. Mixtures of a butane with ethane or
+  propane have not been compared with data. CO2 and N2 exist only as a plan.
 - **Near a critical point** the stability test can wrongly call a state
   stable. No three-phase flash, C7+ characterisation or EOS tuning.
 
@@ -80,7 +80,7 @@ alter results.
 
 | Decision | Recommendation |
 |---|---|
-| Offer isobutane and n-butane in the app | **Do it as a separate change**, with the 3–4 % bubble-pressure error and the missing dew pressures stated next to the inputs (plan step 5 (a)). |
+| Offer a kij for the methane + butane pairs in the app | **Consider it, as an optional input like the others.** The [butane study](investigations/butane_study.md) lowers the average bubble error with it, but on the data it was fitted to. |
 | P10: faster envelope options that change result objects | **Approve option (b) only after a wider survey** shows no lost envelope points. Reject (a): it loses a branch and the hidden-root safety net. |
 | A second experimental source | **Fetch NIST ThermoML data from the desktop** (the web sessions' proxy blocks trc.nist.gov) and run the ready tools in `docs/SECOND_SOURCE_PLAN.md`. It is the most useful next piece of evidence. |
 | Volume translation default | **Keep it off** until measured mixture liquid densities are compared. |
