@@ -1,0 +1,34 @@
+{
+  "source_id": "kandil_et_al_2010_thermoml_ch4_ic4",
+  "citation": "M. E. Kandil, E. F. May, B. F. Graham, K. N. Marsh, M. A. Trebble, R. D. Trengove, and S. H. Huang, Vapor-Liquid Equilibria Measurements of Methane + 2-Methylpropane (Isobutane) at Temperatures from (150 to 250) K and Pressures to 9 MPa, J. Chem. Eng. Data 2010, 55(8), 2725-2731.",
+  "doi": "10.1021/je900971r",
+  "archive_name": "NIST ThermoML",
+  "thermoml_page_url": "https://trc.nist.gov/ThermoML/10.1021/je900971r.html",
+  "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1021/je900971r.json",
+  "access_date": "2026-12-21",
+  "raw_json_bytes": 19978,
+  "raw_json_sha256": "43B0814B4A3CEA844B29390D27C27EF598C087D8763229BA0FB12493CAA9EF17",
+  "raw_snapshot_retained": false,
+  "raw_snapshot_policy": "Same policy as data/experimental/may_2015_*_manifest.json: the NIST JSON was inspected and hashed but is not redistributed. The normalized numbers, URL, SHA-256 and deterministic extractor are kept.",
+  "independence": "Same research group as May et al. (2015) (May, Graham, Marsh, Huang) but a different cell, campaign and year; partly independent.",
+  "composition_convention": "The record gives the liquid and vapour isobutane mole fraction (compound 2); liquid_methane = 1 - x_iC4.",
+  "pressure_measurement_method": "Closed cell (Static) method",
+  "vapor_composition_measurement_method": "Chromatography",
+  "confidence_level_percent": 95.0,
+  "datasets": [
+    {
+      "pressure_dataset_number": 1,
+      "vapor_dataset_number": null,
+      "point_count": 3
+    },
+    {
+      "pressure_dataset_number": 2,
+      "vapor_dataset_number": 3,
+      "point_count": 7
+    }
+  ],
+  "point_count": 10,
+  "points_csv": "docs/investigations/kandil_2010_ch4_ic4_points.csv",
+  "points_csv_sha256": "0C1481921F656B4052857F7DB1EFA8608AD565BCD02B92C5F60D9F3B017D9F4D",
+  "status": "Investigation data only; not part of data/ or the validation gates."
+}

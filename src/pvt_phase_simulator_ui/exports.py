@@ -17,7 +17,7 @@ from pvt_phase_simulator.eos.phase_envelope import (
 )
 from pvt_phase_simulator.eos.saturation_pressure import SaturationPressureResult
 from pvt_phase_simulator_ui.adapters import (
-    COMPONENT_NAMES,
+    ALL_COMPONENT_NAMES,
     KIJ_PAIR_LABELS,
     ScientificInputs,
     adapt_critical_result,
@@ -316,7 +316,7 @@ def build_export_document(
             "composition_mol_percent": mol_percent,
         }
         for name, mole_fraction, mol_percent in zip(
-            COMPONENT_NAMES,
+            inputs.component_names,
             inputs.mole_fractions,
             inputs.composition_mol_percent,
             strict=True,
@@ -337,7 +337,7 @@ def build_export_document(
             },
             "binary_interaction_assumption": inputs.binary_interaction_assumption,
             **_kij_parameters(inputs.mole_fractions, inputs.kij),
-            "verified_component_scope": list(COMPONENT_NAMES),
+            "verified_component_scope": list(inputs.component_names),
             "export_timestamp": {
                 "status": "omitted",
                 "reason": "Omitted to keep exports reproducible.",
@@ -516,10 +516,11 @@ def build_sweep_export_document(
     selected_units = units or UnitPreferences(
         temperature=request.temperature_unit, pressure=request.pressure_unit
     )
+    names = ALL_COMPONENT_NAMES[: len(request.composition_mol_percent)]
     components = [
         {"name": name, "composition_mol_percent": mol_percent}
         for name, mol_percent in zip(
-            COMPONENT_NAMES, request.composition_mol_percent, strict=True
+            names, request.composition_mol_percent, strict=True
         )
     ]
     return {
@@ -539,7 +540,7 @@ def build_sweep_export_document(
                 fractions, request.kij
             ),
             **_kij_parameters(fractions, request.kij),
-            "verified_component_scope": list(COMPONENT_NAMES),
+            "verified_component_scope": list(names),
             "export_timestamp": {
                 "status": "omitted",
                 "reason": "Omitted to keep exports reproducible.",

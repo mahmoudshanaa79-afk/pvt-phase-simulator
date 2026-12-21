@@ -19,6 +19,7 @@ from pvt_phase_simulator.eos.phase_envelope import (
     PhaseEnvelopeResult,
 )
 from pvt_phase_simulator.eos.phase_stability import STABILITY_TRIVIAL_TRIALS_ONLY
+from pvt_phase_simulator.experimental_validation import COMPONENT_OBJECTS
 from pvt_phase_simulator.fluid_models import (
     ETHANE,
     METHANE,
@@ -41,6 +42,20 @@ from pvt_phase_simulator_ui.units import (
 
 COMPONENTS: Final = (METHANE, ETHANE, PROPANE)
 COMPONENT_NAMES: Final = tuple(component.name for component in COMPONENTS)
+#: Optional components. A case without them is exactly the three-component case:
+#: same mixture, files and exports. They join only with a positive amount.
+BUTANES: Final = (COMPONENT_OBJECTS["isobutane"], COMPONENT_OBJECTS["n_butane"])
+ALL_COMPONENTS: Final = COMPONENTS + BUTANES
+ALL_COMPONENT_NAMES: Final = tuple(component.name for component in ALL_COMPONENTS)
+#: What a user of the butanes is told; tests/test_app_butanes.py checks the
+#: numbers against the validation record.
+BUTANE_NOTE: Final = (
+    "Butanes are less accurate here. Against measured methane + butane data, "
+    "bubble pressures are off by 3.4 % (isobutane) and 3.6 % (n-butane) on "
+    "average, compared with about 1.0 % for ethane and propane. None of the 36 "
+    "measured dew points has a single dew pressure in this model. Mixtures of a "
+    "butane with ethane or propane have not been compared with data."
+)
 COMPOSITION_TOTAL_MOL_PERCENT: Final = 100.0
 COMPOSITION_TOLERANCE_MOL_PERCENT: Final = 1.0e-8
 
@@ -115,6 +130,8 @@ def binary_interaction_assumption(
         for label, value, here in zip(KIJ_PAIR_LABELS, used, present, strict=True)
         if here
     )
+    if len(fractions) > len(COMPONENTS):
+        text += ", butane pairs = 0"
     return f"user-supplied kij: {text}"
 
 
@@ -126,12 +143,23 @@ class InputValidationError(ValueError):
 class ScientificInputs:
     """Validated, converted scientific input supplied to production APIs."""
 
-    composition_mol_percent: tuple[float, float, float]
-    mole_fractions: tuple[float, float, float]
+    #: Methane, ethane and propane, then both butanes if either is present.
+    composition_mol_percent: tuple[float, ...]
+    mole_fractions: tuple[float, ...]
     temperature_k: float
     pressure_pa: float
     #: User-supplied kij for C1–C2, C1–C3 and C2–C3; zero is the engine default.
     kij: tuple[float, float, float] = ZERO_KIJ
+
+    @property
+    def component_names(self) -> tuple[str, ...]:
+        """Names matching the composition, in order."""
+
+        return ALL_COMPONENT_NAMES[: len(self.mole_fractions)]
+
+    @property
+    def uses_butanes(self) -> bool:
+        return len(self.mole_fractions) > len(COMPONENTS)
 
     @property
     def pairs_present(self) -> tuple[bool, bool, bool]:
@@ -186,7 +214,7 @@ class ScientificInputs:
     @property
     def signature(
         self,
-    ) -> tuple[tuple[float, float, float], float, float, tuple[float, float, float]]:
+    ) -> tuple[tuple[float, ...], float, float, tuple[float, float, float]]:
         return self.mole_fractions, self.temperature_k, self.pressure_pa, self.kij
 
     def mixture(self) -> FluidMixture:
@@ -194,7 +222,9 @@ class ScientificInputs:
             tuple(
                 MixtureComponent(component, fraction)
                 for component, fraction in zip(
-                    COMPONENTS, self.mole_fractions, strict=True
+                    ALL_COMPONENTS[: len(self.mole_fractions)],
+                    self.mole_fractions,
+                    strict=True,
                 )
             )
         )
@@ -259,7 +289,7 @@ def validate_scientific_inputs(
     sets it; library callers that only build a mixture need not.
     """
 
-    if len(composition_mol_percent) != len(COMPONENTS):
+    if len(composition_mol_percent) not in (len(COMPONENTS), len(ALL_COMPONENTS)):
         raise InputValidationError("Exactly Methane, Ethane, and Propane are required.")
     values = tuple(float(value) for value in composition_mol_percent)
     if not all(isfinite(value) for value in values):
@@ -311,10 +341,12 @@ def validate_scientific_inputs(
             raise InputValidationError(
                 f"kij {label} must be between {KIJ_MINIMUM:.2f} and {KIJ_MAXIMUM:.2f}."
             )
+    if not any(values[len(COMPONENTS) :]):
+        values = values[: len(COMPONENTS)]
     fractions = tuple(value / 100.0 for value in values)
     return ScientificInputs(
-        (values[0], values[1], values[2]),
-        (fractions[0], fractions[1], fractions[2]),
+        values,
+        fractions,
         temperature_k,
         pressure_pa,
         (interaction[0], interaction[1], interaction[2])

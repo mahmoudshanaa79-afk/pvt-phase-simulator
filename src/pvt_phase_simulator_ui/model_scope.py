@@ -18,7 +18,7 @@ from pvt_phase_simulator.experimental_validation import (
     load_experimental_vle_dataset,
 )
 from pvt_phase_simulator_ui.adapters import (
-    COMPONENTS,
+    ALL_COMPONENTS,
     load_module17_records,
 )
 from pvt_phase_simulator_ui.units import PressureUnit, pressure_from_pa
@@ -78,7 +78,7 @@ def _property_records(component: Component) -> tuple[ComponentPropertyProvenance
 def _verified_component_names() -> tuple[str, ...]:
     return tuple(
         component.name
-        for component in COMPONENTS
+        for component in ALL_COMPONENTS
         if _property_records(component)
         and all(
             record.status is PropertySourceStatus.VERIFIED
@@ -89,7 +89,7 @@ def _verified_component_names() -> tuple[str, ...]:
 
 def _property_sources() -> tuple[RecordedSource, ...]:
     sources: dict[tuple[str, str, str | None], RecordedSource] = {}
-    for component in COMPONENTS:
+    for component in ALL_COMPONENTS:
         for record in _property_records(component):
             name = record.source_reference_name or "Unspecified source"
             citation = (
@@ -145,20 +145,11 @@ def load_model_scope(repository_root: Path) -> ModelScope:
 
 
 def validation_dataset_sentence(scope: ModelScope) -> str:
-    """Say which measured systems the record holds, and which the app lacks."""
+    """Say which measured systems the record holds."""
 
     names = scope.validation_system_names
     listed = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
-    sentence = (
+    return (
         f"Existing experimental dataset: {scope.validation_state_count} measured "
         f"VLE states of {listed}."
     )
-    components = dict.fromkeys(part for name in names for part in name.split(" + "))
-    available = scope.verified_component_names
-    missing = [name for name in components if name not in available]
-    if missing:
-        sentence += (
-            f" {' and '.join(missing)} are here for validation only; "
-            "you cannot choose them in the app."
-        )
-    return sentence
