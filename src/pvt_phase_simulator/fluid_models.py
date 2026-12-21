@@ -78,3 +78,6 @@ from pvt_phase_simulator.component_database import (  # noqa: E402
 METHANE = DEFAULT_COMPONENT_DATABASE.get_component("methane")
 ETHANE = DEFAULT_COMPONENT_DATABASE.get_component("ethane")
 PROPANE = DEFAULT_COMPONENT_DATABASE.get_component("propane")
+CARBON_DIOXIDE = DEFAULT_COMPONENT_DATABASE.get_component("carbon_dioxide")
+NITROGEN = DEFAULT_COMPONENT_DATABASE.get_component("nitrogen")
+HYDROGEN_SULFIDE = DEFAULT_COMPONENT_DATABASE.get_component("hydrogen_sulfide")
