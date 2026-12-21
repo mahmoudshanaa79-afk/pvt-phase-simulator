@@ -113,10 +113,10 @@ dew pressures, and the engine reports *inconclusive* instead of picking one
   (2015).
 - **Dew pressures** are often not unique in PR near the maximum vapour
   composition. The app then reports none, by design.
-- **Three components in the app.** Isobutane and n-butane are in the engine and
-  the validation record, but not yet in the app's inputs
-  ([`docs/BUTANES_ADMISSION_PLAN.md`](docs/BUTANES_ADMISSION_PLAN.md)). Their
-  bubble pressures are less accurate than those of ethane and propane.
+- **Five components.** Methane, ethane and propane, and optionally isobutane and
+  n-butane (sidebar, *More components: butanes*). Butane bubble pressures are
+  less accurate, and mixtures of a butane with ethane or propane have not been
+  compared with data.
 - **Near a critical point**, the stability test can wrongly call a state
   stable. Treat near-critical classifications with caution.
 - **The first phase envelope of a case is slow** (the page states the expected

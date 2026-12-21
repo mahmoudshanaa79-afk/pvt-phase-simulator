@@ -140,6 +140,11 @@ extract_normalized_rows(
 
 ## Step 5: application component list (not frozen)
 
+**(a) built on 20 December 2026 as a draft, with two differences.** The butanes
+are optional: a case without them keeps three components, its case-file version
+and its bytes. The kij pairs stay at three; every butane pair uses kij = 0. The
+original step was:
+
 The app is built around exactly three components:
 - `COMPONENTS` and `COMPONENT_NAMES` in `src/pvt_phase_simulator_ui/adapters.py`;
 - three composition fields in `app.py`;

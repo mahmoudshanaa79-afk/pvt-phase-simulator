@@ -14,6 +14,7 @@ from importlib.metadata import PackageNotFoundError, version
 from typing import Final
 
 from pvt_phase_simulator.eos.phase_envelope import EnvelopeTerminationReason
+from pvt_phase_simulator_ui.adapters import BUTANE_NOTE, BUTANES
 from pvt_phase_simulator_ui.model_scope import ModelScope, RecordedSource
 
 REPORT_FORMAT_VERSION: Final = "1.0.0"
@@ -764,7 +765,9 @@ def _doi(source: RecordedSource) -> str:
     return f'<a href="https://doi.org/{doi}">DOI {doi}</a>'
 
 
-def _scope_section(scope: ModelScope, assumption: str = "kij = 0") -> str:
+def _scope_section(
+    scope: ModelScope, assumption: str = "kij = 0", butanes: bool = False
+) -> str:
     property_sources = "".join(
         "<li>"
         f"<strong>{escape(source.name)}</strong>: {escape(source.citation)} "
@@ -823,7 +826,8 @@ def _scope_section(scope: ModelScope, assumption: str = "kij = 0") -> str:
         "<ul>"
         "<li>Validation evidence covers only the recorded systems and state range; "
         "it does not establish accuracy for other mixtures or conditions.</li>"
-        "<li>Envelope continuation is bounded and may return unavailable branches "
+        + (f"<li>{escape(BUTANE_NOTE)}</li>" if butanes else "")
+        + "<li>Envelope continuation is bounded and may return unavailable branches "
         "or structured terminations.</li>"
         "<li>Only CriticalPointStatus.CONVERGED is a certified critical point. "
         "Turning points and a zero lambda_min alone are not labelled critical "
@@ -913,7 +917,9 @@ def export_engineering_report_html(
             _critical_section(document),
             _sweep_section(sweep_document),
             _scope_section(
-                scope, str(metadata.get("binary_interaction_assumption", "kij = 0"))
+                scope,
+                str(metadata.get("binary_interaction_assumption", "kij = 0")),
+                any(item.name in _component_names(document) for item in BUTANES),
             ),
         )
     )

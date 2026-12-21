@@ -31,6 +31,8 @@ class InputExample:
     propane_pct: float
     temperature_k: float
     pressure_pa: float
+    isobutane_pct: float = 0.0
+    n_butane_pct: float = 0.0
 
     @property
     def pressure_mpa(self) -> float:
@@ -120,6 +122,8 @@ def initialize_session(state: MutableMapping[str, Any]) -> None:
     state.setdefault("methane_pct", _DEFAULT_INPUTS.methane_pct)
     state.setdefault("ethane_pct", _DEFAULT_INPUTS.ethane_pct)
     state.setdefault("propane_pct", _DEFAULT_INPUTS.propane_pct)
+    state.setdefault("isobutane_pct", _DEFAULT_INPUTS.isobutane_pct)
+    state.setdefault("n_butane_pct", _DEFAULT_INPUTS.n_butane_pct)
     state.setdefault("temperature_k", _DEFAULT_INPUTS.temperature_k)
     state.setdefault("pressure_mpa", _DEFAULT_INPUTS.pressure_mpa)
     state.setdefault("pressure_pa", _DEFAULT_INPUTS.pressure_pa)
@@ -347,6 +351,8 @@ def apply_selected_input_example(state: MutableMapping[str, Any]) -> None:
     state["methane_pct"] = example.methane_pct
     state["ethane_pct"] = example.ethane_pct
     state["propane_pct"] = example.propane_pct
+    state["isobutane_pct"] = example.isobutane_pct
+    state["n_butane_pct"] = example.n_butane_pct
     state["temperature_k"] = example.temperature_k
     state["pressure_mpa"] = example.pressure_mpa
     state["pressure_pa"] = example.pressure_pa

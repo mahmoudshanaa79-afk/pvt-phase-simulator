@@ -66,7 +66,7 @@ class SweepRequest:
     """A validated sweep specification."""
 
     kind: SweepKind
-    composition_mol_percent: tuple[float, float, float]
+    composition_mol_percent: tuple[float, ...]
     fixed_temperature: float | None
     fixed_pressure: float | None
     start: float

@@ -79,8 +79,12 @@ from the checked source manifest. The recorded citations and exact artifact path
 are available in the panel's **Recorded provenance** expander. Opening the panel
 does not run a scientific calculation.
 
-The persistent Fluid inputs form supports the verified v1.0 Methane, Ethane,
-and Propane components. Composition is entered in mol %. Temperature can be
+The persistent Fluid inputs form supports Methane, Ethane and Propane, and
+optionally Isobutane and n-Butane under **More components: butanes**. A case
+without a butane is calculated, saved and exported as a three-component case. A
+case with one shows a note on its lower accuracy, and is saved with case schema
+`1.2.0`. Every butane kij pair is 0, and volume translation is unavailable
+because no butane shift has been fitted. Composition is entered in mol %. Temperature can be
 entered and displayed in K, °C, or °F; pressure can be entered and displayed in
 Pa, MPa, bar, or psi. Changing a unit converts the editable value and preserves
 the physical state; it does not run a calculation or make a current scientific
@@ -260,7 +264,7 @@ Retrospective nearest-root diagnostics are separate and explicitly labelled
 ## Limitations and relationship to v1.0
 
 The frontend inherits all v1.0 applicability limits. Supported property scope
-is Methane, Ethane, and Propane with the documented default-zero interaction
+is Methane, Ethane, Propane, Isobutane and n-Butane with the default-zero interaction
 assumption. The bounded UI envelope trace cold-starts 30 K below the entered
 temperature and continues both branches through the operating temperature; it
 may legitimately return unavailable branches or structured termination.
@@ -345,7 +349,7 @@ It picks up `master` when it wakes from sleep; otherwise the owner reboots it:
 Then check, in this order (about five minutes):
 
 - The page loads with no error box, and Overview shows the **Start here** box.
-- **Model and limitations** names the three components, kij = 0, the input
+- **Model and limitations** names the five components, kij = 0, the input
   range and the validation source (May et al. (2015), via NIST ThermoML).
 - Choose the example **Default two-phase-oriented case** and press **RUN
   FLASH**: Overview shows "Two phase" and "Solver status: Converged".
