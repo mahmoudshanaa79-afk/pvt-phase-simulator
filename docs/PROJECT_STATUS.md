@@ -133,6 +133,24 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-21, desktop (verification against an independent program):**
+  - Done, on `coolprop-verification`: the engine solved the same 364 PR cases
+    as CoolProp 6.6.0 (its own cubic backend and algorithms, loaded with the
+    engine's constants, kij = 0): all 10 pairs of the five components plus two
+    multicomponent feeds (`docs/investigations/coolprop_verification.md`).
+  - Every converged engine answer is CoolProp's answer: 155/155 bubble and
+    147/147 dew pressures, and every converged critical point, agree within
+    1e-6 relative. The 9 dew cases the engine does not solve all lie below its
+    1 kPa search floor.
+  - Found: the critical solver's basin is narrow (about 0.5-1 % for ethane +
+    propane). It converges in 13/52 cases from a start 3-5 % off and 7/52 from
+    Kay's rule. A candidate start built only from public functions (trace the
+    dew branch with the pseudo-arclength tracer to its near-critical end, then
+    solve) converges in 45/52; the 7 left are isobutane + n-butane and propane
+    + isobutane, the most similar molecules.
+  - Not changed: engine, data/, validation. The envelope start is a candidate
+    for the app (owner decision). Draft PR for review.
+
 - **2026-12-21, desktop (three independent VLE data sets):**
   - Done, on `independent-vle` (stacked on `ppr78-study`): bubble pressures
     against three NIST ThermoML records from laboratories outside the May
