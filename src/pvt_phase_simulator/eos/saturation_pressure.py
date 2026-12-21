@@ -32,12 +32,14 @@ from pvt_phase_simulator.eos.flash import (
     k_values_from_log_values,
 )
 from pvt_phase_simulator.eos.mixing_rules import (
+    BinaryInteractionInput,
     BinaryInteractionMapping,
     BinaryInteractionPolicy,
     CanonicalBinaryInteractionPairs,
     CanonicalBinaryInteractions,
     PengRobinsonMixtureParameters,
     calculate_peng_robinson_mixture_parameters,
+    resolve_binary_interactions,
 )
 from pvt_phase_simulator.eos.peng_robinson import (
     MechanicalStabilityClassification,
@@ -2088,7 +2090,7 @@ def calculate_saturation_pressure(
     saturation_kind: SaturationKind,
     minimum_pressure_pa: float = 1_000.0,
     maximum_pressure_pa: float = 100_000_000.0,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -2115,6 +2117,10 @@ def calculate_saturation_pressure(
     ),
 ) -> SaturationPressureResult:
     """Calculate saturation pressure with an optional local Newton first layer."""
+
+    binary_interactions = resolve_binary_interactions(
+        binary_interactions, temperature_k
+    )
 
     _validate_newton_controls(
         saturation_newton_enabled,

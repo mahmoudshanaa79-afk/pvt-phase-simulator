@@ -19,9 +19,11 @@ from pvt_phase_simulator.eos.derivatives import (
     calculate_fixed_root_mixture_fugacity_derivatives,
 )
 from pvt_phase_simulator.eos.mixing_rules import (
+    BinaryInteractionInput,
     BinaryInteractionMapping,
     BinaryInteractionPolicy,
     calculate_peng_robinson_mixture_parameters,
+    resolve_binary_interactions,
 )
 from pvt_phase_simulator.eos.peng_robinson import (
     MechanicalStabilityClassification,
@@ -557,7 +559,7 @@ def calculate_fixed_root_mixture_criticality(
     temperature_k: float,
     pressure_pa: float,
     compressibility_factor: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -569,6 +571,10 @@ def calculate_fixed_root_mixture_criticality(
     mode_gap_relative_tolerance: float = DEFAULT_MODE_GAP_RELATIVE_TOLERANCE,
 ) -> MixtureCriticalityResult:
     """Evaluate local criticality derivatives on an explicitly supplied root."""
+
+    binary_interactions = resolve_binary_interactions(
+        binary_interactions, temperature_k
+    )
 
     reduced, active, inactive, active_interactions = _active_mixture(
         mixture, binary_interactions
@@ -811,7 +817,7 @@ def calculate_stable_root_mixture_criticality(
     mixture: FluidMixture,
     temperature_k: float,
     pressure_pa: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -823,6 +829,10 @@ def calculate_stable_root_mixture_criticality(
     mode_gap_relative_tolerance: float = DEFAULT_MODE_GAP_RELATIVE_TOLERANCE,
 ) -> MixtureCriticalityResult:
     """Select Module 5's stable homogeneous parent root, then evaluate locally."""
+
+    binary_interactions = resolve_binary_interactions(
+        binary_interactions, temperature_k
+    )
 
     reduced, active, inactive, active_interactions = _active_mixture(
         mixture, binary_interactions

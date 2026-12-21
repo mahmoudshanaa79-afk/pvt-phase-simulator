@@ -18,9 +18,11 @@ from pvt_phase_simulator.eos.derivatives import (
 )
 from pvt_phase_simulator.eos.flash import FlashPhaseResult
 from pvt_phase_simulator.eos.mixing_rules import (
-    BinaryInteractionMapping,
+    BinaryInteractionInput,
     BinaryInteractionPolicy,
     calculate_peng_robinson_mixture_parameters,
+    resolve_binary_interaction_temperature_derivatives,
+    resolve_binary_interactions,
 )
 from pvt_phase_simulator.eos.peng_robinson import MechanicalStabilityClassification
 from pvt_phase_simulator.eos.phase_envelope import (
@@ -663,7 +665,7 @@ def evaluate_saturation_continuation_system(
     state: tuple[float, ...] | Array,
     minimum_pressure_pa: float = 1_000.0,
     maximum_pressure_pa: float = 100_000_000.0,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -679,6 +681,13 @@ def evaluate_saturation_continuation_system(
     log_pressure = float(values[-2])
     log_temperature = float(values[-1])
     temperature_k = exp(log_temperature)
+    # kij may follow temperature: values and slopes at this state's temperature.
+    slopes = resolve_binary_interaction_temperature_derivatives(
+        binary_interactions, temperature_k
+    )
+    binary_interactions = resolve_binary_interactions(
+        binary_interactions, temperature_k
+    )
     fixed = _evaluate_saturation_newton_system(
         mixture,
         temperature_k,
@@ -715,15 +724,18 @@ def evaluate_saturation_continuation_system(
         active_interactions,
         binary_interaction_policy,
     )
+    active_slopes = _active_interactions(slopes, active_mixture)
     parent_derivatives = calculate_fixed_root_mixture_fugacity_derivatives(
         parent_parameters,
         fixed.parent_phase.selected_compressibility_factor,
         active_interactions,
+        binary_interaction_temperature_derivatives=active_slopes,
     )
     incipient_derivatives = calculate_fixed_root_mixture_fugacity_derivatives(
         incipient_parameters,
         fixed.incipient_phase.selected_compressibility_factor,
         active_interactions,
+        binary_interaction_temperature_derivatives=active_slopes,
     )
     parent_temperature = parent_derivatives.log_fugacity_temperature_derivatives_per_k
     incipient_temperature = (
@@ -912,7 +924,7 @@ def trace_pseudo_arclength_branch(
     branch_kind: EnvelopeBranchKind,
     settings: PseudoArclengthSettings,
     start_temperature_k: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),

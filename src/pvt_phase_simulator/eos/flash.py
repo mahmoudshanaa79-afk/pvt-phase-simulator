@@ -17,11 +17,13 @@ from pvt_phase_simulator.eos.diagnostics import (
     evaluate_mixture_eos_diagnostics,
 )
 from pvt_phase_simulator.eos.mixing_rules import (
+    BinaryInteractionInput,
     BinaryInteractionMapping,
     BinaryInteractionPolicy,
     CanonicalBinaryInteractionPairs,
     CanonicalBinaryInteractions,
     calculate_peng_robinson_mixture_parameters,
+    resolve_binary_interactions,
 )
 from pvt_phase_simulator.eos.mixture_fugacity import (
     calculate_mixture_fugacity_coefficients,
@@ -1107,7 +1109,7 @@ def calculate_two_phase_flash(
     mixture: FluidMixture,
     temperature_k: float,
     pressure_pa: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -1118,6 +1120,10 @@ def calculate_two_phase_flash(
     successive_substitution_acceleration_enabled: bool = False,
 ) -> TwoPhaseFlashResult:
     """Run a stability-gated successive-substitution two-phase flash."""
+
+    binary_interactions = resolve_binary_interactions(
+        binary_interactions, temperature_k
+    )
 
     _require_positive(temperature_k, "temperature_k")
     _require_positive(pressure_pa, "pressure_pa")
