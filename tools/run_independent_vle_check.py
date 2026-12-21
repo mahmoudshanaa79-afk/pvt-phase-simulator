@@ -1,9 +1,10 @@
-"""Peng-Robinson against three fully independent VLE data sets. (read-only)
+"""Peng-Robinson against three VLE data sets from outside the May group. (read-only)
 
 Every measured state the project has judged so far came from one research
 group (May et al. 2015, and Kandil et al. 2010 from the same group). This tool
-scores the engine against three data sets from other laboratories, two of them
-on binaries the project has never been tested on:
+scores the engine against three data sets by other authors, two of them on
+binaries the project has never been tested on. Seong (2008) and Lim (2004) share
+an author (J. S. Lim), so the three sets count as two further research groups:
 
 * ``han2012``: methane + ethane, 126-140 K. X. H. Han, Y. J. Zhang, Z. J. Gao,
   Y. J. Xu, X. J. Zhang, G. M. Chen, J. Chem. Eng. Data 57 (2012) 3242-3246,
@@ -663,8 +664,10 @@ def render(root: Path) -> str:
         "## Why",
         "",
         "Every measured state used so far came from one research group (May et al. "
-        "2015; Kandil et al. 2010). These three data sets come from other "
-        "laboratories, and two are binaries the project has never been tested on. "
+        "2015; Kandil et al. 2010). These three data sets share no author with it, "
+        "and two are binaries the project has never been tested on. Seong et al. "
+        "(2008) and Lim et al. (2004) share an author (J. S. Lim), so the three "
+        "sets count as two further research groups, not three. "
         "Each NIST ThermoML record was hashed and checked field by field; the raw "
         f"files are not redistributed (`{MANIFEST_FILE}`).",
         "",

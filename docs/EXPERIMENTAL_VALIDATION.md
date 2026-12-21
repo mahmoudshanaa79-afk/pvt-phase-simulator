@@ -6,8 +6,9 @@
 > Yang & Richter (2025) Table 5, as printed. All 36 bubble states converge, at
 > 3.42 % and 3.55 % AARD, which is clearly less accurate than CH4+C2 and CH4+C3
 > (about 1 %). No butane dew state has a unique PR dew pressure. The CH4+C2 and
-> CH4+C3 rows are byte-identical to before. See section E. The app still
-> calculates with methane, ethane and propane only.
+> CH4+C3 rows are byte-identical to before. See section E. Since
+> 21 December 2026 the app also accepts isobutane and n-butane as optional
+> components.
 
 > **Updated 1 November 2026 (engine changes P7 and P8, owner-approved).** Two
 > more refinements of the production saturation solver:

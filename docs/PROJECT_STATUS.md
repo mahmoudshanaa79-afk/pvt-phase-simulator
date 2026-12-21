@@ -133,6 +133,16 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-21, desktop (merged PRs 75 to 81; two wording corrections):**
+  - The owner approved the merges; PRs 75, 76, 77, 79, 78, 80 and 81 are in
+    `master` with CI green. The app now has the butanes and the envelope start.
+  - Done, on `docs-after-butanes`: the out-of-date sentence in the frozen
+    `docs/EXPERIMENTAL_VALIDATION.md` now says the app accepts the butanes (the
+    owner approved this one change; no number changed). The independent VLE
+    report now says that Seong (2008) and Lim (2004) share an author, so its
+    three data sets are two further research groups, not three.
+  - Next, for the owner: CO2, N2 and H2S; the v1.9.0 release (PR 72).
+
 - **2026-12-21, desktop (automatic start for the critical solver in the app):**
   - The owner approved merging PRs 75 to 80 and making the envelope start the
     app's automatic way of finding critical points.
