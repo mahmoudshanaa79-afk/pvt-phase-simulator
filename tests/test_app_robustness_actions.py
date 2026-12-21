@@ -118,10 +118,12 @@ def test_an_application_defect_stays_redacted(
 
 
 def test_a_failed_critical_solve_shows_the_engine_status(app_errors: Errors) -> None:
-    """At 250 K the default mixture's critical solve does not converge."""
+    """No start converges for an equimolar mixture of the two butanes."""
 
     app = new_app()
-    set_inputs(app, temperature=250.0)
+    set_inputs(app, composition=(0.0, 0.0, 0.0), temperature=400.0)
+    app.number_input(key="isobutane_pct").set_value(50.0)
+    app.number_input(key="n_butane_pct").set_value(50.0)
     run_flash(app)
     go(app, "critical_point.py")
     button(app, "RUN CRITICAL SOLVER").click().run()

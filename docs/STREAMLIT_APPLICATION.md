@@ -152,6 +152,10 @@ temperature uses the standard 273.15 and 459.67 offsets.
   result with its status, reason and diagnostic codes.
 - **Critical Point:** Module 20 certification evidence and optional Module 19
   maps, including Tc, Pc, lambda_min, C, direction, convergence, and conditioning.
+  The unchanged solver is started from the near-critical end of a traced dew or
+  bubble branch (`critical_start.py`; at most six traces), then from the submitted
+  state. Every attempt is listed. The settings are those measured in
+  `docs/investigations/coolprop_verification.md`.
 - **Engineering Sweeps:** bounded pressure or temperature sweeps at the other
   submitted variable, with vapor-fraction and Z-factor curves, a phase-state
   table, a progress indicator, and CSV/JSON export in the selected units. Each point is one call into

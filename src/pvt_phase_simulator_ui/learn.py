@@ -157,8 +157,9 @@ TOPICS: Final[dict[PageName, LearnTopic]] = {
             "direction also vanishes.\n\n"
             "The first condition alone describes a spinodal, the limit of "
             "local stability, which is why this solver requires both. It also "
-            "needs a starting guess (a seed) and reports failure rather than "
-            "returning an uncertified point."
+            "needs a starting guess close to the answer. The app finds one by "
+            "following the phase envelope to its near-critical end, and reports "
+            "failure rather than returning an uncertified point."
         ),
         exercises=(
             "Choose the example *Audited critical-solver seed*, press RUN FLASH, "

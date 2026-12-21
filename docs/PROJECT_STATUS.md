@@ -133,6 +133,21 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-21, desktop (automatic start for the critical solver in the app):**
+  - The owner approved merging PRs 75 to 80 and making the envelope start the
+    app's automatic way of finding critical points.
+  - Done, on `envelope-start-in-app`: RUN CRITICAL SOLVER follows the dew curve,
+    then the bubble curve, to its near-critical end and starts the unchanged
+    engine solver there (`critical_start.py`). The submitted state is tried last.
+    Every start is listed with the engine's reasons.
+  - The settings equal those of `tools/run_coolprop_verification.py` (45 of 52
+    critical points found, against 7 from Kay's rule); a test keeps them equal.
+    Mixtures of very similar components may still find none, and say so.
+  - Needs the owner: the sentence in the frozen `docs/EXPERIMENTAL_VALIDATION.md`
+    ("The app still calculates with methane, ethane and propane only") is out of
+    date once PR 75 merges. It was not edited.
+  - Not changed: engine, `data/`, validation artifacts, kij = 0 default.
+
 - **2026-12-21, desktop (critical points and a retrograde dew curve):**
   - Done, on `phase-boundary-check`: `tools/run_phase_boundary_check.py`
     compares Peng-Robinson (kij = 0) with three measured methane + propane
