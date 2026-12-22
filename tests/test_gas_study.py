@@ -85,15 +85,3 @@ def test_the_worst_methane_hydrogen_sulfide_state_is_a_second_liquid() -> None:
     density = result.incipient_phase.root_selection.selected_compressibility_factor
     assert density is not None
     assert density < 0.25
-
-
-def test_the_readme_figures_are_the_reports() -> None:
-    readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
-    errors = study.errors_by_model(POINTS, BY_KEY)
-    common = sorted(set(errors["zero"]) & set(errors["ppr78"]))
-    sizes = sorted(abs(errors["ppr78"][name]) for name in common)
-    average = sum(sizes) / len(sizes)
-    middle = (sizes[len(sizes) // 2] + sizes[(len(sizes) - 1) // 2]) / 2
-    assert f"Against {len(POINTS)} measured bubble pressures" in readme
-    assert f"typical error is {middle:.0f} % (median)" in readme
-    assert f"{average:.1f} % on average" in readme

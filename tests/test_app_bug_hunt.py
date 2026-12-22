@@ -11,8 +11,8 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from pvt_phase_simulator.eos.critical_point import solve_mixture_critical_point
+from pvt_phase_simulator.eos.fitted_kij import FittedGasInteractions
 from pvt_phase_simulator.eos.flash import calculate_two_phase_flash
-from pvt_phase_simulator.eos.predictive_kij import PPR78Interactions
 from pvt_phase_simulator.fluid_models import FluidMixture, MixtureComponent
 from pvt_phase_simulator_ui import adapters, critical_start, exports, views
 from pvt_phase_simulator_ui.adapters import (
@@ -50,7 +50,7 @@ def test_absent_components_are_left_out_of_a_gas_case_without_changing_it() -> N
         )
     )
     listed = calculate_two_phase_flash(
-        everything, 230.0, 5.0e6, PPR78Interactions.for_mixture(everything)
+        everything, 230.0, 5.0e6, FittedGasInteractions.for_mixture(everything)
     )
     sent = calculate_two_phase_flash(
         inputs.mixture(), 230.0, 5.0e6, inputs.binary_interactions()

@@ -831,10 +831,10 @@ def _scope_section(
             "is a fitted, non-predictive choice; kij = 0 is the validated default "
             "and the validation reference. Pairs not listed use kij = 0.</li>"
             if assumption.startswith("user-supplied")
-            else "<li>Hydrocarbon pairs use kij = 0. Pairs with CO2, N2 or H2S use "
-            "the predicted PPR78 kij(T), computed from published group constants "
-            "at each temperature; no interaction parameter is fitted to this "
-            "case.</li>"
+            else "<li>Hydrocarbon pairs use kij = 0. Pairs with CO2, N2 or H2S use a "
+            "kij fitted to published measurements of that pair where it was more "
+            "accurate on data left out of the fit, and the predicted PPR78 kij(T) "
+            "otherwise; no interaction parameter is fitted to this case.</li>"
         )
         + "<li>Engine result units are kelvin (K) and pascal (Pa). Presentation "
         "conversions do not alter the stored scientific result.</li>"

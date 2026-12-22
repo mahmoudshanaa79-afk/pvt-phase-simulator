@@ -87,8 +87,9 @@ case with one shows a note on its lower accuracy, and is saved with case schema
 because no butane shift has been fitted. CO2, N2 and H2S are optional under
 **More components: CO2, N2, H2S** in the same way: a case with one shows a note
 on accuracy and is saved with case schema `1.3.0` (all eight components). Pairs
-with a gas use the predicted PPR78 kij(T), evaluated at every temperature a
-solver visits; hydrocarbon pairs keep kij = 0 or the user's value. A CO2
+with a gas use a kij fitted to measurements where that was better on data left
+out of the fit, and the predicted PPR78 kij(T) otherwise, evaluated at every
+temperature a solver visits; hydrocarbon pairs keep kij = 0 or the user's value. A CO2
 mixture is refused below 216.6 K, and the envelope, its extension, the critical
 search and the criticality scan never start below that limit. In a case with a
 gas only the components with an amount are sent to the engine: an absent one
@@ -279,7 +280,7 @@ Retrospective nearest-root diagnostics are separate and explicitly labelled
 The frontend inherits all v1.0 applicability limits. Supported property scope
 is Methane, Ethane, Propane, Isobutane, n-Butane, Carbon dioxide, Nitrogen and
 Hydrogen sulfide, with the default-zero interaction assumption for hydrocarbon
-pairs and the predicted PPR78 kij(T) for gas pairs. The bounded UI envelope trace cold-starts 30 K below the entered
+pairs and a fitted or predicted (PPR78) kij for gas pairs. The bounded UI envelope trace cold-starts 30 K below the entered
 temperature and continues both branches through the operating temperature; it
 may legitimately return unavailable branches or structured termination.
 
@@ -363,9 +364,8 @@ It picks up `master` when it wakes from sleep; otherwise the owner reboots it:
 Then check, in this order (about five minutes):
 
 - The page loads with no error box, and Overview shows the **Start here** box.
-- **Model and limitations** names the eight components, kij = 0, PPR78 for gas
-  pairs, the input
-  range and the validation source (May et al. (2015), via NIST ThermoML).
+- **Model and limitations** names the eight components, kij = 0, the fitted and
+  PPR78 kij of gas pairs, the input range and the validation source (May et al. (2015), via NIST ThermoML).
 - Choose the example **Default two-phase-oriented case** and press **RUN
   FLASH**: Overview shows "Two phase" and "Solver status: Converged".
 - **Phase Envelope → RUN PHASE ENVELOPE** finishes (the first run takes about

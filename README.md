@@ -117,12 +117,15 @@ dew pressures, and the engine reports *inconclusive* instead of picking one
   n-butane (sidebar, *More components: butanes*) and CO2, N2 and H2S (*More
   components: CO2, N2, H2S*). Butane bubble pressures are less accurate, and
   mixtures of a butane with ethane or propane have not been compared with data.
-- **CO2, N2 and H2S pairs use a predicted kij** (PPR78) that changes with
-  temperature; every solver, the phase envelope and critical point included,
-  uses the value at each temperature it visits. Against 801 measured bubble pressures the
-  typical error is 2 % (median), and 3.8 % on average; seven gas pairs have no
-  measurements to compare with
-  ([`docs/investigations/gas_study.md`](docs/investigations/gas_study.md)).
+- **CO2, N2 and H2S pairs use a fitted or a predicted kij.** Eight of the 18
+  pairs use a kij fitted to published measurements, because it was better on data
+  left out of the fit; the others use the predicted PPR78 kij, which changes with
+  temperature. On 1521 measured two-component bubble pressures, each tested with
+  its own paper left out of the fit, the error is 4.6 % on average (median
+  2.5 %), against 5.4 % for PPR78 alone; on 234 three-component states it is
+  3.6 %, against 6.4 %. About one state in ten, mostly near the critical point,
+  has no converged answer
+  ([`docs/investigations/fitted_kij_study.md`](docs/investigations/fitted_kij_study.md)).
   Mixtures with CO2 are refused below 216.6 K, where solid CO2 can form.
 - **Near a critical point**, the stability test can wrongly call a state
   stable. Treat near-critical classifications with caution.

@@ -10,7 +10,7 @@ built on the Peng–Robinson equation of state with classical mixing rules. It
 covers methane, ethane and propane, whose critical constants come from Yang &
 Richter (2025). Isobutane and n-butane are optional in the app, with their
 lower accuracy stated beside the inputs, and so are CO2, N2 and H2S, whose pairs
-use a predicted kij (PPR78) that changes with temperature. It calculates:
+use a kij fitted to measurements or predicted (PPR78). It calculates:
 - phase stability (tangent-plane distance);
 - two-phase flashes;
 - bubble and dew pressures;
@@ -74,9 +74,9 @@ alter results.
   mixture density has been compared.
 - **Eight components.** Methane to n-butane, CO2, N2 and H2S. Mixtures of a
   butane with ethane or propane have not been compared with data. The gas pairs
-  were scored on 801 measured bubble pressures of binaries
-  ([gas study](investigations/gas_study.md)); seven gas pairs and every mixture
-  of three or more components are unmeasured. CO2 mixtures are refused below
+  were scored on 1521 measured bubble pressures of binaries and 234 of
+  three-component mixtures
+  ([fitted kij study](investigations/fitted_kij_study.md)). CO2 mixtures are refused below
   216.6 K (no solid phase).
 - **Near a critical point** the stability test can wrongly call a state
   stable. No three-phase flash, C7+ characterisation or EOS tuning.

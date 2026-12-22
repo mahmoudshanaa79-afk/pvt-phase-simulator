@@ -733,15 +733,18 @@ def _render_model_scope_panel() -> None:
                 "record and Learn mode use kij = 0."
             )
         else:
-            interactions = "No fitted interaction parameters are used."
+            interactions = (
+                "No fitted interaction parameters are used for hydrocarbon pairs."
+            )
         st.markdown(
             f"**Model.** {scope.eos_name} for {len(scope.verified_component_names)} "
             f"property-verified components: **{components}**. The default "
             "interaction policy is "
             f"`{scope.interaction_policy.value}`: every omitted off-diagonal "
             f"binary interaction is **kij = 0**, except that pairs with CO2, N2 "
-            "or H2S use the predicted **PPR78 kij(T)**, which changes with "
-            f"temperature. {interactions}"
+            "or H2S use a **kij fitted to measurements** where it was better on "
+            "data left out of the fit, and the predicted **PPR78 kij(T)** "
+            f"otherwise. {interactions}"
         )
         st.markdown(
             "**Supported calculations.** Phase stability and isothermal flash; "
@@ -1016,12 +1019,12 @@ def _result_assumption(name: str) -> str:
 
 
 def _interaction_label(assumption: str) -> str:
-    """Short label of a result's kij: none, the user's, or predicted for gases."""
+    """Short label of a result's kij: none, the user's, or the gas pairs'."""
 
     if assumption.startswith("user-supplied"):
         return "user-supplied kij"
     if GAS_PAIRS_ASSUMPTION in assumption:
-        return "PPR78 for gas pairs"
+        return "Fitted or PPR78 for gas pairs"
     return "kij = 0"
 
 

@@ -39,14 +39,15 @@ uncertainty of the measured pressure, where the record gives one.
 
 ## What is not covered
 
-- No bubble pressures were found for 7 pairs: CO2 + ethane, CO2 + n-butane, N2 + H2S, N2 + propane, N2 + isobutane, N2 + n-butane, H2S + isobutane. PPR78 predicts a kij for them; its accuracy there is not checked.
+- No bubble pressures were found for 7 pairs: CO2 + ethane, CO2 + n-butane, N2 + H2S, N2 + propane, N2 + isobutane, N2 + n-butane, H2S + isobutane. PPR78 predicts a kij for them; its accuracy there is not checked here, but in the later [fitted kij study](fitted_kij_study.md).
 - Every solver outcome with PPR78: converged 735, inconclusive 16, not_found 50. States that are not solved are counted, never scored as zero error.
 - The worst state, `coquelet2014_004` (methane + H2S at 186 K, +75 %), is
   not a failed solve: the new phase the engine finds there is dense
   (compressibility about 0.20), a second liquid. Below about 200 K the
   model predicts two liquids for this pair, and Coquelet et al. measured
   liquid-liquid equilibrium there as well; those data sets are left out.
-- Only binaries are compared. Mixtures of three or more components are not.
+- Only binaries are compared. Mixtures of three components are in the
+  fitted kij study.
 - Bubble pressures only; dew pressures are not scored.
 - PPR78 was fitted by its authors to a large literature database, which may
   include the papers here published before 2008. The later ones are

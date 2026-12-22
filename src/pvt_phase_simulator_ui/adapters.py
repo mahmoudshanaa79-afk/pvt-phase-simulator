@@ -13,6 +13,7 @@ from pvt_phase_simulator.eos.critical_point import (
     CriticalPointStatus,
     MixtureCriticalPointResult,
 )
+from pvt_phase_simulator.eos.fitted_kij import FittedGasInteractions
 from pvt_phase_simulator.eos.flash import TwoPhaseFlashResult, calculate_two_phase_flash
 from pvt_phase_simulator.eos.mixing_rules import (
     CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K,
@@ -23,7 +24,6 @@ from pvt_phase_simulator.eos.phase_envelope import (
     PhaseEnvelopeResult,
 )
 from pvt_phase_simulator.eos.phase_stability import STABILITY_TRIVIAL_TRIALS_ONLY
-from pvt_phase_simulator.eos.predictive_kij import PPR78Interactions
 from pvt_phase_simulator.experimental_validation import COMPONENT_OBJECTS
 from pvt_phase_simulator.fluid_models import (
     CARBON_DIOXIDE,
@@ -54,7 +54,8 @@ COMPONENT_NAMES: Final = tuple(component.name for component in COMPONENTS)
 #: same mixture, files and exports. They join only with a positive amount.
 BUTANES: Final = (COMPONENT_OBJECTS["isobutane"], COMPONENT_OBJECTS["n_butane"])
 #: Optional gases, after the butanes. A case without them is exactly the case
-#: without gases. Their pairs take the predicted PPR78 kij(T).
+#: without gases. Their pairs take a kij fitted to measurements, or the predicted
+#: PPR78 kij(T) where no fitted value was better.
 GASES: Final = (CARBON_DIOXIDE, NITROGEN, HYDROGEN_SULFIDE)
 ALL_COMPONENTS: Final = COMPONENTS + BUTANES + GASES
 ALL_COMPONENT_NAMES: Final = tuple(component.name for component in ALL_COMPONENTS)
@@ -68,15 +69,17 @@ BUTANE_NOTE: Final = (
     "butane with ethane or propane have not been compared with data."
 )
 #: What a user of the gases is told; tests/test_app_gases.py checks the numbers
-#: against docs/investigations/gas_study.md.
+#: against docs/investigations/fitted_kij_study.md.
 GAS_NOTE: Final = (
-    "CO2, N2 and H2S pairs use a predicted kij (PPR78) that changes with "
-    "temperature; hydrocarbon pairs keep kij = 0. Against 801 measured bubble "
-    "pressures of gas pairs the error is 3.8 % on average (median 2.2 %); the "
-    "weakest pair is methane + H2S (8.1 %). Seven gas pairs, among them N2 + H2S "
-    "and every N2 + butane or propane pair, have no measurements to compare "
-    "with, and mixtures of three or more components have not been compared with "
-    "data. Mixtures with CO2 are refused below 216.6 K, where solid CO2 can form."
+    "Of the 18 pairs with CO2, N2 or H2S, 8 use a kij fitted to measurements, where "
+    "that was better on data left out of the fit; the other 10 use a predicted kij "
+    "(PPR78). Hydrocarbon pairs keep kij = 0. Tested on 1521 measured two-component "
+    "bubble pressures, each with its own paper left out of the fit, the error is "
+    "4.6 % on average (median 2.5 %); on 234 three-component states it is 3.6 %. "
+    "About one measured state in ten, mostly near the critical point, has no "
+    "converged bubble pressure here and is not in these averages. The weakest case "
+    "is N2 + propane below 200 K (20 %). Mixtures with CO2 are refused below "
+    "216.6 K, where solid CO2 can form."
 )
 CARBON_DIOXIDE_INDEX: Final = len(COMPONENTS) + len(BUTANES)
 COMPOSITION_TOTAL_MOL_PERCENT: Final = 100.0
@@ -139,11 +142,11 @@ def effective_kij(
     )
 
 
-GAS_PAIRS_ASSUMPTION: Final = "gas pairs: predicted PPR78 kij(T)"
+GAS_PAIRS_ASSUMPTION: Final = "gas pairs: fitted kij, or predicted PPR78 kij(T)"
 
 
 def uses_user_kij(fractions: Sequence[float], kij: Sequence[float]) -> bool:
-    """Whether a user-supplied kij reaches the engine (PPR78 is not one)."""
+    """Whether a user-supplied kij reaches the engine (the gas pairs' are not)."""
 
     return any(value != 0.0 for value in effective_kij(fractions, kij))
 
@@ -244,11 +247,12 @@ class ScientificInputs:
 
         ``None`` (the engine default, kij = 0) when no kij is set and no gas is
         present; a symmetric mapping of the user's kij; or, with a gas, the
-        PPR78 kij(T) of every gas pair plus the user's hydrocarbon kij.
+        fitted or predicted kij(T) of every gas pair plus the user's
+        hydrocarbon kij.
         """
 
         if self.uses_gases:
-            return PPR78Interactions.for_mixture(
+            return FittedGasInteractions.for_mixture(
                 self.mixture(),
                 tuple(
                     (COMPONENT_NAMES[i], COMPONENT_NAMES[j], value)
