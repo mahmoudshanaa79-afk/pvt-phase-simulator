@@ -436,7 +436,8 @@ def render(
         "",
         f"- No bubble pressures were found for {len(missing)} pairs: "
         + ", ".join(missing)
-        + ". PPR78 predicts a kij for them; its accuracy there is not checked.",
+        + ". PPR78 predicts a kij for them; its accuracy there is not checked here,"
+        " but in the later [fitted kij study](fitted_kij_study.md).",
         "- Every solver outcome with PPR78: "
         + ", ".join(f"{name} {count}" for name, count in sorted(statuses.items()))
         + ". States that are not solved are counted, never scored as zero error.",
@@ -445,7 +446,8 @@ def render(
         "  (compressibility about 0.20), a second liquid. Below about 200 K the",
         "  model predicts two liquids for this pair, and Coquelet et al. measured",
         "  liquid-liquid equilibrium there as well; those data sets are left out.",
-        "- Only binaries are compared. Mixtures of three or more components are not.",
+        "- Only binaries are compared. Mixtures of three components are in the",
+        "  fitted kij study.",
         "- Bubble pressures only; dew pressures are not scored.",
         "- PPR78 was fitted by its authors to a large literature database, which may",
         "  include the papers here published before 2008. The later ones are",

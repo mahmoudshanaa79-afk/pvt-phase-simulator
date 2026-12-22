@@ -1,0 +1,215 @@
+{
+  "status": "Investigation data only; not part of data/ or the validation gates.",
+  "access_date": "2026-12-22",
+  "how_read": "Typed from the tables of each paper, then checked: compositions add up, and the vapour-to-liquid ratios agree with those the paper prints, where it prints them. No stated pressure uncertainty was recorded, so that column is empty.",
+  "points": {
+    "docs/investigations/gas_vle_library_points.csv": {
+      "rows": 720,
+      "sha256": "1BFC650D8B6EBE1F98CEB5A1CE4F2198F374876C7A5929E8262076D73165D947"
+    },
+    "docs/investigations/gas_vle_three_component_points.csv": {
+      "rows": 234,
+      "sha256": "E91DF3FBF03FD7B7B14AB6A53ACCC8A8D1937B4D7DDBFFDBB3E4D3371E338CE9"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "besserer1975a",
+      "doi": "10.1252/jcej.8.11",
+      "title": "The equilibrium phase properties of the i-butane-hydrogen sulfide system",
+      "authors": [
+        "Besserer, George J.",
+        "Robinson, Donald B."
+      ],
+      "year": "1975",
+      "published_in": "Journal of Chemical Engineering of Japan 8, 11-15",
+      "two_component_points": 34,
+      "three_component_points": 0
+    },
+    {
+      "source_id": "besserer1975b",
+      "doi": "10.1021/je60065a006",
+      "title": "Equilibrium-phase properties of nitrogen-hydrogen sulfide system",
+      "authors": [
+        "Besserer, George J.",
+        "Robinson, Donald B."
+      ],
+      "year": "1975",
+      "published_in": "Journal of Chemical & Engineering Data 20, 157-161",
+      "two_component_points": 52,
+      "three_component_points": 0,
+      "note": "States the authors marked as near critical and less certain are kept."
+    },
+    {
+      "source_id": "brown1994",
+      "doi": "10.1007/BF01458829",
+      "title": "Vapor-liquid equilibria for the ternary system N2 + CO2 + n-C4H10 at 250 and 270 K",
+      "authors": [
+        "Brown, T. S.",
+        "Sloan, E. D.",
+        "Kidnay, A. J."
+      ],
+      "year": "1994",
+      "published_in": "International Journal of Thermophysics 15, 1211-1219",
+      "two_component_points": 11,
+      "three_component_points": 73,
+      "note": "One three-component row (250 K, 1.499 MPa) is left out: its liquid fractions sum to 0.96 in the paper."
+    },
+    {
+      "source_id": "chen1997",
+      "doi": "10.1007/BF02767783",
+      "title": "Vapor-liquid equilibria for the nitrogen-isobutane system",
+      "authors": [
+        "Chen, Guangshun",
+        "Knapp, Helmut",
+        "Hou, Yujun"
+      ],
+      "year": "1997",
+      "published_in": "Journal of Solution Chemistry 26, 779-790",
+      "two_component_points": 27,
+      "three_component_points": 0,
+      "note": "Rows with two liquids are left out."
+    },
+    {
+      "source_id": "kalra1976",
+      "doi": "10.1021/je60069a027",
+      "title": "Equilibrium-phase properties of carbon dioxide-butane and nitrogen-hydrogen sulfide systems at subambient temperatures",
+      "authors": [
+        "Kalra, Harish",
+        "Krishnan, Thamra R.",
+        "Robinson, Donald B."
+      ],
+      "year": "1976",
+      "published_in": "Journal of Chemical & Engineering Data 21, 222-225",
+      "two_component_points": 47,
+      "three_component_points": 0
+    },
+    {
+      "source_id": "kalra1978",
+      "doi": "10.1021/je60079a022",
+      "title": "Equilibrium phase properties of the nitrogen-isobutane system",
+      "authors": [
+        "Kalra, Harish",
+        "Ng, Heng-Joo",
+        "Miranda, Rogel D.",
+        "Robinson, Donald B."
+      ],
+      "year": "1978",
+      "published_in": "Journal of Chemical & Engineering Data 23, 321-324",
+      "two_component_points": 36,
+      "three_component_points": 0,
+      "note": "States that fail the authors' own consistency test are left out."
+    },
+    {
+      "source_id": "leu1989",
+      "doi": "10.1021/je00057a017",
+      "title": "Equilibrium phase properties of the n-butane-hydrogen sulfide and isobutane-hydrogen sulfide binary systems",
+      "authors": [
+        "Leu, Ah Dong",
+        "Robinson, Donald B."
+      ],
+      "year": "1989",
+      "published_in": "Journal of Chemical & Engineering Data 34, 315-319",
+      "two_component_points": 101,
+      "three_component_points": 0
+    },
+    {
+      "source_id": "malewski1989",
+      "doi": "10.1021/je00058a015",
+      "title": "High-pressure vapor-liquid equilibria of the binary mixtures nitrogen + n-butane and argon + n-butane",
+      "authors": [
+        "Malewski, Martin K. F.",
+        "Sandler, Stanley I."
+      ],
+      "year": "1989",
+      "published_in": "Journal of Chemical & Engineering Data 34, 424-426",
+      "two_component_points": 30,
+      "three_component_points": 0,
+      "note": "Nominal temperatures; each row is within 0.25 K. One printed temperature (399.33 K) is a misprint of 339.33 K."
+    },
+    {
+      "source_id": "poonlu",
+      "doi": "10.1007/978-1-4613-9847-9_36",
+      "title": "Phase Equilibria for Systems Containing Nitrogen, Methane, and Propane",
+      "authors": [
+        "Poon, D. P. L.",
+        "Lu, B. C.-Y."
+      ],
+      "year": "1995",
+      "published_in": "Advances in Cryogenic Engineering, 292-299",
+      "two_component_points": 30,
+      "three_component_points": 0
+    },
+    {
+      "source_id": "pozo1989",
+      "doi": "10.1021/je00057a019",
+      "title": "Vapor-liquid equilibrium in the binary system carbon dioxide + n-butane",
+      "authors": [
+        "Pozo de Fernandez, Maria E.",
+        "Zollweg, John A.",
+        "Streett, William B."
+      ],
+      "year": "1989",
+      "published_in": "Journal of Chemical & Engineering Data 34, 324-328",
+      "two_component_points": 109,
+      "three_component_points": 0
+    },
+    {
+      "source_id": "shibata1989",
+      "doi": "10.1021/je00057a011",
+      "title": "High-pressure vapor-liquid equilibria involving mixtures of nitrogen, carbon dioxide, and n-butane",
+      "authors": [
+        "Shibata, Steven K.",
+        "Sandler, Stanley I."
+      ],
+      "year": "1989",
+      "published_in": "Journal of Chemical & Engineering Data 34, 291-298",
+      "two_component_points": 54,
+      "three_component_points": 45,
+      "note": "Nominal temperatures; each two-component row is within 0.2 K."
+    },
+    {
+      "source_id": "weber1989",
+      "doi": "10.1021/je00056a007",
+      "title": "Simple apparatus for vapor-liquid equilibrium measurements with data for the binary systems of carbon dioxide with n-butane and isobutane",
+      "authors": [
+        "Weber, Lloyd A."
+      ],
+      "year": "1989",
+      "published_in": "Journal of Chemical & Engineering Data 34, 171-175",
+      "two_component_points": 121,
+      "three_component_points": 0,
+      "note": "The last four CO2 + n-butane rows at 344.26 K are from the published correction, doi 10.1021/je00060a039."
+    },
+    {
+      "source_id": "wei1995",
+      "doi": "10.1021/je00020a002",
+      "title": "Vapor + liquid equilibria for the ternary system methane + ethane + carbon dioxide at 230 K and its constituent binaries at temperatures from 207 to 270 K",
+      "authors": [
+        "Wei, Michael S.-W.",
+        "Brown, Trent S.",
+        "Kidnay, Arthur J.",
+        "Sloan, E. Dendy"
+      ],
+      "year": "1995",
+      "published_in": "Journal of Chemical & Engineering Data 40, 726-731",
+      "two_component_points": 37,
+      "three_component_points": 84,
+      "note": "Rows where solid CO2 was seen are left out."
+    },
+    {
+      "source_id": "yucelen1999",
+      "doi": "10.1021/je980321e",
+      "title": "Vapor-liquid equilibria in the nitrogen + carbon dioxide + propane system from 240 to 330 K at pressures to 15 MPa",
+      "authors": [
+        "Yucelen, Belgin",
+        "Kidnay, Arthur J."
+      ],
+      "year": "1999",
+      "published_in": "Journal of Chemical & Engineering Data 44, 926-931",
+      "two_component_points": 31,
+      "three_component_points": 32,
+      "note": "One vapour value is a misprint in the paper (0.7460 for 0.0746) and is not used as printed."
+    }
+  ]
+}

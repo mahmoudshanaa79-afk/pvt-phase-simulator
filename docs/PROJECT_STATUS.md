@@ -135,6 +135,23 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-22, desktop (fitted kij for gas pairs; draft PR, not merged):**
+  - Added 720 two-component and 234 three-component states typed from 14 papers;
+    all 18 gas pairs now have measurements.
+  - New file `eos/fitted_kij.py`: 8 pairs take a constant kij fitted to those
+    data, the other 10 keep PPR78, with a smooth hand-over to PPR78 between 200 K
+    and 170 K. No existing engine file, `data/` file or validation record changed.
+  - On papers left out of the fit, average bubble-pressure error 5.37 -> 4.58 %
+    (two components) and 6.41 -> 3.61 % (three components, never fitted). States
+    not solved: 152 -> 161 of 1521. Below 200 K there is no gain.
+  - The app uses it for gas pairs, so gas cases give slightly different numbers
+    than before; cases without a gas are unchanged. Tests that named PPR78 as the
+    app's gas kij, or quoted the old 801-state figures, were changed for that
+    reason; no tolerance or reference number changed.
+  - Tested in scratch, not added: a second parameter (lij) helps the nitrogen
+    pairs but not the average on unseen papers, and needs a change to the frozen
+    mixing rule.
+
 - **2026-12-22, desktop (application bug check):**
   - Checked every page and action with 14 difficult cases, and 3995 random
     flashes against an independent tangent-plane test. No engine file changed.

@@ -1,7 +1,7 @@
 """CO2, N2 and H2S as optional app components.
 
 A case without them must stay exactly the case without gases; a case with them
-must reach the engine with PPR78 kij(T) for the gas pairs, refuse solid-CO2
+must reach the engine with fitted or PPR78 kij for the gas pairs, refuse solid-CO2
 temperatures, and carry the accuracy note.
 """
 
@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from statistics import fmean
+from statistics import fmean, median
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from pvt_phase_simulator.eos.fitted_kij import FittedGasInteractions
 from pvt_phase_simulator.eos.flash import calculate_two_phase_flash
 from pvt_phase_simulator.eos.predictive_kij import PPR78Interactions
 from pvt_phase_simulator_ui import adapters, case_files
@@ -25,7 +26,8 @@ from pvt_phase_simulator_ui.exports import build_export_document
 from pvt_phase_simulator_ui.model_scope import load_model_scope
 from pvt_phase_simulator_ui.reports import export_engineering_report_html
 from pvt_phase_simulator_ui.state import initialize_session
-from tools import run_gas_study as study
+from tools import run_fitted_kij_study as study
+from tools.run_gas_study import read
 
 ROOT = Path(__file__).resolve().parents[1]
 #: A sour gas: methane, ethane, propane, no butanes, CO2, N2, H2S.
@@ -44,7 +46,7 @@ def test_zero_gases_are_exactly_the_case_without_gases() -> None:
     assert not eight.uses_gases and eight.binary_interactions() is None
 
 
-def test_gases_reach_the_engine_in_order_with_predicted_kij() -> None:
+def test_gases_reach_the_engine_in_order_with_their_kij() -> None:
     inputs = validate_scientific_inputs(SOUR, 280.0, 5.0, kij=(0.0, 0.0021, 0.0))
     assert inputs.uses_gases and not inputs.uses_butanes
     # Absent components (the butanes here) are not sent; the order is kept.
@@ -56,25 +58,28 @@ def test_gases_reach_the_engine_in_order_with_predicted_kij() -> None:
     assert len(present) == 6
     assert inputs.component_names == tuple(component.name for component in present)
     model = inputs.binary_interactions()
-    assert model == PPR78Interactions(present, (("Methane", "Propane", 0.0021),))
+    assert model == FittedGasInteractions(
+        PPR78Interactions(present, (("Methane", "Propane", 0.0021),))
+    )
     assert inputs.binary_interaction_assumption == (
         "user-supplied kij: C1–C2 = +0, C1–C3 = +0.0021, C2–C3 = +0; "
-        "gas pairs: predicted PPR78 kij(T)"
+        "gas pairs: fitted kij, or predicted PPR78 kij(T)"
     )
     plain = validate_scientific_inputs(SOUR, 280.0, 5.0)
     assert plain.binary_interaction_assumption == (
-        "kij = 0 for hydrocarbon pairs; gas pairs: predicted PPR78 kij(T)"
+        "kij = 0 for hydrocarbon pairs; "
+        "gas pairs: fitted kij, or predicted PPR78 kij(T)"
     )
     assert not plain.uses_kij
 
 
-def test_the_app_flash_is_the_engine_flash_with_ppr78() -> None:
+def test_the_app_flash_is_the_engine_flash_with_the_gas_kij() -> None:
     inputs = validate_scientific_inputs(SOUR, 240.0, 5.0)
     expected = calculate_two_phase_flash(
         inputs.mixture(),
         240.0,
         5.0e6,
-        PPR78Interactions.for_mixture(inputs.mixture()),
+        FittedGasInteractions.for_mixture(inputs.mixture()),
     )
     assert (
         calculate_two_phase_flash(
@@ -102,35 +107,40 @@ def test_other_component_counts_are_refused(count: int) -> None:
 
 
 def test_the_accuracy_note_matches_the_study() -> None:
-    points = study.read(ROOT / study.POINTS)
-    rows = study.read(ROOT / study.RESULTS)
-    results = {(row["point_id"], row["model"]): row for row in rows}
-    errors = study.errors_by_model(points, results)
-    common = sorted(set(errors["zero"]) & set(errors["ppr78"]))
-    sizes = sorted(abs(errors["ppr78"][name]) for name in common)
-    middle = (sizes[len(sizes) // 2] + sizes[(len(sizes) - 1) // 2]) / 2
+    points = study.two_component_points(ROOT)
+    rows = read(ROOT / study.RESULTS)
+    three = read(ROOT / study.THREE_POINTS)
+    three_rows = read(ROOT / study.THREE_RESULTS)
+
+    def shared(some, results, names):
+        every = {name: study.errors(some, results, name) for name in names}
+        common = set.intersection(*(set(values) for values in every.values()))
+        return [every["unseen_paper"][point] for point in sorted(common)]
+
     note = adapters.GAS_NOTE
-    assert f"Against {len(points)} measured bubble" in note
-    assert f"{fmean(sizes):.1f} % on average (median {middle:.1f} %)" in note
-    sour = [
-        p
+    pairs = {(p["component_1"], p["component_2"]) for p in points}
+    fitted = len(study.fitted_pairs())
+    assert f"Of the {len(pairs)} pairs with CO2, N2 or H2S, {fitted} use a kij" in note
+    assert f"the other {len(pairs) - fitted} use a predicted kij" in note
+    sizes = shared(points, rows, study.CHOICES)
+    assert (
+        f"Tested on {len(points)} measured two-component bubble pressures, each "
+        "with its own paper left out of the fit, the error is "
+        f"{fmean(sizes):.1f} % on average (median {median(sizes):.1f} %)"
+    ) in note
+    triple = shared(three, three_rows, study.THREE_CHOICES)
+    assert f"on {len(three)} three-component states it is {fmean(triple):.1f} %" in note
+    unsolved = sum(not row["unseen_paper_kpa"] for row in rows)
+    assert 0.095 < unsolved / len(rows) < 0.115 and "one measured state in ten" in note
+    cold = {
+        p["point_id"]
         for p in points
-        if (p["component_1"], p["component_2"]) == ("hydrogen_sulfide", "methane")
-    ]
-    own = study.errors_by_model(sour, results)["ppr78"]
-    assert f"methane + H2S ({fmean(abs(v) for v in own.values()):.1f} %)" in note
-    measured = {(p["component_1"], p["component_2"]) for p in points}
-    missing = {
-        (gas, other)
-        for gas in study.GASES
-        for other in study.ORDER[study.ORDER.index(gas) + 1 :]
-        if (gas, other) not in measured
+        if (p["component_1"], p["component_2"]) == ("nitrogen", "propane")
+        and float(p["temperature_k"]) < 200.0
     }
-    assert len(missing) == 7 and "Seven gas pairs" in note
-    assert ("nitrogen", "hydrogen_sulfide") in missing
-    assert {("nitrogen", name) for name in ("propane", "isobutane", "n_butane")} <= (
-        missing
-    )
+    shipped = study.errors(points, rows, "engine")
+    weakest = fmean(shipped[name] for name in cold if name in shipped)
+    assert f"N2 + propane below 200 K ({weakest:.0f} %)" in note
 
 
 def _state(**changes: float) -> dict:
@@ -208,10 +218,10 @@ def test_the_app_runs_a_gas_case_and_shows_the_note() -> None:
     assert adapters.GAS_NOTE in [item.value for item in app.warning]
     assert (
         "Peng-Robinson EOS - 6 verified components - kij = 0 for hydrocarbon "
-        "pairs; gas pairs: predicted PPR78 kij(T)"
+        "pairs; gas pairs: fitted kij, or predicted PPR78 kij(T)"
     ) in [item.value for item in app.caption]
     metrics = {item.label: item.value for item in app.metric}
-    assert metrics["Interactions"] == "PPR78 for gas pairs"
+    assert metrics["Interactions"] == "Fitted or PPR78 for gas pairs"
     table = next(
         item.value
         for item in app.dataframe

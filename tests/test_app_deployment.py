@@ -146,7 +146,8 @@ def test_the_known_limits_name_components_kij_source_and_input_range() -> None:
         "**Methane, Ethane, Propane, Isobutane, n-Butane, Carbon dioxide, "
         "Nitrogen, Hydrogen sulfide**"
     ) in text
-    assert "pairs with CO2, N2 or H2S use the predicted **PPR78 kij(T)**" in text
+    assert "pairs with CO2, N2 or H2S use a **kij fitted to measurements**" in text
+    assert "the predicted **PPR78 kij(T)** otherwise" in text
     assert "**kij = 0**" in text
     source = short_citation(scope.validation_source.citation)
     assert source == "May et al. (2015)"
