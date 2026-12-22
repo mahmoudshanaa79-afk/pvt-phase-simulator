@@ -65,6 +65,11 @@ the answer to the new inputs.
 - **Engineering Sweeps.** Choose pressure or temperature, set the bounds and
   press **RUN SWEEP**. Each point is an ordinary flash. A failed point stays
   failed, and the line breaks there instead of joining across it.
+- **Second Model.** **COMPARE BOTH MODELS** calculates the bubble and dew
+  pressure at your temperature with Peng–Robinson and with GERG-2008, a much
+  longer equation made for natural gases, and shows the difference. It can take
+  a minute with several components. A model without a verified answer says so.
+  Every other page uses Peng–Robinson only.
 - **Validation.** **GENERATE VALIDATION FIGURES** draws the protected
   comparison with the measured May et al. (2015) data, always at kij = 0.
   The *Further evidence* tabs show the dew-conditioning study, the Newton

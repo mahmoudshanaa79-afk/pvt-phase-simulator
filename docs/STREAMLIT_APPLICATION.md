@@ -42,7 +42,12 @@ package:
 - `src/pvt_phase_simulator_ui/app.py` owns navigation and submitted inputs.
 - `src/pvt_phase_simulator_ui/case_files.py` owns the versioned, deterministic
   JSON case-file boundary and restores validated inputs only.
-- `src/pvt_phase_simulator_ui/pages/` contains the six page scripts.
+- `src/pvt_phase_simulator_ui/pages/` contains the seven page scripts.
+- `src/pvt_phase_simulator_ui/reference_model.py` calculates bubble and dew
+  pressures with GERG-2008-type equations from CoolProp, and `reference_view.py`
+  shows them beside the engine's on the Second Model page. They feed no other
+  page, report or export. CoolProp has ready-made packages for Python 3.12 only;
+  without it the page says so and everything else works.
 - `src/pvt_phase_simulator_ui/adapters.py` validates inputs, converts boundary
   units to K and Pa, and selects public result fields without changing them.
 - `src/pvt_phase_simulator_ui/units.py` is the single application-boundary
@@ -371,6 +376,7 @@ Then check, in this order (about five minutes):
 - **Phase Envelope → RUN PHASE ENVELOPE** finishes (the first run takes about
   one to three minutes, longer with CO2, N2 or H2S) and lists the bubble and dew pressure at the operating temperature.
   Pressing it again answers at once.
+- **Second Model → COMPARE BOTH MODELS** shows two bubble and two dew pressures.
 - **Validation → GENERATE VALIDATION FIGURES** shows the figures.
 - On a phone, the sidebar starts closed and the page does not scroll sideways.
 - **Manage app → logs** show no traceback.

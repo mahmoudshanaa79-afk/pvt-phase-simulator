@@ -52,6 +52,13 @@ down to T_r = 0.5:
 321.58 K and 8.534 MPa. Both Gibbs criticality conditions are solved and
 re-checked.
 
+**A second model.** The Second Model page compares Peng–Robinson with GERG-2008
+(CoolProp 6.6.0). On the measured bubble pressures that both solve, the average
+errors are 4.54 % and 2.94 % for two-component gas mixtures, but 3.61 % and
+4.81 % for three-component ones and 3.55 % and 9.03 % for methane + n-butane.
+Neither model is always closer
+([comparison](investigations/reference_model_study.md)).
+
 **Software.** CI runs lint, type checks, the full test suite in parallel, a
 real-browser test and a check with only the deployed dependencies on every
 change. A fingerprint of 801 engine results guards changes that must not

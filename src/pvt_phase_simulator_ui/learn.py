@@ -19,6 +19,7 @@ PageName = Literal[
     "phase_envelope",
     "critical_point",
     "engineering_sweeps",
+    "second_model",
     "validation",
     "diagnostics",
 ]
@@ -199,6 +200,30 @@ TOPICS: Final[dict[PageName, LearnTopic]] = {
             "about 0.80 near 7.7 MPa, then starts to rise. Near 7.9 MPa the flash "
             "becomes inconclusive, because states this close to critical are "
             "numerically hard. The app reports that instead of guessing.",
+        ),
+    ),
+    "second_model": LearnTopic(
+        title="Two models for the same fluid",
+        explanation=(
+            "Peng-Robinson describes a whole mixture with one short cubic "
+            "equation. Each component needs only its critical temperature, "
+            "critical pressure and acentric factor, so it is fast and easy to "
+            "extend to new components.\n\n"
+            "GERG-2008 is a multi-parameter model. Each component has its own long "
+            "equation, fitted to measurements of that substance, and extra terms "
+            "describe how each pair mixes. It can be closer to measurements, but "
+            "not always: the table on this page shows both against the same data. "
+            "It exists only for the components and conditions it was made for.\n\n"
+            "When two independent models agree, that supports both. When they "
+            "differ, only a measurement can say which is closer."
+        ),
+        exercises=(
+            "Run the default case (50 % methane, 50 % propane, 300 K) and compare. "
+            "GERG-2008 gives a bubble pressure of 8.869 MPa, 2.3 % above "
+            "Peng-Robinson, and a dew pressure of 2.453 MPa, 4.5 % above it.",
+            "Lower the temperature to 250 K and compare again. The bubble "
+            "pressures still differ by 2.3 %, but the dew pressures now by only "
+            "1.2 %.",
         ),
     ),
     "validation": LearnTopic(

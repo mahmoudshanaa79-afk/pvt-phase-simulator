@@ -38,6 +38,7 @@ PAGE_FILES = (
     "phase_envelope.py",
     "critical_point.py",
     "engineering_sweeps.py",
+    "second_model.py",
     "validation.py",
     "diagnostics.py",
 )
@@ -47,6 +48,7 @@ ACTIONS = (
     ("critical_point.py", "RUN CRITICAL SOLVER"),
     ("critical_point.py", "RUN CRITICALITY MAP"),
     ("engineering_sweeps.py", "RUN SWEEP"),
+    ("second_model.py", "COMPARE BOTH MODELS"),
     ("validation.py", "GENERATE VALIDATION FIGURES"),
 )
 

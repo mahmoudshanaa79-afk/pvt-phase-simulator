@@ -63,6 +63,7 @@ The app opens in your browser. Pick an example in the sidebar, press
 | Phase Envelope | Bubble and dew curves, the optional extended trace towards the critical region, and the operating point |
 | Critical Point | The certified critical-point solver and a criticality map |
 | Engineering Sweeps | Flash results over a pressure or temperature range; failed points stay failed |
+| Second Model | Bubble and dew pressure from Peng–Robinson and from GERG-2008, side by side |
 | Validation | The protected comparison with measured data, plus further evidence tabs |
 | Diagnostics | Solver codes and engine messages in plain language |
 
