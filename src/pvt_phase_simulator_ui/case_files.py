@@ -439,7 +439,7 @@ def _document(case: OpenPhaseCase) -> dict[str, object]:
     components = [
         {"name": name, "mole_percent": mole_percent}
         for name, mole_percent in zip(
-            case.inputs.component_names,
+            ALL_COMPONENT_NAMES[: len(case.inputs.composition_mol_percent)],
             case.inputs.composition_mol_percent,
             strict=True,
         )

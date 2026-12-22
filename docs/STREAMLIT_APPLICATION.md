@@ -89,8 +89,10 @@ because no butane shift has been fitted. CO2, N2 and H2S are optional under
 on accuracy and is saved with case schema `1.3.0` (all eight components). Pairs
 with a gas use the predicted PPR78 kij(T), evaluated at every temperature a
 solver visits; hydrocarbon pairs keep kij = 0 or the user's value. A CO2
-mixture is refused below 216.6 K, and the envelope and criticality scan never
-start below that limit. Composition is entered in mol %. Temperature can be
+mixture is refused below 216.6 K, and the envelope, its extension, the critical
+search and the criticality scan never start below that limit. In a case with a
+gas only the components with an amount are sent to the engine: an absent one
+changes no result and makes every solve slower. Composition is entered in mol %. Temperature can be
 entered and displayed in K, °C, or °F; pressure can be entered and displayed in
 Pa, MPa, bar, or psi. Changing a unit converts the editable value and preserves
 the physical state; it does not run a calculation or make a current scientific
@@ -159,7 +161,8 @@ temperature uses the standard 273.15 and 459.67 offsets.
 - **Critical Point:** Module 20 certification evidence and optional Module 19
   maps, including Tc, Pc, lambda_min, C, direction, convergence, and conditioning.
   The unchanged solver is started from the near-critical end of a traced dew or
-  bubble branch (`critical_start.py`; at most six traces), then from the submitted
+  bubble branch (`critical_start.py`; at most six traces, none started below the
+  216.6 K limit of a CO2 mixture), then from the submitted
   state. Every attempt is listed. The settings are those measured in
   `docs/investigations/coolprop_verification.md`.
 - **Engineering Sweeps:** bounded pressure or temperature sweeps at the other
@@ -366,7 +369,7 @@ Then check, in this order (about five minutes):
 - Choose the example **Default two-phase-oriented case** and press **RUN
   FLASH**: Overview shows "Two phase" and "Solver status: Converged".
 - **Phase Envelope → RUN PHASE ENVELOPE** finishes (the first run takes about
-  one to three minutes) and lists the bubble and dew pressure at the operating temperature.
+  one to three minutes, longer with CO2, N2 or H2S) and lists the bubble and dew pressure at the operating temperature.
   Pressing it again answers at once.
 - **Validation → GENERATE VALIDATION FIGURES** shows the figures.
 - On a phone, the sidebar starts closed and the page does not scroll sideways.
@@ -406,11 +409,20 @@ as dotted curves, with the engine's turning-point flags marked.
 
 This is application-layer selection among existing engine methods; no numerical
 method was added and no engine result is altered. The overlay is bounded (one
-bubble attempt, at most three dew attempts, 60 accepted points each) and display
+bubble attempt, at most four dew attempts, 60 accepted points each) and display
 only: exports, the engineering report and the operating-point classification still
 use the standard envelope. If the extension itself fails unexpectedly, the standard
 envelope is kept and a plain-language error says the extended branches were not
 drawn.
+
+The dew starts are at the operating temperature and 10 K to either side. With CO2
+the first dew start is instead just above the 216.6 K limit, because a warmer
+start often lies between the critical temperature and the cricondentherm, where
+there are two dew pressures. Without CO2 a cold start, 30 K below the operating
+temperature, is used only when no other start gave a point.
+
+If the standard trace accepts no point on either branch, the page shows no chart,
+says so, and lists the solver's reason for each branch.
 
 A branch is described as reaching the critical region only when the engine stopped
 it with its own near-critical guard. That is not a certified critical point, and a

@@ -164,11 +164,26 @@ def binary_interaction_assumption(
         for label, value, here in zip(KIJ_PAIR_LABELS, used, present, strict=True)
         if here
     )
-    if len(fractions) > len(COMPONENTS):
+    if any(fractions[len(COMPONENTS) : CARBON_DIOXIDE_INDEX]):
         text += ", butane pairs = 0"
     if len(fractions) > CARBON_DIOXIDE_INDEX:
         text += f"; {GAS_PAIRS_ASSUMPTION}"
     return f"user-supplied kij: {text}"
+
+
+def mixture_component_indices(fractions: Sequence[float]) -> tuple[int, ...]:
+    """Which of ``ALL_COMPONENTS`` the engine's mixture holds, in order.
+
+    Without a gas: every listed component, zero amounts included, exactly as
+    before the gases were added. With a gas: only components with an amount.
+    An absent component changes no result, but the engine checks the kij table
+    for every pair of listed components, so listing all eight made a
+    CO2 + methane solve about ten times slower.
+    """
+
+    if len(fractions) <= CARBON_DIOXIDE_INDEX:
+        return tuple(range(len(fractions)))
+    return tuple(index for index, value in enumerate(fractions) if value > 0.0)
 
 
 class InputValidationError(ValueError):
@@ -189,10 +204,16 @@ class ScientificInputs:
     kij: tuple[float, float, float] = ZERO_KIJ
 
     @property
-    def component_names(self) -> tuple[str, ...]:
-        """Names matching the composition, in order."""
+    def component_indices(self) -> tuple[int, ...]:
+        """Positions, in the composition, of the engine mixture's components."""
 
-        return ALL_COMPONENT_NAMES[: len(self.mole_fractions)]
+        return mixture_component_indices(self.mole_fractions)
+
+    @property
+    def component_names(self) -> tuple[str, ...]:
+        """Names of the engine mixture's components, in the order of results."""
+
+        return tuple(ALL_COMPONENT_NAMES[index] for index in self.component_indices)
 
     @property
     def uses_butanes(self) -> bool:
@@ -285,12 +306,8 @@ class ScientificInputs:
     def mixture(self) -> FluidMixture:
         return FluidMixture(
             tuple(
-                MixtureComponent(component, fraction)
-                for component, fraction in zip(
-                    ALL_COMPONENTS[: len(self.mole_fractions)],
-                    self.mole_fractions,
-                    strict=True,
-                )
+                MixtureComponent(ALL_COMPONENTS[index], self.mole_fractions[index])
+                for index in self.component_indices
             )
         )
 
@@ -436,7 +453,7 @@ def validate_scientific_inputs(
     )
 
 
-FlashCallable = Callable[[FluidMixture, float, float], TwoPhaseFlashResult]
+FlashCallable = Callable[..., TwoPhaseFlashResult]
 
 
 def run_validated_flash(
@@ -455,7 +472,17 @@ def run_validated_flash(
         temperature_unit=temperature_unit,
         pressure_unit=pressure_unit,
     )
-    result = flash_api(inputs.mixture(), inputs.temperature_k, inputs.pressure_pa)
+    interactions = inputs.binary_interactions()
+    if interactions is None:
+        result = flash_api(inputs.mixture(), inputs.temperature_k, inputs.pressure_pa)
+    else:
+        # A gas case must never be calculated silently with kij = 0.
+        result = flash_api(
+            inputs.mixture(),
+            inputs.temperature_k,
+            inputs.pressure_pa,
+            binary_interactions=interactions,
+        )
     return inputs, result
 
 
