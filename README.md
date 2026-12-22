@@ -113,12 +113,13 @@ dew pressures, and the engine reports *inconclusive* instead of picking one
   (2015).
 - **Dew pressures** are often not unique in PR near the maximum vapour
   composition. The app then reports none, by design.
-- **Five components.** Methane, ethane and propane, and optionally isobutane and
-  n-butane (sidebar, *More components: butanes*). Butane bubble pressures are
-  less accurate, and mixtures of a butane with ethane or propane have not been
-  compared with data.
-- **CO2, N2 and H2S are in the engine but not yet in the app.** Their pairs use
-  predicted (PPR78) kij values. Against 801 measured bubble pressures the
+- **Eight components.** Methane, ethane and propane; optionally isobutane and
+  n-butane (sidebar, *More components: butanes*) and CO2, N2 and H2S (*More
+  components: CO2, N2, H2S*). Butane bubble pressures are less accurate, and
+  mixtures of a butane with ethane or propane have not been compared with data.
+- **CO2, N2 and H2S pairs use a predicted kij** (PPR78) that changes with
+  temperature; every solver, the phase envelope and critical point included,
+  uses the value at each temperature it visits. Against 801 measured bubble pressures the
   typical error is 2 % (median), and 3.8 % on average; seven gas pairs have no
   measurements to compare with
   ([`docs/investigations/gas_study.md`](docs/investigations/gas_study.md)).

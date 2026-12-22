@@ -55,6 +55,8 @@ from pvt_phase_simulator.plotting import (
 )
 from pvt_phase_simulator_ui.adapters import (
     ALL_COMPONENT_NAMES,
+    CARBON_DIOXIDE_INDEX,
+    GAS_PAIRS_ASSUMPTION,
     MAXIMUM_PRESSURE_PA,
     MAXIMUM_TEMPERATURE_K,
     MINIMUM_PRESSURE_PA,
@@ -68,6 +70,7 @@ from pvt_phase_simulator_ui.adapters import (
     location_relative_to_envelope,
     stability_verdict_note,
     status_text,
+    uses_user_kij,
     validation_error_by_system,
     validation_pressure_error_summary,
 )
@@ -729,7 +732,9 @@ def _render_model_scope_panel() -> None:
             f"property-verified components: **{components}**. The default "
             "interaction policy is "
             f"`{scope.interaction_policy.value}`: every omitted off-diagonal "
-            f"binary interaction is **kij = 0**. {interactions}"
+            f"binary interaction is **kij = 0**, except that pairs with CO2, N2 "
+            "or H2S use the predicted **PPR78 kij(T)**, which changes with "
+            f"temperature. {interactions}"
         )
         st.markdown(
             "**Supported calculations.** Phase stability and isothermal flash; "
@@ -834,7 +839,7 @@ def render_overview(inputs: ScientificInputs | None) -> None:
     state_columns[2].metric("Model", "Peng-Robinson")
     state_columns[3].metric(
         "Interactions",
-        "kij = 0" if _result_assumption("flash") == "kij = 0" else "user-supplied kij",
+        _interaction_label(_result_assumption("flash")),
     )
     _kij_result_note("flash")
     phase_columns = st.columns(4, vertical_alignment="center")
@@ -950,7 +955,11 @@ def render_overview(inputs: ScientificInputs | None) -> None:
 
 @st.cache_resource(show_spinner=False, max_entries=LARGE_RESULT_CACHE_ENTRIES)
 def _calculate_envelope(inputs: ScientificInputs) -> PhaseEnvelopeResult:
-    start_temperature_k = inputs.temperature_k - 30.0
+    # Never start below the lowest temperature the engine accepts for this
+    # mixture (216.6 K with CO2); the branches may still stop there.
+    start_temperature_k = max(
+        inputs.temperature_k - 30.0, inputs.minimum_model_temperature_k
+    )
     settings = EnvelopeContinuationSettings(
         target_temperature_k=inputs.temperature_k + 30.0,
         initial_temperature_step_k=5.0,
@@ -999,6 +1008,16 @@ def _result_assumption(name: str) -> str:
     return binary_interaction_assumption(signature[0], signature[3])
 
 
+def _interaction_label(assumption: str) -> str:
+    """Short label of a result's kij: none, the user's, or predicted for gases."""
+
+    if assumption.startswith("user-supplied"):
+        return "user-supplied kij"
+    if GAS_PAIRS_ASSUMPTION in assumption:
+        return "PPR78 for gas pairs"
+    return "kij = 0"
+
+
 def _result_metadata(name: str) -> str:
     assumption = _result_assumption(name)
     if assumption == "kij = 0":
@@ -1009,12 +1028,19 @@ def _result_metadata(name: str) -> str:
 def _kij_result_note(name: str) -> None:
     """Say so beside any result calculated with a user-supplied kij."""
 
-    assumption = _result_assumption(name)
-    if assumption != "kij = 0":
+    signature = cast(dict[str, Any], session().get("result_signatures", {})).get(name)
+    if not signature or len(signature) < 4:
+        return
+    if uses_user_kij(signature[0], signature[3]):
         st.warning(
-            f"Calculated with {assumption}. A non-zero kij is a fitted, "
-            "non-predictive choice; kij = 0 is the validated default.",
+            f"Calculated with {_result_assumption(name)}. A user-supplied kij is "
+            "a fitted, non-predictive choice; kij = 0 is the validated default.",
             icon=":material/tune:",
+        )
+    elif len(signature[0]) > CARBON_DIOXIDE_INDEX:
+        st.info(
+            f"Calculated with {_result_assumption(name)}.",
+            icon=":material/science:",
         )
 
 
@@ -1328,7 +1354,7 @@ def _calculate_scan(inputs: ScientificInputs) -> CriticalPointScanResult:
     return scan_mixture_criticality(
         inputs.mixture(),
         CriticalPointScanSettings(
-            0.8 * inputs.temperature_k,
+            max(0.8 * inputs.temperature_k, inputs.minimum_model_temperature_k),
             1.2 * inputs.temperature_k,
             0.5 * inputs.pressure_pa,
             1.5 * inputs.pressure_pa,

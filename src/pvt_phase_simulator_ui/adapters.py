@@ -14,15 +14,23 @@ from pvt_phase_simulator.eos.critical_point import (
     MixtureCriticalPointResult,
 )
 from pvt_phase_simulator.eos.flash import TwoPhaseFlashResult, calculate_two_phase_flash
+from pvt_phase_simulator.eos.mixing_rules import (
+    CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K,
+    BinaryInteractionInput,
+)
 from pvt_phase_simulator.eos.phase_envelope import (
     PhaseEnvelopePoint,
     PhaseEnvelopeResult,
 )
 from pvt_phase_simulator.eos.phase_stability import STABILITY_TRIVIAL_TRIALS_ONLY
+from pvt_phase_simulator.eos.predictive_kij import PPR78Interactions
 from pvt_phase_simulator.experimental_validation import COMPONENT_OBJECTS
 from pvt_phase_simulator.fluid_models import (
+    CARBON_DIOXIDE,
     ETHANE,
+    HYDROGEN_SULFIDE,
     METHANE,
+    NITROGEN,
     PROPANE,
     FluidMixture,
     MixtureComponent,
@@ -45,7 +53,10 @@ COMPONENT_NAMES: Final = tuple(component.name for component in COMPONENTS)
 #: Optional components. A case without them is exactly the three-component case:
 #: same mixture, files and exports. They join only with a positive amount.
 BUTANES: Final = (COMPONENT_OBJECTS["isobutane"], COMPONENT_OBJECTS["n_butane"])
-ALL_COMPONENTS: Final = COMPONENTS + BUTANES
+#: Optional gases, after the butanes. A case without them is exactly the case
+#: without gases. Their pairs take the predicted PPR78 kij(T).
+GASES: Final = (CARBON_DIOXIDE, NITROGEN, HYDROGEN_SULFIDE)
+ALL_COMPONENTS: Final = COMPONENTS + BUTANES + GASES
 ALL_COMPONENT_NAMES: Final = tuple(component.name for component in ALL_COMPONENTS)
 #: What a user of the butanes is told; tests/test_app_butanes.py checks the
 #: numbers against the validation record.
@@ -56,6 +67,18 @@ BUTANE_NOTE: Final = (
     "measured dew points has a single dew pressure in this model. Mixtures of a "
     "butane with ethane or propane have not been compared with data."
 )
+#: What a user of the gases is told; tests/test_app_gases.py checks the numbers
+#: against docs/investigations/gas_study.md.
+GAS_NOTE: Final = (
+    "CO2, N2 and H2S pairs use a predicted kij (PPR78) that changes with "
+    "temperature; hydrocarbon pairs keep kij = 0. Against 801 measured bubble "
+    "pressures of gas pairs the error is 3.8 % on average (median 2.2 %); the "
+    "weakest pair is methane + H2S (8.1 %). Seven gas pairs, among them N2 + H2S "
+    "and every N2 + butane or propane pair, have no measurements to compare "
+    "with, and mixtures of three or more components have not been compared with "
+    "data. Mixtures with CO2 are refused below 216.6 K, where solid CO2 can form."
+)
+CARBON_DIOXIDE_INDEX: Final = len(COMPONENTS) + len(BUTANES)
 COMPOSITION_TOTAL_MOL_PERCENT: Final = 100.0
 COMPOSITION_TOLERANCE_MOL_PERCENT: Final = 1.0e-8
 
@@ -116,6 +139,15 @@ def effective_kij(
     )
 
 
+GAS_PAIRS_ASSUMPTION: Final = "gas pairs: predicted PPR78 kij(T)"
+
+
+def uses_user_kij(fractions: Sequence[float], kij: Sequence[float]) -> bool:
+    """Whether a user-supplied kij reaches the engine (PPR78 is not one)."""
+
+    return any(value != 0.0 for value in effective_kij(fractions, kij))
+
+
 def binary_interaction_assumption(
     fractions: Sequence[float], kij: Sequence[float]
 ) -> str:
@@ -123,6 +155,8 @@ def binary_interaction_assumption(
 
     used = effective_kij(fractions, kij)
     if not any(value != 0.0 for value in used):
+        if len(fractions) > CARBON_DIOXIDE_INDEX:
+            return f"kij = 0 for hydrocarbon pairs; {GAS_PAIRS_ASSUMPTION}"
         return "kij = 0"
     present = pairs_present(fractions)
     text = ", ".join(
@@ -132,6 +166,8 @@ def binary_interaction_assumption(
     )
     if len(fractions) > len(COMPONENTS):
         text += ", butane pairs = 0"
+    if len(fractions) > CARBON_DIOXIDE_INDEX:
+        text += f"; {GAS_PAIRS_ASSUMPTION}"
     return f"user-supplied kij: {text}"
 
 
@@ -143,7 +179,8 @@ class InputValidationError(ValueError):
 class ScientificInputs:
     """Validated, converted scientific input supplied to production APIs."""
 
-    #: Methane, ethane and propane, then both butanes if either is present.
+    #: Methane, ethane and propane; then both butanes if a butane or a gas is
+    #: present; then CO2, N2 and H2S if any gas is present.
     composition_mol_percent: tuple[float, ...]
     mole_fractions: tuple[float, ...]
     temperature_k: float
@@ -159,7 +196,11 @@ class ScientificInputs:
 
     @property
     def uses_butanes(self) -> bool:
-        return len(self.mole_fractions) > len(COMPONENTS)
+        return any(self.mole_fractions[len(COMPONENTS) : CARBON_DIOXIDE_INDEX])
+
+    @property
+    def uses_gases(self) -> bool:
+        return len(self.mole_fractions) > CARBON_DIOXIDE_INDEX
 
     @property
     def pairs_present(self) -> tuple[bool, bool, bool]:
@@ -177,9 +218,25 @@ class ScientificInputs:
     def uses_kij(self) -> bool:
         return any(value != 0.0 for value in self.effective_kij)
 
-    def binary_interactions(self) -> dict[tuple[str, str], float] | None:
-        """Symmetric engine mapping, or ``None`` (the engine default) at kij = 0."""
+    def binary_interactions(self) -> BinaryInteractionInput | None:
+        """What the engine is given for kij.
 
+        ``None`` (the engine default, kij = 0) when no kij is set and no gas is
+        present; a symmetric mapping of the user's kij; or, with a gas, the
+        PPR78 kij(T) of every gas pair plus the user's hydrocarbon kij.
+        """
+
+        if self.uses_gases:
+            return PPR78Interactions.for_mixture(
+                self.mixture(),
+                tuple(
+                    (COMPONENT_NAMES[i], COMPONENT_NAMES[j], value)
+                    for (i, j), value, present in zip(
+                        KIJ_PAIRS, self.effective_kij, self.pairs_present, strict=True
+                    )
+                    if present and value != 0.0
+                ),
+            )
         if not self.uses_kij:
             return None
         mapping: dict[tuple[str, str], float] = {}
@@ -192,6 +249,14 @@ class ScientificInputs:
         return mapping
 
     @property
+    def minimum_model_temperature_k(self) -> float:
+        """Lowest temperature the engine calculates this mixture at (0 if none)."""
+
+        if self.uses_gases and self.mole_fractions[CARBON_DIOXIDE_INDEX] > 0.0:
+            return CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K
+        return 0.0
+
+    @property
     def binary_interaction_assumption(self) -> str:
         """The kij actually used, as stated in results, exports and reports."""
 
@@ -201,7 +266,7 @@ class ScientificInputs:
     def model_metadata(self) -> str:
         """Figure metadata; unchanged (``kij=0``) when no kij is set."""
 
-        if not self.uses_kij:
+        if not self.uses_kij and not self.uses_gases:
             return "Peng-Robinson EOS; kij=0"
         return f"Peng-Robinson EOS; {self.binary_interaction_assumption}"
 
@@ -289,7 +354,11 @@ def validate_scientific_inputs(
     sets it; library callers that only build a mixture need not.
     """
 
-    if len(composition_mol_percent) not in (len(COMPONENTS), len(ALL_COMPONENTS)):
+    if len(composition_mol_percent) not in (
+        len(COMPONENTS),
+        CARBON_DIOXIDE_INDEX,
+        len(ALL_COMPONENTS),
+    ):
         raise InputValidationError("Exactly Methane, Ethane, and Propane are required.")
     values = tuple(float(value) for value in composition_mol_percent)
     if not all(isfinite(value) for value in values):
@@ -341,8 +410,20 @@ def validate_scientific_inputs(
             raise InputValidationError(
                 f"kij {label} must be between {KIJ_MINIMUM:.2f} and {KIJ_MAXIMUM:.2f}."
             )
+    if not any(values[CARBON_DIOXIDE_INDEX:]):
+        values = values[:CARBON_DIOXIDE_INDEX]
     if not any(values[len(COMPONENTS) :]):
         values = values[: len(COMPONENTS)]
+    if (
+        len(values) > CARBON_DIOXIDE_INDEX
+        and values[CARBON_DIOXIDE_INDEX] > 0.0
+        and temperature_k < CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K
+    ):
+        raise InputValidationError(
+            "Mixtures containing CO2 need a temperature of at least "
+            f"{CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K:g} K: below it solid CO2 can "
+            "form, and this model has no solid phase."
+        )
     fractions = tuple(value / 100.0 for value in values)
     return ScientificInputs(
         values,

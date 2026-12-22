@@ -28,7 +28,7 @@ from pvt_phase_simulator.eos.critical_point import (
     MixtureCriticalPointResult,
     solve_mixture_critical_point,
 )
-from pvt_phase_simulator.eos.mixing_rules import BinaryInteractionMapping
+from pvt_phase_simulator.eos.mixing_rules import BinaryInteractionInput
 from pvt_phase_simulator.eos.phase_envelope import EnvelopeBranchKind
 from pvt_phase_simulator.eos.pseudo_arclength import (
     PseudoArclengthSettings,
@@ -82,7 +82,7 @@ def find_critical_point(
     mixture: FluidMixture,
     temperature_k: float,
     pressure_pa: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
 ) -> CriticalPointSearch:
     """Solve from envelope starts, then from the submitted state."""
 

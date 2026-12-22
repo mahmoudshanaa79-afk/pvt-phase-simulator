@@ -84,7 +84,13 @@ optionally Isobutane and n-Butane under **More components: butanes**. A case
 without a butane is calculated, saved and exported as a three-component case. A
 case with one shows a note on its lower accuracy, and is saved with case schema
 `1.2.0`. Every butane kij pair is 0, and volume translation is unavailable
-because no butane shift has been fitted. Composition is entered in mol %. Temperature can be
+because no butane shift has been fitted. CO2, N2 and H2S are optional under
+**More components: CO2, N2, H2S** in the same way: a case with one shows a note
+on accuracy and is saved with case schema `1.3.0` (all eight components). Pairs
+with a gas use the predicted PPR78 kij(T), evaluated at every temperature a
+solver visits; hydrocarbon pairs keep kij = 0 or the user's value. A CO2
+mixture is refused below 216.6 K, and the envelope and criticality scan never
+start below that limit. Composition is entered in mol %. Temperature can be
 entered and displayed in K, °C, or °F; pressure can be entered and displayed in
 Pa, MPa, bar, or psi. Changing a unit converts the editable value and preserves
 the physical state; it does not run a calculation or make a current scientific
@@ -268,8 +274,9 @@ Retrospective nearest-root diagnostics are separate and explicitly labelled
 ## Limitations and relationship to v1.0
 
 The frontend inherits all v1.0 applicability limits. Supported property scope
-is Methane, Ethane, Propane, Isobutane and n-Butane with the default-zero interaction
-assumption. The bounded UI envelope trace cold-starts 30 K below the entered
+is Methane, Ethane, Propane, Isobutane, n-Butane, Carbon dioxide, Nitrogen and
+Hydrogen sulfide, with the default-zero interaction assumption for hydrocarbon
+pairs and the predicted PPR78 kij(T) for gas pairs. The bounded UI envelope trace cold-starts 30 K below the entered
 temperature and continues both branches through the operating temperature; it
 may legitimately return unavailable branches or structured termination.
 
@@ -353,7 +360,8 @@ It picks up `master` when it wakes from sleep; otherwise the owner reboots it:
 Then check, in this order (about five minutes):
 
 - The page loads with no error box, and Overview shows the **Start here** box.
-- **Model and limitations** names the five components, kij = 0, the input
+- **Model and limitations** names the eight components, kij = 0, PPR78 for gas
+  pairs, the input
   range and the validation source (May et al. (2015), via NIST ThermoML).
 - Choose the example **Default two-phase-oriented case** and press **RUN
   FLASH**: Overview shows "Two phase" and "Solver status: Converged".

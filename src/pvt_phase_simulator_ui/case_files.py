@@ -43,11 +43,23 @@ CASE_SCHEMA_VERSION_WITH_KIJ: Final = "1.1.0"
 #: Written only when a butane is present: five components and always
 #: ``inputs.binary_interactions``. Other cases keep their version and bytes.
 CASE_SCHEMA_VERSION_WITH_BUTANES: Final = "1.2.0"
+#: Written only when CO2, N2 or H2S is present: all eight components and always
+#: ``inputs.binary_interactions`` (the user's hydrocarbon kij; gas pairs are
+#: predicted and not stored). Other cases keep their version and bytes.
+CASE_SCHEMA_VERSION_WITH_GASES: Final = "1.3.0"
 SUPPORTED_CASE_SCHEMA_VERSIONS: Final = (
     CASE_SCHEMA_VERSION,
     CASE_SCHEMA_VERSION_WITH_KIJ,
     CASE_SCHEMA_VERSION_WITH_BUTANES,
+    CASE_SCHEMA_VERSION_WITH_GASES,
 )
+#: Number of components a case file of each version lists.
+COMPONENT_COUNTS: Final = {
+    CASE_SCHEMA_VERSION: 3,
+    CASE_SCHEMA_VERSION_WITH_KIJ: 3,
+    CASE_SCHEMA_VERSION_WITH_BUTANES: 5,
+    CASE_SCHEMA_VERSION_WITH_GASES: 8,
+}
 #: Session keys of the component amounts, in ``ALL_COMPONENT_NAMES`` order.
 COMPOSITION_KEYS: Final = (
     "methane_pct",
@@ -55,6 +67,9 @@ COMPOSITION_KEYS: Final = (
     "propane_pct",
     "isobutane_pct",
     "n_butane_pct",
+    "carbon_dioxide_pct",
+    "nitrogen_pct",
+    "hydrogen_sulfide_pct",
 )
 #: Case-file names of the kij pairs, in ``KIJ_PAIRS`` order.
 KIJ_CASE_NAMES: Final = ("methane_ethane", "methane_propane", "ethane_propane")
@@ -195,9 +210,9 @@ def _case_kij(inputs: dict[str, object], with_kij: bool) -> tuple[float, ...]:
 
 
 def _case_inputs(
-    document: dict[str, object], with_kij: bool, with_butanes: bool
+    document: dict[str, object], with_kij: bool, count: int
 ) -> ScientificInputs:
-    names = ALL_COMPONENT_NAMES if with_butanes else COMPONENT_NAMES
+    names = ALL_COMPONENT_NAMES[:count]
     required = (
         "inputs.components must contain exactly "
         f"{', '.join(names[:-1])}, and {names[-1]}."
@@ -292,7 +307,7 @@ def _validated_case(document: dict[str, object]) -> OpenPhaseCase:
     inputs = _case_inputs(
         document,
         version != CASE_SCHEMA_VERSION,
-        version == CASE_SCHEMA_VERSION_WITH_BUTANES,
+        COMPONENT_COUNTS[version],
     )
     sweeps = _exact_keys(
         document["engineering_sweeps"],
@@ -354,14 +369,16 @@ def _state_kij(state: MutableMapping[str, Any]) -> tuple[float, ...]:
     return tuple(values)
 
 
-def _kij_document(kij: tuple[float, ...], butanes: bool) -> dict[str, object]:
-    if not any(kij) and not butanes:
+def _kij_document(kij: tuple[float, ...], count: int) -> dict[str, object]:
+    if not any(kij) and count == len(COMPONENT_NAMES):
         return {}
     return {"binary_interactions": dict(zip(KIJ_CASE_NAMES, kij, strict=True))}
 
 
-def _schema_version(kij: tuple[float, ...], butanes: bool) -> str:
-    if butanes:
+def _schema_version(kij: tuple[float, ...], count: int) -> str:
+    if count == COMPONENT_COUNTS[CASE_SCHEMA_VERSION_WITH_GASES]:
+        return CASE_SCHEMA_VERSION_WITH_GASES
+    if count == COMPONENT_COUNTS[CASE_SCHEMA_VERSION_WITH_BUTANES]:
         return CASE_SCHEMA_VERSION_WITH_BUTANES
     return CASE_SCHEMA_VERSION_WITH_KIJ if any(kij) else CASE_SCHEMA_VERSION
 
@@ -370,12 +387,19 @@ def case_from_state(state: MutableMapping[str, Any]) -> OpenPhaseCase:
     """Validate and capture the complete application input state."""
 
     kij = _state_kij(state)
-    # A state from before the butane inputs has no butane.
-    butanes = any(key in state and state[key] != 0.0 for key in COMPOSITION_KEYS[3:])
-    count = len(ALL_COMPONENT_NAMES if butanes else COMPONENT_NAMES)
+
+    # A state from before the butane or gas inputs has none of them.
+    def present(keys: tuple[str, ...]) -> bool:
+        return any(key in state and state[key] != 0.0 for key in keys)
+
+    count = len(COMPONENT_NAMES)
+    if present(COMPOSITION_KEYS[3:5]):
+        count = COMPONENT_COUNTS[CASE_SCHEMA_VERSION_WITH_BUTANES]
+    if present(COMPOSITION_KEYS[5:]):
+        count = COMPONENT_COUNTS[CASE_SCHEMA_VERSION_WITH_GASES]
     document: dict[str, object] = {
         "schema": CASE_SCHEMA,
-        "schema_version": _schema_version(kij, butanes),
+        "schema_version": _schema_version(kij, count),
         "inputs": {
             "components": [
                 {
@@ -388,7 +412,7 @@ def case_from_state(state: MutableMapping[str, Any]) -> OpenPhaseCase:
             ],
             "temperature_k": state["temperature_k"],
             "pressure_pa": state["pressure_pa"],
-            **_kij_document(kij, butanes),
+            **_kij_document(kij, count),
         },
         "presentation_units": {
             "temperature": state["temperature_unit"],
@@ -438,14 +462,16 @@ def _document(case: OpenPhaseCase) -> dict[str, object]:
             "components": components,
             "pressure_pa": case.inputs.pressure_pa,
             "temperature_k": case.inputs.temperature_k,
-            **_kij_document(case.inputs.kij, case.inputs.uses_butanes),
+            **_kij_document(case.inputs.kij, len(case.inputs.mole_fractions)),
         },
         "presentation_units": {
             "pressure": case.pressure_unit.value,
             "temperature": case.temperature_unit.value,
         },
         "schema": CASE_SCHEMA,
-        "schema_version": _schema_version(case.inputs.kij, case.inputs.uses_butanes),
+        "schema_version": _schema_version(
+            case.inputs.kij, len(case.inputs.mole_fractions)
+        ),
     }
 
 

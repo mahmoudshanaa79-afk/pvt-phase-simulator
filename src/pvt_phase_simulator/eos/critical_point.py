@@ -22,9 +22,12 @@ from pvt_phase_simulator.eos.criticality import (
     criticality_residual_pair,
 )
 from pvt_phase_simulator.eos.mixing_rules import (
+    BinaryInteractionInput,
     BinaryInteractionMapping,
     BinaryInteractionPolicy,
+    TemperatureDependentInteractions,
     calculate_peng_robinson_mixture_parameters,
+    resolve_binary_interactions,
 )
 from pvt_phase_simulator.eos.peng_robinson import (
     calculate_compressibility_roots,
@@ -1031,13 +1034,16 @@ def _root_branch_identity(
 
 def _mixture_evaluator(
     mixture: FluidMixture,
-    binary_interactions: BinaryInteractionMapping | None,
+    binary_interactions: BinaryInteractionInput | None,
     binary_interaction_policy: BinaryInteractionPolicy,
     reference_active_component_index: int | None,
     settings: CriticalPointSolverSettings,
 ) -> ResidualEvaluator:
-    interaction_snapshot = (
-        None if binary_interactions is None else dict(binary_interactions)
+    interaction_snapshot: BinaryInteractionInput | None = (
+        binary_interactions
+        if binary_interactions is None
+        or isinstance(binary_interactions, TemperatureDependentInteractions)
+        else dict(binary_interactions)
     )
 
     def evaluate(
@@ -1046,11 +1052,13 @@ def _mixture_evaluator(
         temperature_k, pressure_pa = physical_coordinates(q)
         if not _within_bounds(temperature_k, pressure_pa, settings):
             raise ValueError("candidate temperature or pressure lies outside bounds")
+        # kij may follow temperature: use the values at this trial temperature.
+        interactions = resolve_binary_interactions(interaction_snapshot, temperature_k)
         result = calculate_stable_root_mixture_criticality(
             mixture,
             temperature_k,
             pressure_pa,
-            interaction_snapshot,
+            interactions,
             binary_interaction_policy,
             reference_active_component_index=reference_active_component_index,
             previous_critical_direction=previous_direction,
@@ -1074,7 +1082,7 @@ def _mixture_evaluator(
             temperature_k,
             pressure_pa,
             selected_root,
-            interaction_snapshot,
+            interactions,
             binary_interaction_policy,
         )
         return CriticalResidualEvaluation(
@@ -1094,7 +1102,7 @@ def solve_mixture_critical_point(
     mixture: FluidMixture,
     initial_temperature_k: float,
     initial_pressure_pa: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -1140,7 +1148,7 @@ def solve_mixture_critical_point(
 def scan_mixture_criticality(
     mixture: FluidMixture,
     settings: CriticalPointScanSettings,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),

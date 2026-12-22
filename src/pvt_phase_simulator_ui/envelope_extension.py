@@ -26,7 +26,7 @@ from typing import Any, Final, Literal
 
 import plotly.graph_objects as go  # type: ignore[import-untyped]
 
-from pvt_phase_simulator.eos.mixing_rules import BinaryInteractionMapping
+from pvt_phase_simulator.eos.mixing_rules import BinaryInteractionInput
 from pvt_phase_simulator.eos.phase_envelope import EnvelopeBranchKind
 from pvt_phase_simulator.eos.pseudo_arclength import (
     PseudoArclengthBranchResult,
@@ -96,7 +96,7 @@ def _attempt(
     mixture: FluidMixture,
     kind: EnvelopeBranchKind,
     start_temperature_k: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
 ) -> tuple[ExtensionAttempt, tuple[ExtensionPoint, ...]]:
     settings = PseudoArclengthSettings(
         initial_temperature_step_k=INITIAL_TEMPERATURE_STEP_K,
@@ -138,7 +138,7 @@ def _extend_branch(
     branch: BranchName,
     kind: EnvelopeBranchKind,
     starts_k: tuple[float, ...],
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
 ) -> ExtendedBranch:
     attempts: list[ExtensionAttempt] = []
     best_points: tuple[ExtensionPoint, ...] = ()
@@ -166,7 +166,7 @@ def _extend_branch(
 def trace_extended_envelope(
     mixture: FluidMixture,
     operating_temperature_k: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
 ) -> ExtendedEnvelope:
     """Trace both branches with the engine's pseudo-arclength continuation."""
 

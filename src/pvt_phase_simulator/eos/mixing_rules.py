@@ -1,5 +1,6 @@
 """Classical Peng-Robinson mixing rules for fixed-composition fluids."""
 
+from abc import ABC, abstractmethod
 from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import StrEnum
@@ -41,6 +42,56 @@ type CanonicalBinaryInteractionPair = tuple[str, str]
 type CanonicalBinaryInteractionPairs = tuple[CanonicalBinaryInteractionPair, ...]
 
 DERIVED_PARAMETER_ERROR_FACTOR: Final = 32.0
+
+
+class TemperatureDependentInteractions(ABC):
+    """``kij`` values that change with temperature.
+
+    Every solver accepts one of these wherever it accepts a fixed mapping. A
+    solver at one temperature evaluates it once, at that temperature; a solver
+    that moves in temperature (phase envelope, arclength tracing, critical
+    point) evaluates it again at every temperature it visits, and uses
+    ``temperature_derivatives_at`` where it needs exact temperature
+    derivatives. Results record the values used at each state.
+    """
+
+    @abstractmethod
+    def values_at(self, temperature_k: float) -> BinaryInteractionMapping:
+        """Symmetric ``kij`` mapping at ``temperature_k``."""
+
+    @abstractmethod
+    def temperature_derivatives_at(
+        self, temperature_k: float
+    ) -> BinaryInteractionMapping:
+        """Symmetric ``d kij / dT`` mapping (K^-1) at ``temperature_k``."""
+
+
+type BinaryInteractionInput = (
+    BinaryInteractionMapping | TemperatureDependentInteractions
+)
+
+
+def resolve_binary_interactions(
+    binary_interactions: BinaryInteractionInput | None, temperature_k: float
+) -> BinaryInteractionMapping | None:
+    """The fixed mapping to use at ``temperature_k``; a mapping is returned as is."""
+
+    if isinstance(binary_interactions, TemperatureDependentInteractions):
+        _require_positive(temperature_k, "temperature_k")
+        return binary_interactions.values_at(temperature_k)
+    return binary_interactions
+
+
+def resolve_binary_interaction_temperature_derivatives(
+    binary_interactions: BinaryInteractionInput | None, temperature_k: float
+) -> BinaryInteractionMapping | None:
+    """``d kij / dT`` at ``temperature_k``, or ``None`` for fixed values."""
+
+    if isinstance(binary_interactions, TemperatureDependentInteractions):
+        _require_positive(temperature_k, "temperature_k")
+        return binary_interactions.temperature_derivatives_at(temperature_k)
+    return None
+
 
 #: Below this temperature a mixture containing CO2 is refused. It is the triple
 #: point of pure CO2, 216.592 K, rounded up. It is a safety limit, not a
@@ -716,7 +767,7 @@ def calculate_peng_robinson_mixture_parameters(
     mixture: FluidMixture,
     temperature_k: float,
     pressure_pa: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -731,6 +782,10 @@ def calculate_peng_robinson_mixture_parameters(
     ``CARBON_DIOXIDE_MINIMUM_TEMPERATURE_K``: solid CO2 can form there and this
     model has no solid phase.
     """
+
+    binary_interactions = resolve_binary_interactions(
+        binary_interactions, temperature_k
+    )
 
     _require_non_negative(pressure_pa, "pressure_pa")
     require_no_solid_carbon_dioxide(mixture, temperature_k)
