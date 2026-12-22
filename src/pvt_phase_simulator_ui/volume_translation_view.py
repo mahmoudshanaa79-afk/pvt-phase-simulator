@@ -55,7 +55,13 @@ def render_volume_translation_option() -> None:
 def phase_volume_rows(result: TwoPhaseFlashResult) -> list[dict[str, object]]:
     """Untranslated and translated volume and density of each reported phase."""
 
-    components = [item.component for item in result.feed_mixture.components]
+    # Absent components have no volume to shift and need no fitted shift.
+    active = [
+        index
+        for index, item in enumerate(result.feed_mixture.components)
+        if item.mole_fraction > 0.0
+    ]
+    components = [result.feed_mixture.components[index].component for index in active]
     phases: list[tuple[str, float, tuple[float, ...]]] = []
     for name, phase in (("Liquid", result.liquid_phase), ("Vapor", result.vapor_phase)):
         if phase is not None:
@@ -75,7 +81,7 @@ def phase_volume_rows(result: TwoPhaseFlashResult) -> list[dict[str, object]]:
             result.temperature_k,
             result.pressure_pa,
             components,
-            composition,
+            tuple(composition[index] for index in active),
         )
         rows.append(
             {

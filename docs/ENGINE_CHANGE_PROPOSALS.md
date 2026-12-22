@@ -490,3 +490,74 @@ app can say that "stable" here means "no instability found" rather than
 That would also flag ordinary compressed liquids and vapours far from any
 critical point (for example 50/50 at 300 K and 20 MPa, where both trials are
 trivial and the feed is genuinely single-phase).
+
+---
+
+## P13. Start a failed flash again from the stability result
+
+**Status: proposed (desktop session, 22 December 2026). Not applied; awaiting
+owner decision.** The states below are pinned by
+`tests/test_engine_proposal_evidence.py`.
+
+**Problem.** `calculate_two_phase_flash` starts only from Wilson K-values. They
+describe the CO2, N2 and H2S pairs poorly. When the first Rachford–Rice step
+has no two-phase root, the flash stops with `FLASH_NO_RR_ROOT`, although the
+stability test has just shown that the feed must split. The failure is reported
+honestly; no wrong answer is shown.
+
+**Evidence.** 3995 random states (2–4 of the eight components, 150–380 K,
+0.2–30 MPa) were compared with an independent tangent-plane test. 70 flashes
+failed this way, all with CO2, N2 or H2S; no hydrocarbon-only state did. The
+survey was a scratch measurement and is not committed. Examples that fail:
+
+| Feed (mol %) | T (K) | P (MPa) | Vapour fraction with the prototype |
+|---|---:|---:|---:|
+| 62.5 C3, 37.5 CO2 | 219 | 0.3 | 0.2984 |
+| 33.2 C2, 14.7 C3, 52.1 CO2 | 296 | 4.9 | 0.6564 |
+| 25.9 C1, 74.1 H2S | 289 | 10.8 | 0.0377 |
+| 8.9 n-C4, 91.1 H2S | 263 | 0.7 | 0.5295 |
+
+**Suggested change.** Only after this failure, build K-values from the unstable
+stability trial compositions and run the same loop again, with the same
+convergence tests. If every restart fails, return today's failure unchanged.
+
+**Effect, on a scratch prototype.** 69 of the 70 states converge, and the
+independent equations confirm equal fugacities to 1e-6 in all 69. In 2 of the
+69 a third phase would be more stable still; the engine has no three-phase
+flash. Results that converge today cannot change, because the restart runs only
+after a failure; the engine fingerprint (801 cases) contains no such failure.
+
+**Seen in the same survey, not proposed here.** 8 of the 3065 "stable" verdicts
+were wrong by a small tangent-plane distance (-4e-5 to -6e-3), all 8 in mixtures
+with H2S or N2. This is the known limitation of P12; more trial starts, P12 (a), would be the way to reduce it.
+
+---
+
+## P14. Check component names once per evaluation, not once per pair
+
+**Status: proposed (desktop session, 22 December 2026). Not applied; awaiting
+owner decision.**
+
+**Problem.** `get_binary_interaction_coefficient` checks the whole kij table for
+every pair of components in every evaluation. With all eight components the
+table has 36 entries and is scanned for each of the 64 ordered pairs. In a
+profile of one dew solve about 75 % of the time is spent there, not on the
+equation of state.
+
+**Suggested change.** Inside the pair loops of `mixing_rules.py`,
+`mixture_fugacity.py` and `derivatives.py`, whose inputs have already been
+validated, look kij up directly. The public functions keep every check.
+
+**Effect, on a scratch prototype** (one dew solve at 220 K, one machine):
+
+| Mixture | Now (s) | Prototype (s) | Dew pressure |
+|---|---:|---:|---|
+| C1 + CO2, 2 components (240 K) | 2.9 | 2.4 | identical in every digit |
+| Sour gas, 6 components | 11.1 | 3.9 | identical in every digit |
+| All 8 components | 40.3 | 7.7 | identical in every digit |
+
+The app's envelope for all eight components at 240 K takes 1123 s now and 198 s
+with the prototype, with the same point counts and stop reasons on both branches.
+
+The arithmetic and its order do not change. The condition would be the one used
+for P9: a byte-identical engine fingerprint, golden master and validation record.

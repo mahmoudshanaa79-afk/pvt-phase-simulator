@@ -637,9 +637,7 @@ def test_ui_envelope_trace_is_centered_on_operating_temperature(
     assert bubble_settings.maximum_points == 15  # type: ignore[attr-defined]
 
 
-def test_empty_envelope_branch_is_annotated_with_engine_termination() -> None:
-    annotations: list[dict[str, object]] = []
-    figure = SimpleNamespace(add_annotation=lambda **kwargs: annotations.append(kwargs))
+def test_empty_envelope_branch_is_explained_with_engine_termination() -> None:
     result = SimpleNamespace(
         bubble_branch=SimpleNamespace(
             branch_kind="bubble",
@@ -654,14 +652,9 @@ def test_empty_envelope_branch_is_annotated_with_engine_termination() -> None:
             termination_message="Target reached.",
         ),
     )
-    returned = views._annotate_missing_envelope_branches(  # type: ignore[arg-type]
-        figure, result
-    )
-    assert returned is figure
-    assert len(annotations) == 1
-    assert annotations[0]["text"] == (
+    assert views._missing_envelope_branch_notes(result) == (  # type: ignore[arg-type]
         "Bubble branch not plotted — Corrector failed: "
-        "No trustworthy bracket was found."
+        "No trustworthy bracket was found.",
     )
 
 

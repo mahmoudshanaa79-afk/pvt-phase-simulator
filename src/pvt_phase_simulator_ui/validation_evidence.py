@@ -194,8 +194,9 @@ def _pure_tab(root: Path) -> None:
     st.dataframe(pure_summary(_read_csv(str(path))), hide_index=True, width="stretch")
     st.warning(
         "Saturated liquid densities from PR are off by up to about 12 % here (too "
-        "dense far below Tc, not dense enough near it). No volume translation is "
-        "implemented, so liquid densities are not quantitative.",
+        "dense far below Tc, not dense enough near it). The optional volume "
+        "translation (sidebar) is not applied here and has no mixture-density "
+        "validation, so liquid densities are not quantitative.",
         icon=":material/warning:",
     )
     provenance_path = root / PURE_PROVENANCE

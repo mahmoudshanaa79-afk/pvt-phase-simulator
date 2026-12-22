@@ -43,6 +43,9 @@ START_FRACTIONS: Final = (0.8, 0.7, 0.6)
 TRACE_SETTINGS: Final = PseudoArclengthSettings(
     initial_temperature_step_k=2.0, maximum_points=400
 )
+#: A start is kept this far above a mixture's lowest allowed temperature: the
+#: tracer works in ln T, where a start at the limit itself rounds below it.
+MINIMUM_TEMPERATURE_MARGIN_K: Final = 0.5
 SUBMITTED_STATE: Final = "Submitted state"
 SUBMITTED_SOURCE: Final = "streamlit_user_conditions"
 ENVELOPE_SOURCE: Final = "streamlit_envelope_start"
@@ -78,13 +81,39 @@ def _kay_temperature_k(mixture: FluidMixture) -> float:
     )
 
 
+def start_temperatures_k(
+    mixture: FluidMixture, minimum_temperature_k: float = 0.0
+) -> tuple[float, ...]:
+    """Trace starts, none below the engine's limit for this mixture.
+
+    The engine refuses CO2 mixtures below 216.6 K, which is above every
+    fraction of the average critical temperature for most methane + CO2
+    mixtures. Such a start is raised to just above the limit, once.
+    """
+
+    kay = _kay_temperature_k(mixture)
+    lowest = (
+        minimum_temperature_k + MINIMUM_TEMPERATURE_MARGIN_K
+        if minimum_temperature_k > 0.0
+        else 0.0
+    )
+    return tuple(
+        dict.fromkeys(max(fraction * kay, lowest) for fraction in START_FRACTIONS)
+    )
+
+
 def find_critical_point(
     mixture: FluidMixture,
     temperature_k: float,
     pressure_pa: float,
     binary_interactions: BinaryInteractionInput | None = None,
+    minimum_temperature_k: float = 0.0,
 ) -> CriticalPointSearch:
-    """Solve from envelope starts, then from the submitted state."""
+    """Solve from envelope starts, then from the submitted state.
+
+    ``minimum_temperature_k`` is the lowest temperature the engine accepts for
+    this mixture, or 0 when it has none.
+    """
 
     attempts: list[CriticalStartAttempt] = []
 
@@ -112,10 +141,9 @@ def find_critical_point(
 
     active = sum(item.mole_fraction > 0.0 for item in mixture.components)
     if active >= 2:  # a pure component has no mixture envelope to follow
-        kay = _kay_temperature_k(mixture)
+        starts = start_temperatures_k(mixture, minimum_temperature_k)
         for branch in BRANCHES:
-            for fraction in START_FRACTIONS:
-                trace_start = fraction * kay
+            for trace_start in starts:
                 start = f"{branch.value.capitalize()} curve from {trace_start:.1f} K"
                 outcome = "start_rejected"
                 try:

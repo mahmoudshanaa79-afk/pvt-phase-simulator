@@ -47,14 +47,18 @@ def test_zero_gases_are_exactly_the_case_without_gases() -> None:
 def test_gases_reach_the_engine_in_order_with_predicted_kij() -> None:
     inputs = validate_scientific_inputs(SOUR, 280.0, 5.0, kij=(0.0, 0.0021, 0.0))
     assert inputs.uses_gases and not inputs.uses_butanes
-    assert inputs.component_names == adapters.ALL_COMPONENT_NAMES
-    model = inputs.binary_interactions()
-    assert model == PPR78Interactions(
-        adapters.ALL_COMPONENTS, (("Methane", "Propane", 0.0021),)
+    # Absent components (the butanes here) are not sent; the order is kept.
+    present = tuple(
+        component
+        for component, value in zip(adapters.ALL_COMPONENTS, SOUR, strict=True)
+        if value > 0.0
     )
+    assert len(present) == 6
+    assert inputs.component_names == tuple(component.name for component in present)
+    model = inputs.binary_interactions()
+    assert model == PPR78Interactions(present, (("Methane", "Propane", 0.0021),))
     assert inputs.binary_interaction_assumption == (
-        "user-supplied kij: C1–C2 = +0, C1–C3 = +0.0021, C2–C3 = +0, "
-        "butane pairs = 0; "
+        "user-supplied kij: C1–C2 = +0, C1–C3 = +0.0021, C2–C3 = +0; "
         "gas pairs: predicted PPR78 kij(T)"
     )
     plain = validate_scientific_inputs(SOUR, 280.0, 5.0)
@@ -189,7 +193,7 @@ def test_the_report_carries_the_gas_note_only_for_a_gas_case() -> None:
         assert (adapters.GAS_NOTE in report) is gases
         assert ("no interaction parameter is fitted to this case" in report) is gases
         assert "non-predictive" not in report
-        # A gas case lists zero butanes; that is not a butane case.
+        # A gas case without butanes is not a butane case.
         assert adapters.BUTANE_NOTE not in report
 
 
@@ -203,7 +207,7 @@ def test_the_app_runs_a_gas_case_and_shows_the_note() -> None:
     assert not app.exception
     assert adapters.GAS_NOTE in [item.value for item in app.warning]
     assert (
-        "Peng-Robinson EOS - 8 verified components - kij = 0 for hydrocarbon "
+        "Peng-Robinson EOS - 6 verified components - kij = 0 for hydrocarbon "
         "pairs; gas pairs: predicted PPR78 kij(T)"
     ) in [item.value for item in app.caption]
     metrics = {item.label: item.value for item in app.metric}
@@ -213,7 +217,7 @@ def test_the_app_runs_a_gas_case_and_shows_the_note() -> None:
         for item in app.dataframe
         if "Hydrogen sulfide" in list(item.value.columns)
     )
-    assert table.loc["Feed"].tolist() == pytest.approx(list(SOUR))
+    assert table.loc["Feed"].tolist() == pytest.approx([v for v in SOUR if v > 0.0])
     for page in ("phase_envelope", "critical_point", "engineering_sweeps"):
         app.switch_page(f"src/pvt_phase_simulator_ui/pages/{page}.py").run()
         assert not app.exception, page

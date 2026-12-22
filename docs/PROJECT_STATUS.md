@@ -92,6 +92,8 @@ recomputed from the engine by the tests.
 |---|---|---|
 | Butanes: merge | Draft PR 47, `docs/EXPERIMENTAL_VALIDATION.md` section E | Isobutane and n-butane are admitted on the branch for validation only, with Table 5 values. The owner reviews the accuracy before the merge. |
 | P10 (b): turn off the app envelope's global fallback | `docs/ENGINE_CHANGE_PROPOSALS.md`, `docs/investigations/p10_survey.md` | Survey of 16 cases (15 Nov): identical envelope points and termination reasons on all 32 branches; the fallback never rescued a step; 20.7 % less envelope time. Recommended: approve as a one-line app setting change. |
+| P13: restart a failed flash from the stability result | `docs/ENGINE_CHANGE_PROPOSALS.md` | Fixes 69 of 70 failed gas flashes in a prototype; runs only after a failure, so results that converge today cannot change. |
+| P14: check component names once per evaluation | `docs/ENGINE_CHANGE_PROPOSALS.md` | Gas cases 3 to 5 times faster in a prototype, with identical results. |
 | Release v1.9.0 | Draft release PR 72 (its release notes are in that PR) | P12 (b) note, P10 survey, second-source attempt, adapters mutation testing; not tagged |
 | Faculty review | review brief (private artifact) | Six scientific questions for a reviewer |
 
@@ -132,6 +134,27 @@ recomputed from the engine by the tests.
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-22, desktop (application bug check):**
+  - Checked every page and action with 14 difficult cases, and 3995 random
+    flashes against an independent tangent-plane test. No engine file changed.
+  - Fixed in the app, each with a test in `tests/test_app_bug_hunt.py`: the
+    critical search and the extended envelope started CO2 mixtures below
+    216.6 K, so they were refused; an envelope with no points showed an
+    application error instead of the solver's reasons; a stale envelope still
+    located the new operating point; absent components were sent to the engine
+    in gas cases (a two-component solve took about ten times longer);
+    `run_validated_flash` ignored the gas kij; the message for a missing branch
+    covered the operating point and was cut off, so it now stands above the
+    chart; long chart titles were cut off; two texts were out of date.
+  - A gas case now lists only the components present in results and exports. Two
+    PR 84 tests that expected all eight, and one test of the moved message, were
+    changed for those reasons; no tolerance or reference number changed.
+  - Proposed, awaiting the owner: P13 (restart a failed flash from the stability
+    result; 69 of 70 failures converge in a prototype) and P14 (check names once
+    per evaluation; eight-component envelope 1123 s to 198 s).
+  - Not fixed: 8 of 3065 "stable" verdicts were wrong near critical or
+    liquid-liquid states (P12); there is no three-phase flash.
 
 - **2026-12-21, desktop (kij follows temperature; gases in the app):**
   - PR 83 (gases in the engine) merged after CI passed, with the owner's yes.

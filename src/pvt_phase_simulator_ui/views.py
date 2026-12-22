@@ -54,7 +54,6 @@ from pvt_phase_simulator.plotting import (
     PressureUnit as PlotPressureUnit,
 )
 from pvt_phase_simulator_ui.adapters import (
-    ALL_COMPONENT_NAMES,
     CARBON_DIOXIDE_INDEX,
     GAS_PAIRS_ASSUMPTION,
     MAXIMUM_PRESSURE_PA,
@@ -412,10 +411,16 @@ START_HERE: Final = (
 #: after P9 (78-107 s before; median of 3 on a 2.1 GHz machine,
 #: docs/investigations/app_performance_after_p9.csv), longer on a shared server.
 #: tests/test_app_usability.py checks the note against that file.
+EMPTY_ENVELOPE_NOTE: Final = (
+    "No chart: the solver accepted no point on either branch near this "
+    "temperature. Its reason for each branch is given below. A temperature "
+    "between the components' boiling points usually gives an envelope."
+)
 ENVELOPE_TIME_NOTE: Final = (
     "The first run of a case takes about one to three minutes, depending on how "
-    "busy the server is; running the same case again is answered from the cache "
-    "at once."
+    "busy the server is. With CO2, N2 or H2S it takes several minutes, and about "
+    "20 minutes with all eight components. Running the same case again is "
+    "answered from the cache at once."
 )
 
 
@@ -440,6 +445,21 @@ def phase_split_text(liquid: float | None, vapor: float | None) -> str:
 #: Plotly titles never wrap. Beyond this length a "Name — detail" title is split
 #: onto two lines so it stays inside the figure at phone width.
 TITLE_WRAP_LENGTH: Final = 32
+TITLE_DETAIL_LINE_LENGTH: Final = 64
+
+
+def _wrapped_figure_text(text: str, width: int) -> str:
+    """Break figure text into lines: Plotly cuts off a line that is too long.
+
+    Lines end only after a space or a slash, and no character is dropped.
+    """
+
+    lines = [""]
+    for part in re.findall(r"[^ /]*[ /]?", text):
+        if lines[-1] and len(lines[-1]) + len(part.rstrip()) > width:
+            lines.append("")
+        lines[-1] += part
+    return "<br>".join(lines)
 
 
 def _responsive_title(figure: Any) -> Any:
@@ -451,6 +471,8 @@ def _responsive_title(figure: Any) -> Any:
     head, separator, tail = text.partition(" — ")
     if not separator:
         return figure
+    tail = _wrapped_figure_text(tail, TITLE_DETAIL_LINE_LENGTH)
+    extra_lines = tail.count("<br>")
     wrapped = go.Figure(figure)
     bottom = wrapped.layout.margin.b or 0
     wrapped.update_layout(
@@ -464,7 +486,7 @@ def _responsive_title(figure: Any) -> Any:
             "xanchor": "left",
             "x": 0.0,
         },
-        margin={"t": 96, "b": max(bottom, 150)},
+        margin={"t": 96 + 18 * extra_lines, "b": max(bottom, 150)},
     )
     return wrapped
 
@@ -510,34 +532,19 @@ def add_operating_point(
     return figure
 
 
-def _annotate_missing_envelope_branches(
-    figure: Any, result: PhaseEnvelopeResult
-) -> Any:
-    missing = tuple(
-        branch
+def _missing_envelope_branch_notes(result: PhaseEnvelopeResult) -> tuple[str, ...]:
+    """Say which branch has no curve, with the solver's own reason.
+
+    Shown above the chart: a box inside it hid the operating point and was cut
+    off on a narrow screen.
+    """
+
+    return tuple(
+        f"{status_text(branch.branch_kind)} branch not plotted — "
+        f"{status_text(branch.termination_reason)}: {branch.termination_message}"
         for branch in (result.bubble_branch, result.dew_branch)
         if not branch.points
     )
-    for index, branch in enumerate(missing):
-        branch_name = status_text(branch.branch_kind)
-        reason = status_text(branch.termination_reason)
-        figure.add_annotation(
-            x=0.01,
-            y=0.99 - 0.1 * index,
-            xref="paper",
-            yref="paper",
-            xanchor="left",
-            yanchor="top",
-            showarrow=False,
-            align="left",
-            text=(
-                f"{branch_name} branch not plotted — {reason}: "
-                f"{branch.termination_message}"
-            ),
-            borderpad=5,
-            bgcolor="rgba(255,255,255,0.9)",
-        )
-    return figure
 
 
 def _stale(name: str, inputs: ScientificInputs | None) -> bool:
@@ -1079,7 +1086,7 @@ def _incipient_text(result: SaturationPressureResult) -> str:
     composition = " / ".join(
         f"{name} {100.0 * value:.4g}"
         for name, value in zip(
-            ALL_COMPONENT_NAMES[: len(result.incipient_composition)],
+            _names(result.feed_mixture),
             result.incipient_composition,
             strict=True,
         )
@@ -1125,6 +1132,7 @@ def _calculate_extended_envelope(inputs: ScientificInputs) -> ExtendedEnvelope:
         inputs.mixture(),
         inputs.temperature_k,
         binary_interactions=inputs.binary_interactions(),
+        minimum_temperature_k=inputs.minimum_model_temperature_k,
     )
 
 
@@ -1220,32 +1228,35 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
     )
     if result_is_stale(session(), "envelope_extension", inputs):
         extension = None
-    envelope_figure = _neutral_dew_stop_label(
-        plot_phase_envelope(
-            result,
-            pressure_unit=PlotPressureUnit.PA,
-            critical_point=critical,
-            metadata={"model": _result_metadata("envelope")},
+    if result.bubble_branch.points or result.dew_branch.points:
+        envelope_figure = _neutral_dew_stop_label(
+            plot_phase_envelope(
+                result,
+                pressure_unit=PlotPressureUnit.PA,
+                critical_point=critical,
+                metadata={"model": _result_metadata("envelope")},
+            )
         )
-    )
-    if extension is not None:
-        envelope_figure = add_extended_branches(envelope_figure, extension)
-    if inputs is not None and not result_is_stale(session(), "envelope", inputs):
-        envelope_figure = add_operating_point(
-            envelope_figure, inputs.temperature_k, inputs.pressure_pa
-        )
-    _wide_chart(
-        _annotate_missing_envelope_branches(
+        if extension is not None:
+            envelope_figure = add_extended_branches(envelope_figure, extension)
+        if inputs is not None and not result_is_stale(session(), "envelope", inputs):
+            envelope_figure = add_operating_point(
+                envelope_figure, inputs.temperature_k, inputs.pressure_pa
+            )
+        for note in _missing_envelope_branch_notes(result):
+            st.warning(note, icon=":material/warning:")
+        _wide_chart(
             _presentation_figure(
                 envelope_figure,
                 units,
                 x_quantity="temperature",
                 y_quantity="pressure",
             ),
-            result,
-        ),
-        key="phase_envelope_chart",
-    )
+            key="phase_envelope_chart",
+        )
+    else:
+        # Not an application error: the solver ran and accepted no point.
+        st.warning(EMPTY_ENVELOPE_NOTE, icon=":material/warning:")
     _status_rows(
         [
             (
@@ -1297,7 +1308,8 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
             + " "
             + DISPLAY_ONLY_NOTE
         )
-    if inputs is not None:
+    # A stale envelope belongs to another case, so it says nothing about this one.
+    if inputs is not None and not result_is_stale(session(), "envelope", inputs):
         st.info(
             "Operating point: "
             + location_relative_to_envelope(
@@ -1346,6 +1358,7 @@ def _calculate_critical(inputs: ScientificInputs) -> CriticalPointSearch:
         inputs.temperature_k,
         inputs.pressure_pa,
         binary_interactions=inputs.binary_interactions(),
+        minimum_temperature_k=inputs.minimum_model_temperature_k,
     )
 
 
