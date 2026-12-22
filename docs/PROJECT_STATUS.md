@@ -135,6 +135,22 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-22, desktop (second model, GERG-2008; draft PR, not merged):**
+  - New app page "Second Model": bubble and dew pressure from Peng-Robinson and
+    from GERG-2008 (CoolProp 6.6.0, a new dependency, Python 3.12 only) side by
+    side. No engine, `data/` or validation file changed.
+  - CoolProp's own mixture search failed on ordinary mixtures and sometimes
+    returned a false boundary, so the search is our own
+    (`reference_model.py`). An answer needs equal pressure and fugacities, a
+    stability test and the model's normal range (90-450 K, up to 35 MPa).
+  - Scored on 3204 measured pressures (`tools/run_reference_model_study.py`). The
+    page was planned as "High Accuracy" and renamed, because GERG-2008 is not
+    always better: closer for two-component gas bubble pressures (2.94 against
+    4.54 %), further off for three-component mixtures (4.81 against 3.61 %), dew
+    pressures and methane + n-butane (9.03 against 3.55 %).
+  - Page lists in tests and tools now include the page; no tolerance or reference
+    number changed.
+
 - **2026-12-22, desktop (fitted kij for gas pairs; draft PR, not merged):**
   - Added 720 two-component and 234 three-component states typed from 14 papers;
     all 18 gas pairs now have measurements.

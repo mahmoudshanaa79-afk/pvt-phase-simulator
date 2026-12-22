@@ -447,6 +447,11 @@ def run_app() -> None:
                 icon=":material/ssid_chart:",
             ),
             st.Page(
+                PAGES_DIRECTORY / "second_model.py",
+                title="Second Model",
+                icon=":material/compare:",
+            ),
+            st.Page(
                 PAGES_DIRECTORY / "validation.py",
                 title="Validation",
                 icon=":material/fact_check:",

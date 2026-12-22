@@ -122,6 +122,22 @@ def test_the_kij_and_volume_translation_numbers() -> None:
     )
 
 
+def test_the_second_model_numbers() -> None:
+    pytest.importorskip("CoolProp")
+    from tools import run_reference_model_study as study
+
+    rows = study.read(ROOT / study.RESULTS)
+    groups = study.summaries(rows)
+    butane = study.by_system(rows)["Methane + n-Butane"]
+    for summary, text in (
+        (groups["two"], "{:.2f} % and {:.2f} % for two-component gas mixtures"),
+        (groups["three"], "{:.2f} % and {:.2f} % for three-component ones"),
+        (butane, "{:.2f} % and {:.2f} % for methane + n-butane"),
+    ):
+        quoted = text.format(summary.peng_robinson[0], summary.gerg[0])
+        assert quoted in DOC, quoted
+
+
 @pytest.mark.parametrize("phrase", ("May et al. (2015)", "Yang & Richter (2025)"))
 def test_sources_are_named(phrase: str) -> None:
     assert phrase in DOC
