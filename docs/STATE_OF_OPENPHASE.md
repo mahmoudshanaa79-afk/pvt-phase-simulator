@@ -87,6 +87,10 @@ alter results.
   216.6 K (no solid phase).
 - **Near a critical point** the stability test can wrongly call a state
   stable. No three-phase flash, C7+ characterisation or EOS tuning.
+- **Cold mixtures with H2S** can form a third phase. In a survey of 4000 random
+  states, 21 reported splits had a more stable third phase; all 21 contain H2S
+  and are at 191.3 K or colder
+  ([flash restart study](investigations/flash_restart_study.md)).
 
 ## Open decisions, with a recommendation
 

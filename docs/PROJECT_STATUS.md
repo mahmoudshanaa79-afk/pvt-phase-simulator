@@ -92,7 +92,7 @@ recomputed from the engine by the tests.
 |---|---|---|
 | Butanes: merge | Draft PR 47, `docs/EXPERIMENTAL_VALIDATION.md` section E | Isobutane and n-butane are admitted on the branch for validation only, with Table 5 values. The owner reviews the accuracy before the merge. |
 | P10 (b): turn off the app envelope's global fallback | `docs/ENGINE_CHANGE_PROPOSALS.md`, `docs/investigations/p10_survey.md` | Survey of 16 cases (15 Nov): identical envelope points and termination reasons on all 32 branches; the fallback never rescued a step; 20.7 % less envelope time. Recommended: approve as a one-line app setting change. |
-| P13: restart a failed flash from the stability result | `docs/ENGINE_CHANGE_PROPOSALS.md` | Fixes 69 of 70 failed gas flashes in a prototype; runs only after a failure, so results that converge today cannot change. |
+| P13: merge the flash restart | Draft pull request of 22 Dec 2026, `docs/ENGINE_CHANGE_PROPOSALS.md` | Built with the owner's approval. 126 of the 147 flashes that failed for want of a two-phase root in 4000 random states now give a split; results that converged before are byte-identical. |
 | P14: check component names once per evaluation | `docs/ENGINE_CHANGE_PROPOSALS.md` | Gas cases 3 to 5 times faster in a prototype, with identical results. |
 | Release v1.9.0 | Draft release PR 72 (its release notes are in that PR) | P12 (b) note, P10 survey, second-source attempt, adapters mutation testing; not tagged |
 | Faculty review | review brief (private artifact) | Six scientific questions for a reviewer |
@@ -135,7 +135,24 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
-- **2026-12-22, desktop (second model, GERG-2008; draft PR, not merged):**
+- **2026-12-22, desktop (P13, flash restart; draft PR, not merged):**
+  - PRs 84 to 87 were merged with the owner's yes and checked on the public app.
+  - Engine change, approved by the owner as a draft: a flash that stops with
+    `FLASH_NO_RR_ROOT` starts again from the stability result. 126 of the 147
+    flashes that failed this way in 4000 random states now give a split.
+  - The earlier survey had left out cold H2S. There a third phase can be more
+    stable, so a restarted split is also checked for one. 15 are refused; a
+    second program finds that 2 are still missed.
+  - The engine fingerprint (801 cases) is byte-identical. Two test changes: the
+    test that recorded the old failure was replaced, as its text said, and
+    `test_no_physical_rr_root_after_unstable_gate_is_failed_not_stable` now
+    covers the flash with and without a usable restart. No tolerance or
+    reference number changed.
+  - Not changed, for the owner: 19 of 949 ordinary splits have the same
+    weakness, all with H2S at 191.3 K or colder (it freezes at 187.7 K). The app
+    refuses CO2 below its freezing point, but not H2S.
+
+- **2026-12-22, desktop (second model, GERG-2008; PR 87, merged 22 Dec):**
   - New app page "Second Model": bubble and dew pressure from Peng-Robinson and
     from GERG-2008 (CoolProp 6.6.0, a new dependency, Python 3.12 only) side by
     side. No engine, `data/` or validation file changed.
@@ -151,7 +168,7 @@ work and added in that task's PR. Sessions read only the latest few entries.
   - Page lists in tests and tools now include the page; no tolerance or reference
     number changed.
 
-- **2026-12-22, desktop (fitted kij for gas pairs; draft PR, not merged):**
+- **2026-12-22, desktop (fitted kij for gas pairs; PR 86, merged 22 Dec):**
   - Added 720 two-component and 234 three-component states typed from 14 papers;
     all 18 gas pairs now have measurements.
   - New file `eos/fitted_kij.py`: 8 pairs take a constant kij fitted to those

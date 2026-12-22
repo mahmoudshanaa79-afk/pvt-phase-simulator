@@ -41,6 +41,7 @@ run it.
 - [Validation with and without Newton refinement (P4)](investigations/validation_newton_comparison.md)
 - [App performance, before and after P9](investigations/app_performance.md)
 - [Fitted kij for gas pairs](investigations/fitted_kij_study.md)
+- [Restarting a failed flash (P13)](investigations/flash_restart_study.md)
 - [Peng–Robinson and GERG-2008 against the same data](investigations/reference_model_study.md)
 - [Usability review](investigations/usability_review.md)
 - [Health check, November 2026](investigations/health_check_2026_11.md)

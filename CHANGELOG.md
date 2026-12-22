@@ -7,6 +7,13 @@ made only with the owner's approval and are named below.
 
 ## Unreleased (on `master`, after v1.8.0)
 
+**Engine (P13, owner-approved 22 December 2026)**
+- **A flash that finds no two-phase root starts again from the stability
+  result.** The restart runs only after that failure. Its split must pass every
+  convergence test and a check for a more stable third phase; otherwise the
+  failure is still reported. New codes: `STABILITY_RESTART_USED` and
+  `FLASH_SPLIT_NOT_STABLE`. Results that converged before are byte-identical.
+
 **Engine (owner-approved 15 November 2026: P12, part (b) only)**
 - **A stable verdict that rests only on trivial trials is labelled.** When the
   stability verdict is *stable* and both production trials returned the
