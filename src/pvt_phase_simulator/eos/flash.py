@@ -1,6 +1,6 @@
 """Stability-gated isothermal-isobaric Peng–Robinson two-phase flash."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from math import exp, fsum, isclose, isfinite, log
 from sys import float_info
@@ -35,12 +35,17 @@ from pvt_phase_simulator.eos.phase_stability import (
     DEFAULT_MAXIMUM_ITERATIONS as DEFAULT_STABILITY_MAXIMUM_ITERATIONS,
 )
 from pvt_phase_simulator.eos.phase_stability import (
+    ROOT_SWITCH_COMPARISON_TOLERANCE,
+    TPD_STABILITY_TOLERANCE,
     MixturePhaseStabilityResult,
     PhaseRootSelection,
     PhaseStabilityStatus,
     PhaseTrialKind,
     analyze_mixture_phase_stability,
     detect_phase_root_switch,
+    evaluate_feed_phase_reference,
+    generate_fallback_trial_compositions,
+    run_phase_stability_trial,
     select_phase_trial_root,
 )
 from pvt_phase_simulator.fluid_models import (
@@ -63,6 +68,14 @@ ACCELERATION_MAXIMUM_STEP_FACTOR: Final = 2.0
 ACCELERATION_MINIMUM_PREDICTED_RESIDUAL_REDUCTION: Final = 0.20
 ACCELERATION_RESIDUAL_WORSENING_FACTOR: Final = 1.05
 ACCELERATION_SECANT_DENOMINATOR_FACTOR: Final = 64.0 * float_info.epsilon
+FLASH_NO_RR_ROOT: Final = "FLASH_NO_RR_ROOT"
+STABILITY_RESTART_USED: Final = "STABILITY_RESTART_USED"
+FLASH_SPLIT_NOT_STABLE: Final = "FLASH_SPLIT_NOT_STABLE"
+# Two phases equal to within the fugacity tolerance can see each other at that
+# tangent-plane distance, so a third phase must lie below both tolerances.
+SPLIT_STABILITY_TOLERANCE: Final = (
+    TPD_STABILITY_TOLERANCE + FUGACITY_EQUILIBRIUM_TOLERANCE
+)
 _LOG_FLOAT_MAX: Final = log(float_info.max)
 _LOG_FLOAT_MIN: Final = log(float_info.min)
 
@@ -1105,6 +1118,130 @@ def _failed_flash_result(
     )
 
 
+def stability_restart_k_values(
+    stability: MixturePhaseStabilityResult,
+) -> tuple[tuple[float, ...], ...]:
+    """Return K-value starts built from an unstable stability result.
+
+    Each unstable trial is a phase that lowers the Gibbs energy of the feed.
+    Paired with the other unstable trial, or with the feed itself, it gives
+    ``ln K = ln(phi_liquid) - ln(phi_vapor)``, the loop's own update formula.
+    The phase with the smaller compressibility factor is the liquid.
+    """
+
+    feed = stability.feed_reference
+    trials = sorted(
+        (trial.tangent_plane_distance, index, trial)
+        for index, trial in enumerate(
+            (stability.vapor_like_trial, stability.liquid_like_trial)
+        )
+        if trial.converged
+        and not trial.trivial_solution
+        and trial.tangent_plane_distance is not None
+        and trial.tangent_plane_distance < -TPD_STABILITY_TOLERANCE
+    )
+    phases = [
+        (
+            trial.selected_compressibility_factor,
+            trial.component_log_fugacity_coefficients,
+        )
+        for _, _, trial in trials
+    ]
+    reference = (
+        feed.selected_compressibility_factor,
+        feed.component_log_fugacity_coefficients,
+    )
+    pairs = [(phase, reference) for phase in phases]
+    if len(phases) == 2:
+        pairs.insert(0, (phases[0], phases[1]))
+    starts: list[tuple[float, ...]] = []
+    for first, second in pairs:
+        if first[0] is None or second[0] is None:
+            continue
+        liquid, vapor = (first, second) if first[0] <= second[0] else (second, first)
+        try:
+            starts.append(
+                k_values_from_log_values(
+                    tuple(
+                        liquid_log_phi - vapor_log_phi
+                        for liquid_log_phi, vapor_log_phi in zip(
+                            liquid[1], vapor[1], strict=True
+                        )
+                    )
+                )
+            )
+        except ValueError:
+            continue
+    return tuple(starts)
+
+
+def flash_split_is_stable(
+    result: TwoPhaseFlashResult,
+    interactions: BinaryInteractionMapping | None = None,
+    binary_interaction_policy: BinaryInteractionPolicy = (
+        BinaryInteractionPolicy.DEFAULT_ZERO
+    ),
+    maximum_iterations: int = DEFAULT_STABILITY_MAXIMUM_ITERATIONS,
+) -> bool:
+    """Return whether no other phase was found below a converged split.
+
+    Each phase must sit on its own lowest-Gibbs-energy root. The two phases
+    share one tangent plane, so the trials are run from the liquid only. They
+    use every fallback start with both root choices. Like any stability test
+    with a bounded number of starts, this is evidence and not a proof.
+    """
+
+    if result.liquid_phase is None or result.vapor_phase is None:
+        raise ValueError("result must contain a liquid and a vapor phase.")
+    references = []
+    for phase in (result.liquid_phase, result.vapor_phase):
+        mixture = FluidMixture(
+            components=tuple(
+                MixtureComponent(component=item.component, mole_fraction=fraction)
+                for item, fraction in zip(
+                    result.feed_mixture.components, phase.composition, strict=True
+                )
+            )
+        )
+        reference = evaluate_feed_phase_reference(
+            mixture,
+            result.temperature_k,
+            result.pressure_pa,
+            interactions,
+            binary_interaction_policy,
+        )
+        if reference.selected_compressibility_factor is None or not isclose(
+            reference.selected_compressibility_factor,
+            phase.selected_compressibility_factor,
+            rel_tol=0.0,
+            abs_tol=ROOT_SWITCH_COMPARISON_TOLERANCE,
+        ):
+            return False
+        references.append((mixture, reference))
+    mixture, reference = references[0]
+    for start in generate_fallback_trial_compositions(reference.composition):
+        for kind in PhaseTrialKind:
+            trial = run_phase_stability_trial(
+                mixture,
+                result.temperature_k,
+                result.pressure_pa,
+                reference,
+                start,
+                kind,
+                interactions,
+                binary_interaction_policy,
+                maximum_iterations,
+            )
+            if (
+                trial.converged
+                and not trial.trivial_solution
+                and trial.tangent_plane_distance is not None
+                and trial.tangent_plane_distance < -SPLIT_STABILITY_TOLERANCE
+            ):
+                return False
+    return True
+
+
 def calculate_two_phase_flash(
     mixture: FluidMixture,
     temperature_k: float,
@@ -1182,10 +1319,84 @@ def calculate_two_phase_flash(
             stability_diagnostics,
         )
 
+    def iterate(
+        start: tuple[float, ...], start_diagnostics: tuple[EOSDiagnostic, ...]
+    ) -> TwoPhaseFlashResult:
+        return _iterate_two_phase_flash(
+            mixture,
+            temperature_k,
+            pressure_pa,
+            stability,
+            start,
+            start_diagnostics,
+            interaction_snapshot,
+            binary_interaction_policy,
+            maximum_iterations,
+            successive_substitution_damping_factor,
+            successive_substitution_acceleration_enabled,
+        )
+
+    result = iterate(initial_k_values, stability_diagnostics)
+    if all(item.code != FLASH_NO_RR_ROOT for item in result.diagnostics):
+        return result
+    # Proposal P13. The Wilson start found no two-phase root although the feed
+    # is unstable. Only then, start again from the unstable stability trials.
+    # A restart must pass every convergence test, and no third phase may be more
+    # stable than its split; otherwise the first failure is returned.
+    restarted = EOSDiagnostic(
+        code=STABILITY_RESTART_USED,
+        severity=DiagnosticSeverity.INFO,
+        category=DiagnosticCategory.NUMERICAL_CONDITIONING,
+        message=(
+            "The Wilson start gave no two-phase Rachford-Rice root, so the "
+            "flash was started again from the stability result."
+        ),
+    )
+    for start in stability_restart_k_values(stability):
+        try:
+            retry = iterate(start, (*stability_diagnostics, restarted))
+            if retry.convergence_status is not FlashConvergenceStatus.CONVERGED:
+                continue
+            stable = flash_split_is_stable(
+                retry,
+                interaction_snapshot,
+                binary_interaction_policy,
+                stability_maximum_iterations,
+            )
+        except ValueError:
+            # A restart must never turn a reported failure into an exception.
+            continue
+        if stable:
+            return retry
+        rejected = _failure_diagnostic(
+            FLASH_SPLIT_NOT_STABLE,
+            "A two-phase split was found, but another phase would be more "
+            "stable, so the split is not reported.",
+        )
+        if rejected not in result.diagnostics:
+            result = replace(result, diagnostics=(*result.diagnostics, rejected))
+    return result
+
+
+def _iterate_two_phase_flash(
+    mixture: FluidMixture,
+    temperature_k: float,
+    pressure_pa: float,
+    stability: MixturePhaseStabilityResult,
+    initial_k_values: tuple[float, ...],
+    initial_diagnostics: tuple[EOSDiagnostic, ...],
+    interaction_snapshot: BinaryInteractionMapping | None,
+    binary_interaction_policy: BinaryInteractionPolicy,
+    maximum_iterations: int,
+    successive_substitution_damping_factor: float,
+    successive_substitution_acceleration_enabled: bool,
+) -> TwoPhaseFlashResult:
+    """Run the successive-substitution loop from one set of initial K-values."""
+
     feed_composition = tuple(item.mole_fraction for item in mixture.components)
     log_k_values = tuple(log(value) for value in initial_k_values)
     history: list[FlashIteration] = []
-    diagnostics: list[EOSDiagnostic] = list(stability_diagnostics)
+    diagnostics: list[EOSDiagnostic] = list(initial_diagnostics)
     previous_beta: float | None = None
     previous_liquid: tuple[float, ...] | None = None
     previous_vapor: tuple[float, ...] | None = None
@@ -1220,7 +1431,7 @@ def calculate_two_phase_flash(
                 "Unstable feed did not produce a physical two-phase "
                 f"Rachford-Rice root: {rr_result.status.value}."
             )
-            diagnostics.append(_failure_diagnostic("FLASH_NO_RR_ROOT", reason))
+            diagnostics.append(_failure_diagnostic(FLASH_NO_RR_ROOT, reason))
             return _failed_flash_result(
                 mixture,
                 temperature_k,

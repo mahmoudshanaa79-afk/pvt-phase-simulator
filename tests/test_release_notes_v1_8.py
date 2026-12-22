@@ -16,7 +16,13 @@ NOTES = " ".join(
 )
 WORDS = {6: "six", 7: "seven", 8: "eight"}
 # Codes the engine gained after v1.8.0. The v1.8.0 notes describe v1.8.0.
-CODES_ADDED_AFTER_V1_8 = frozenset({"STABILITY_TRIVIAL_TRIALS_ONLY"})
+CODES_ADDED_AFTER_V1_8 = frozenset(
+    {
+        "STABILITY_TRIVIAL_TRIALS_ONLY",
+        "STABILITY_RESTART_USED",
+        "FLASH_SPLIT_NOT_STABLE",
+    }
+)
 
 
 def test_glossary_and_lab_counts() -> None:

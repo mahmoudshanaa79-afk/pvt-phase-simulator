@@ -37,6 +37,27 @@ The default initial `K_i` values are the existing Module 6 Wilson estimates.
 They are initialization only. The implementation stores `ln(K_i)` and updates
 it from `ln(phi_i^L) - ln(phi_i^V)` without silently clamping K-values.
 
+### Restart from the stability result (P13)
+
+If the loop ends with `FLASH_NO_RR_ROOT`, and only then, it is run again from
+K-values built from the unstable stability trials:
+
+\[
+\ln K_i=\ln\phi_i^{L}-\ln\phi_i^{V}
+\]
+
+The two phases are first the two unstable trials, if both exist, and then each
+unstable trial with the feed. The phase with the smaller compressibility factor
+is the liquid. The loop and its convergence tests are the same.
+
+A restarted split is reported only if `flash_split_is_stable` finds no phase
+below it: each phase must be on its own lowest-Gibbs-energy root, and stability
+trials from every fallback start must find no tangent-plane distance below
+`-2e-8`. The result then carries `STABILITY_RESTART_USED`. If no restart
+succeeds, the first failure is returned; `FLASH_SPLIT_NOT_STABLE` is added when
+a split was rejected. Splits from the ordinary start are not checked this way.
+Evidence: [flash restart study](investigations/flash_restart_study.md).
+
 ## Rachford–Rice solution
 
 For overall composition `z` and vapor fraction `beta`:

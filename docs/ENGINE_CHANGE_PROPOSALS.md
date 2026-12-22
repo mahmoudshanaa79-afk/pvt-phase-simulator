@@ -495,41 +495,48 @@ trivial and the feed is genuinely single-phase).
 
 ## P13. Start a failed flash again from the stability result
 
-**Status: proposed (desktop session, 22 December 2026). Not applied; awaiting
-owner decision.** The states below are pinned by
-`tests/test_engine_proposal_evidence.py`.
+**Status: owner approved building it as a draft on 22 December 2026; applied in
+the draft pull request, to be merged only with the owner's approval.** Study:
+[`investigations/flash_restart_study.md`](investigations/flash_restart_study.md);
+tests: `tests/test_flash_restart.py`.
 
 **Problem.** `calculate_two_phase_flash` starts only from Wilson K-values. They
-describe the CO2, N2 and H2S pairs poorly. When the first Rachford–Rice step
-has no two-phase root, the flash stops with `FLASH_NO_RR_ROOT`, although the
-stability test has just shown that the feed must split. The failure is reported
-honestly; no wrong answer is shown.
+describe the CO2, N2 and H2S pairs poorly. When a Rachford–Rice step has no
+two-phase root, the flash stopped with `FLASH_NO_RR_ROOT`, although the
+stability test had just shown that the feed must split. The failure was
+reported honestly; no wrong answer was shown.
 
-**Evidence.** 3995 random states (2–4 of the eight components, 150–380 K,
-0.2–30 MPa) were compared with an independent tangent-plane test. 70 flashes
-failed this way, all with CO2, N2 or H2S; no hydrocarbon-only state did. The
-survey was a scratch measurement and is not committed. Examples that fail:
+**Change.** Only after this failure, K-values are built from the unstable
+stability trials and the same loop runs again, with the same convergence tests
+(`docs/FLASH_DESIGN.md`). If every restart fails, the first failure is returned.
 
-| Feed (mol %) | T (K) | P (MPa) | Vapour fraction with the prototype |
+| Feed (mol %) | T (K) | P (MPa) | Vapour fraction now |
 |---|---:|---:|---:|
 | 62.5 C3, 37.5 CO2 | 219 | 0.3 | 0.2984 |
 | 33.2 C2, 14.7 C3, 52.1 CO2 | 296 | 4.9 | 0.6564 |
 | 25.9 C1, 74.1 H2S | 289 | 10.8 | 0.0377 |
-| 8.9 n-C4, 91.1 H2S | 263 | 0.7 | 0.5295 |
+| 8.9 n-C4, 91.1 H2S | 263 | 0.7 | 0.7627 |
 
-**Suggested change.** Only after this failure, build K-values from the unstable
-stability trial compositions and run the same loop again, with the same
-convergence tests. If every restart fails, return today's failure unchanged.
+**Added to the proposal: a check for a third phase.** The proposal reported 2
+such splits in 69. Its survey left out H2S below 190 K and used the older
+predicted kij (which gives 0.5295 in the last row above). The new survey covers
+the whole input range of the app. In a trial without a check, 20 of 141 restarted
+splits were two-phase answers where a third phase is more stable.
+So a restarted split is reported only if the engine's own stability trials,
+from every fallback start, find nothing below it. Otherwise the failure stays,
+with the added code `FLASH_SPLIT_NOT_STABLE`.
 
-**Effect, on a scratch prototype.** 69 of the 70 states converge, and the
-independent equations confirm equal fugacities to 1e-6 in all 69. In 2 of the
-69 a third phase would be more stable still; the engine has no three-phase
-flash. Results that converge today cannot change, because the restart runs only
-after a failure; the engine fingerprint (801 cases) contains no such failure.
+**Effect.** 126 of the 147 flashes that failed this way in 4000 random states
+now give a split, and separate equations confirm equal fugacities in all 126.
+In 2 of them a third phase is still missed. 15 are refused by the new check and
+6 still have no root. Results that converged before are byte-identical: the
+engine fingerprint (801 cases), the golden master and the validation record are
+unchanged.
 
-**Seen in the same survey, not proposed here.** 8 of the 3065 "stable" verdicts
-were wrong by a small tangent-plane distance (-4e-5 to -6e-3), all 8 in mixtures
-with H2S or N2. This is the known limitation of P12; more trial starts, P12 (a), would be the way to reduce it.
+**Seen in the same survey, not changed.** 19 of the 949 ordinary splits also
+have a more stable third phase. All contain H2S, below its freezing point
+(187.7 K) or within 4 K of it. The same check could be applied to every split, but that would
+change results that converge today, so it needs its own decision.
 
 ---
 
