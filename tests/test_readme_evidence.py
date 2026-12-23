@@ -63,7 +63,7 @@ def test_the_pictures_exist_and_have_descriptions() -> None:
     pictures = re.findall(
         r"!\[([^\]]+)\]\(([^)]+)\)", (ROOT / "README.md").read_text(encoding="utf-8")
     )
-    assert len(pictures) == 2
+    assert len(pictures) == 3
     for description, path in pictures:
         assert len(description) > 20
         assert (ROOT / path).read_bytes().startswith(b"\x89PNG")

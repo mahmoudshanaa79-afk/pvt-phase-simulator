@@ -7,6 +7,19 @@ made only with the owner's approval and are named below.
 
 ## Unreleased (on `master`, after v1.8.0)
 
+**Reservoir oil (23 December 2026)**
+- **A new page, Reservoir Oil, for a real oil with C7+.** It splits C7+ into
+  groups with a published method (Pedersen et al., 2024), corrects the liquid
+  density, and calculates the bubble point, a constant composition expansion, a
+  differential liberation and a separator test.
+- It is compared with three published laboratory reports, every typed value
+  included. The untuned bubble point is 8 to 10 % too low; with the bubble point
+  matched, volumes are within 0.3 % and densities within 2 % on average, but the
+  gas of the differential test is 13 to 29 % too high
+  ([details](docs/RESERVOIR_OIL.md)).
+- The calculations are in a new package, `pvt_phase_simulator_oil`. The engine is
+  unchanged; the tests let it confirm the new package's bubble points.
+
 **App and documentation (23 December 2026)**
 - **The phase envelope shows its curve first.** The fast extended trace now runs
   before the slow standard trace, and its curve is shown while the rest is still

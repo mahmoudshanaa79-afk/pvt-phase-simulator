@@ -19,6 +19,7 @@ PageName = Literal[
     "phase_envelope",
     "critical_point",
     "engineering_sweeps",
+    "reservoir_oil",
     "second_model",
     "validation",
     "diagnostics",
@@ -200,6 +201,34 @@ TOPICS: Final[dict[PageName, LearnTopic]] = {
             "about 0.80 near 7.7 MPa, then starts to rise. Near 7.9 MPa the flash "
             "becomes inconclusive, because states this close to critical are "
             "numerically hard. The app reports that instead of guessing.",
+        ),
+    ),
+    "reservoir_oil": LearnTopic(
+        title="From pure components to a real oil",
+        explanation=(
+            "A crude oil has far too many molecules to list. The laboratory "
+            "measures the light ones one by one and weighs the rest together as "
+            "C7+: everything with seven or more carbon atoms. To use an equation of "
+            "state, C7+ is split into groups, and each group gets its own critical "
+            "temperature, critical pressure and acentric factor from its molar mass "
+            "and density.\n\n"
+            "Three tests are then calculated. In the *constant composition "
+            "expansion* the pressure falls and nothing leaves the cell. In the "
+            "*differential test* the gas is removed after every step, as when gas "
+            "moves away from the oil in a reservoir. In the *separator test* the "
+            "oil goes through surface equipment to the tank.\n\n"
+            "**Bo** says how much the oil shrinks on its way up, and **Rs** how much "
+            "gas it held. Engineers use both to turn reservoir volume into barrels "
+            "that can be sold."
+        ),
+        exercises=(
+            "Run the Core Laboratories oil with the bubble point matched. Its Bo is "
+            "1.698 in the differential test, but only 1.467 with a separator at "
+            "7.9 bar. The same oil shrinks less in the separator, because less gas "
+            "leaves with it. Which number describes the oil in the tank?",
+            "Turn matching off and run again. The bubble point falls from 181.7 to "
+            "167.0 bar, 8.1 % below the measured value. No constant was fitted to "
+            "this oil, so this is what the method can do alone.",
         ),
     ),
     "second_model": LearnTopic(

@@ -59,6 +59,13 @@ errors are 4.54 % and 2.94 % for two-component gas mixtures, but 3.61 % and
 Neither model is always closer
 ([comparison](investigations/reference_model_study.md)).
 
+**A real reservoir oil.** The Reservoir Oil page describes an oil with C7+ by a
+published method and calculates three laboratory tests. Against three published
+reports the untuned bubble point is 8.1 to 10.2 % too low. With one number
+matched to it, volumes below the bubble point are within 0.3 % and oil densities
+within 1.9 % on average, but the gas in solution of the differential test is 12.7
+to 29.1 % too high ([method, results and weak points](RESERVOIR_OIL.md)).
+
 **Software.** CI runs lint, type checks, the full test suite in parallel, a
 real-browser test and a check with only the deployed dependencies on every
 change. A fingerprint of 801 engine results guards changes that must not
@@ -90,7 +97,9 @@ alter results.
   ([fitted kij study](investigations/fitted_kij_study.md)). CO2 mixtures are refused below
   216.6 K (no solid phase).
 - **Near a critical point** the stability test can wrongly call a state
-  stable. No three-phase flash, C7+ characterisation or EOS tuning.
+  stable. No three-phase flash.
+- **Reservoir oil** covers black oils only, on three reports, with one adjustable
+  number: no gas condensates, viscosity or general EOS tuning.
 - **Cold mixtures with H2S** can form a third phase. In a survey of 4000 random
   states, 21 reported splits had a more stable third phase; all 21 contain H2S
   and are at 191.3 K or colder

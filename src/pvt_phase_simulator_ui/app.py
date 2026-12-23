@@ -83,6 +83,9 @@ CASE_LOAD_FAILURE = (
     "No inputs were changed and no calculation was run."
 )
 USER_KIJ_BADGE = "user-supplied kij"
+RESERVOIR_OIL_TITLE = "Reservoir Oil"
+#: That page has its own fluid, so the sidebar mixture is not described there.
+RESERVOIR_OIL_HEADER = "Peng-Robinson EOS - components and kij of the oil chosen below"
 CASE_SAVE_FAILURE = (
     "Case save unavailable because the current inputs could not be serialized "
     "safely. Review the inputs and try again."
@@ -378,9 +381,14 @@ def _input_form() -> tuple[ScientificInputs | None, bool]:
     return validated, bool(submitted and validated is not None)
 
 
-def _header() -> None:
+def _header(page_title: str) -> None:
+    """The title, and what the page below it is calculated from."""
+
     st.caption("OPENPHASE")
     st.title("Hydrocarbon Phase Behavior")
+    if page_title == RESERVOIR_OIL_TITLE:
+        st.caption(RESERVOIR_OIL_HEADER)
+        return
     submitted = session().get("submitted_inputs")
     count = len(COMPONENT_NAMES)
     if isinstance(submitted, ScientificInputs):
@@ -422,7 +430,6 @@ def run_app() -> None:
         return
     if run_flash:
         begin_result_attempt(session(), "flash")
-    _header()
     page = st.navigation(
         [
             st.Page(
@@ -447,6 +454,11 @@ def run_app() -> None:
                 icon=":material/ssid_chart:",
             ),
             st.Page(
+                PAGES_DIRECTORY / "reservoir_oil.py",
+                title=RESERVOIR_OIL_TITLE,
+                icon=":material/oil_barrel:",
+            ),
+            st.Page(
                 PAGES_DIRECTORY / "second_model.py",
                 title="Second Model",
                 icon=":material/compare:",
@@ -464,6 +476,7 @@ def run_app() -> None:
         ],
         position="sidebar",
     )
+    _header(page.title)
     try:
         page.run()
     except Exception:  # noqa: BLE001 - never expose Streamlit's raw exception UI

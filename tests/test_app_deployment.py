@@ -33,6 +33,7 @@ LOCK = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
 DISTRIBUTION = {"yaml": "pyyaml", "sklearn": "scikit-learn"}
 FIRST_PARTY = {
     "pvt_phase_simulator",
+    "pvt_phase_simulator_oil",
     "pvt_phase_simulator_ui",
     "pvt_phase_simulator_validation",
     "app",
@@ -89,7 +90,11 @@ def test_the_app_and_engine_import_only_packages_the_build_ships() -> None:
     """A non-editable install (a wheel) contains only the built modules."""
 
     built = set(PYPROJECT["tool"]["uv"]["build-backend"]["module-name"])
-    for package in ("pvt_phase_simulator", "pvt_phase_simulator_ui"):
+    for package in (
+        "pvt_phase_simulator",
+        "pvt_phase_simulator_oil",
+        "pvt_phase_simulator_ui",
+    ):
         assert _first_party_imports(ROOT / "src" / package) <= built, package
 
 

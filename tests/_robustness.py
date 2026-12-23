@@ -16,7 +16,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from pvt_phase_simulator_ui import app as ui_app
-from pvt_phase_simulator_ui import reference_view, views
+from pvt_phase_simulator_ui import reference_view, reservoir_oil_view, views
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "streamlit_app.py"
@@ -26,6 +26,7 @@ PAGE_FILES = (
     "phase_envelope.py",
     "critical_point.py",
     "engineering_sweeps.py",
+    "reservoir_oil.py",
     "second_model.py",
     "validation.py",
     "diagnostics.py",
@@ -47,6 +48,7 @@ GENERIC_FAILURES = (
     views.CRITICAL_SCAN_ACTION_FAILURE,
     views.SWEEP_ACTION_FAILURE,
     reference_view.REFERENCE_ACTION_FAILURE,
+    reservoir_oil_view.OIL_ACTION_FAILURE,
 )
 
 

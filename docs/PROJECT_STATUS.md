@@ -35,6 +35,9 @@ waits on a decision. Details live in the linked documents.
 
 - Flash, phase envelope with the extended display overlay and the operating
   point, critical point, engineering sweeps, validation and diagnostics pages.
+- A Reservoir Oil page: C7+ by a published method, corrected densities, and three
+  laboratory tests beside published reports ([details](RESERVOIR_OIL.md)). It uses
+  its own package, `pvt_phase_simulator_oil`, not the engine.
 - Field units, save and load of cases, an engineering report, and exports.
 - An optional, clearly labelled kij input (Option 2 of P6).
 - Plain-language explanations next to the solver's diagnostic codes.
@@ -101,7 +104,8 @@ recomputed from the engine by the tests.
 - Volume translation in the solvers or in exports. The optional Péneloux table
   on Overview is display-only and fitted to pure saturated liquids, so liquid
   densities of mixtures are still not quantitative.
-- Hydrocarbons heavier than n-butane, and a kij input for the butane pairs.
+- Hydrocarbons heavier than n-butane in the engine (the Reservoir Oil page has its
+  own C7+ description), and a kij input for the butane pairs.
 - A non-zero kij between hydrocarbons by default: there it is optional and
   user-supplied. Gas pairs (CO2, N2, H2S) use a fitted or a predicted kij, and the
   app says so beside every result.
@@ -115,15 +119,28 @@ recomputed from the engine by the tests.
 2. **Owner:** approve or decline v1.9.0 (draft PR 72).
 3. **Owner:** refuse H2S mixtures below the freezing point of H2S, as the app
    already does for CO2, or not.
-4. **Real reservoir oil:** C7+ characterisation, mixture liquid density, and two
-   standard laboratory tests, compared with a published laboratory report. Any
-   engine change needs the owner's approval first.
+4. **Owner:** review the Reservoir Oil page (draft PR). More reports would make its
+   comparison stronger: three oils are few.
 5. **Owner:** ask a faculty member to review the evidence.
 
 ## Session log
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-23, desktop (reservoir oil; draft PR, not merged):**
+  - New package `pvt_phase_simulator_oil` and page: C7+ split and grouped by the
+    method of Pedersen et al. (2024), density correction, bubble point, constant
+    composition expansion, differential liberation and separator test. No engine
+    file changed.
+  - Compared with three published reports read through the AUB Libraries. Untuned
+    bubble points are 8 to 10 % too low on all three. The gas of the differential
+    test stays 13 to 29 % too high after matching: this is the weak point.
+  - The default of 12 heavy groups follows the book. Three groups fit the
+    differential test better; that was seen before choosing, and both are reported.
+  - Found on the way: for a heavy oil the engine's bubble search finds no answer,
+    because it takes the phase with the smaller Z as the liquid. Here the liquid can
+    have the larger Z. Not changed, and not yet a proposal.
 
 - **2026-12-23, desktop (first impression; draft PR, not merged):**
   - PR 88 (P13) was merged with the owner's yes; `master` CI passed at `b154c3a`.
