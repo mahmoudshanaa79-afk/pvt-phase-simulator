@@ -83,8 +83,8 @@ CASE_LOAD_FAILURE = (
     "No inputs were changed and no calculation was run."
 )
 USER_KIJ_BADGE = "user-supplied kij"
-RESERVOIR_OIL_TITLE = "Reservoir Oil"
-#: That page has its own fluid, so the sidebar mixture is not described there.
+#: The Reservoir Oil page has its own fluid, so the sidebar mixture is not
+#: described there.
 RESERVOIR_OIL_HEADER = "Peng-Robinson EOS - components and kij of the oil chosen below"
 CASE_SAVE_FAILURE = (
     "Case save unavailable because the current inputs could not be serialized "
@@ -381,12 +381,12 @@ def _input_form() -> tuple[ScientificInputs | None, bool]:
     return validated, bool(submitted and validated is not None)
 
 
-def _header(page_title: str) -> None:
+def _header(*, on_reservoir_oil_page: bool) -> None:
     """The title, and what the page below it is calculated from."""
 
     st.caption("OPENPHASE")
     st.title("Hydrocarbon Phase Behavior")
-    if page_title == RESERVOIR_OIL_TITLE:
+    if on_reservoir_oil_page:
         st.caption(RESERVOIR_OIL_HEADER)
         return
     submitted = session().get("submitted_inputs")
@@ -430,6 +430,11 @@ def run_app() -> None:
         return
     if run_flash:
         begin_result_attempt(session(), "flash")
+    reservoir_oil_page = st.Page(
+        PAGES_DIRECTORY / "reservoir_oil.py",
+        title="Reservoir Oil",
+        icon=":material/oil_barrel:",
+    )
     page = st.navigation(
         [
             st.Page(
@@ -453,11 +458,7 @@ def run_app() -> None:
                 title="Engineering Sweeps",
                 icon=":material/ssid_chart:",
             ),
-            st.Page(
-                PAGES_DIRECTORY / "reservoir_oil.py",
-                title=RESERVOIR_OIL_TITLE,
-                icon=":material/oil_barrel:",
-            ),
+            reservoir_oil_page,
             st.Page(
                 PAGES_DIRECTORY / "second_model.py",
                 title="Second Model",
@@ -476,7 +477,8 @@ def run_app() -> None:
         ],
         position="sidebar",
     )
-    _header(page.title)
+    # Compared as an object: without a Streamlit server a page has no title.
+    _header(on_reservoir_oil_page=page is reservoir_oil_page)
     try:
         page.run()
     except Exception:  # noqa: BLE001 - never expose Streamlit's raw exception UI

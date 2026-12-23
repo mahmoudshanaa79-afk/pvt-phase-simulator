@@ -119,7 +119,7 @@ recomputed from the engine by the tests.
 2. **Owner:** approve or decline v1.9.0 (draft PR 72).
 3. **Owner:** refuse H2S mixtures below the freezing point of H2S, as the app
    already does for CO2, or not.
-4. **Owner:** review the Reservoir Oil page (draft PR). More reports would make its
+4. **Owner:** review the Reservoir Oil page. More reports would make its
    comparison stronger: three oils are few.
 5. **Owner:** ask a faculty member to review the evidence.
 
@@ -128,7 +128,7 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
-- **2026-12-23, desktop (reservoir oil; draft PR, not merged):**
+- **2026-12-23, desktop (reservoir oil; PR 90, merge approved by the owner):**
   - New package `pvt_phase_simulator_oil` and page: C7+ split and grouped by the
     method of Pedersen et al. (2024), density correction, bubble point, constant
     composition expansion, differential liberation and separator test. No engine
@@ -141,8 +141,12 @@ work and added in that task's PR. Sessions read only the latest few entries.
   - Found on the way: for a heavy oil the engine's bubble search finds no answer,
     because it takes the phase with the smaller Z as the liquid. Here the liquid can
     have the larger Z. Not changed, and not yet a proposal.
+  - The first push failed CI, rightly: the new header line read the page's title,
+    which Streamlit sets only inside its own server, so a plain start of the app
+    crashed. The page is now compared as an object. The author's name in
+    `pyproject.toml` was also misspelled and is corrected.
 
-- **2026-12-23, desktop (first impression; draft PR, not merged):**
+- **2026-12-23, desktop (first impression; PR 89, merged 23 Dec):**
   - PR 88 (P13) was merged with the owner's yes; `master` CI passed at `b154c3a`.
     The public app needs a reboot to load it.
   - The Phase Envelope page shows its curve first: the extended trace takes 1.6 s
