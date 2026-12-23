@@ -417,10 +417,19 @@ EMPTY_ENVELOPE_NOTE: Final = (
     "between the components' boiling points usually gives an envelope."
 )
 ENVELOPE_TIME_NOTE: Final = (
+    "The curve appears first, while the rest is still running. "
     "The first run of a case takes about one to three minutes, depending on how "
     "busy the server is. With CO2, N2 or H2S it takes several minutes, and about "
     "20 minutes with all eight components. Running the same case again is "
     "answered from the cache at once."
+)
+
+
+#: Shown above the first view of the curve while the slower part still runs.
+ENVELOPE_PREVIEW_NOTE: Final = (
+    "**First view.** This is the extended curve from this run. The standard trace, "
+    "which exports and the report use, is still running; the full results replace "
+    "this view when it finishes."
 )
 
 
@@ -1139,6 +1148,24 @@ def _calculate_extended_envelope(inputs: ScientificInputs) -> ExtendedEnvelope:
     )
 
 
+def _envelope_preview_figure(
+    extension: ExtendedEnvelope, inputs: ScientificInputs, units: UnitPreferences
+) -> go.Figure | None:
+    """The extended curve alone, or ``None`` when neither branch has a point."""
+
+    if not (extension.bubble.points or extension.dew.points):
+        return None
+    figure = add_operating_point(
+        add_extended_branches(go.Figure(), extension),
+        inputs.temperature_k,
+        inputs.pressure_pa,
+    )
+    figure.update_layout(title="Phase Envelope — first view", hovermode="closest")
+    return _presentation_figure(
+        figure, units, x_quantity="temperature", y_quantity="pressure"
+    )
+
+
 def render_phase_envelope(inputs: ScientificInputs | None) -> None:
     st.header("Phase envelope")
     render_learn_panel("phase_envelope")
@@ -1159,30 +1186,48 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
         begin_result_attempt(session(), "envelope")
         begin_result_attempt(session(), "envelope_extension")
         begin_result_attempt(session(), "saturation")
-        with st.status("Tracing bubble and dew branches…", expanded=True) as status:
-            status.write(
-                "Cold-starting below the operating point, then continuing both "
-                "branches through its temperature."
-            )
+        preview = st.empty()  # above the status box, so the curve is on screen
+        status = st.status("Tracing bubble and dew branches…", expanded=True)
+        with status:
             status.write(ENVELOPE_TIME_NOTE)
             status.caption("An unchanged submitted case reuses the bounded UI cache.")
+            # The extension takes seconds and the standard trace much longer, so
+            # the extension runs first and its curve is shown while the rest runs.
+            status.write("Following both branches through their turning points…")
+            extension_result: ExtendedEnvelope | None = None
+            extension_failure: str | None = None
+            try:
+                extension_result = _calculate_extended_envelope(action_inputs)
+            except Exception as error:  # noqa: BLE001 - the envelope stays valid
+                LOGGER.exception("Unexpected failure extending the phase envelope")
+                extension_failure = failure_with_engine_reason(
+                    EXTENSION_ACTION_FAILURE, error
+                )
+            if extension_result is not None:
+                first_view = _envelope_preview_figure(
+                    extension_result, action_inputs, units
+                )
+                if first_view is not None:
+                    with preview.container():
+                        st.caption(ENVELOPE_PREVIEW_NOTE)
+                        _wide_chart(first_view, key="phase_envelope_preview_chart")
+            status.write(
+                "Running the standard trace: cold-starting below the operating "
+                "point, then continuing both branches through its temperature."
+            )
             try:
                 result = _calculate_envelope(action_inputs)
                 store_result(session(), "envelope", result, action_inputs)
-                status.write("Extending both branches through their turning points…")
-                try:
+                if extension_failure is None:
                     store_result(
                         session(),
                         "envelope_extension",
-                        _calculate_extended_envelope(action_inputs),
+                        extension_result,
                         action_inputs,
                     )
-                except Exception as error:  # noqa: BLE001 - the envelope stays valid
-                    LOGGER.exception("Unexpected failure extending the phase envelope")
+                else:
                     store_result_action_failure(
-                        session(),
-                        "envelope_extension",
-                        failure_with_engine_reason(EXTENSION_ACTION_FAILURE, error),
+                        session(), "envelope_extension", extension_failure
                     )
                 status.write("Solving bubble and dew pressure at the operating point…")
                 try:
@@ -1208,6 +1253,7 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
                     failure_with_engine_reason(ENVELOPE_ACTION_FAILURE, error),
                 )
                 status.update(label="Envelope trace failed", state="error")
+        preview.empty()
     _action_requirement(action_inputs)
     raw = get_result(session(), "envelope")
     if raw is None:

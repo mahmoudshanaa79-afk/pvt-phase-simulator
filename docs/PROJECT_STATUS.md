@@ -1,8 +1,7 @@
 # Project status
 
-Last updated: 15 November 2026. v1.8.0 is approved and merged at `5ed8aeb`;
-the desktop tags it there (no `v1.8.0` tag existed at the end of the web
-session). v1.9.0 is prepared as a draft release PR, awaiting the owner.
+Last updated: 23 December 2026. v1.8.0 is released, at `5ed8aeb`.
+v1.9.0 is prepared as a draft release PR, awaiting the owner.
 v1.7.0 is at `923d492`. For a short overview see [STATE_OF_OPENPHASE.md](STATE_OF_OPENPHASE.md);
 for how to work on the project see [MAINTAINER_GUIDE.md](MAINTAINER_GUIDE.md).
 
@@ -83,6 +82,7 @@ recomputed from the engine by the tests.
 | P8: check past a failed walk step | Done, owner-approved (1 Nov 2026). CH4+C2 dew 008, 009, 013 and 017 have an upper root the solver missed and are now ambiguous; CH4+C2 dew 12 states at 5.34 % → 8 states at 2.07 %. Lab 2 updated. |
 | P12: near-critical false "stable" verdicts | Owner decision of 15 Nov 2026: (b) implemented, (a) not approved. A stable verdict that rests only on trivial trials now carries `STABILITY_TRIVIAL_TRIALS_ONLY` in a new field; the verdict and every pre-existing result field are byte-identical. The Overview shows a short note. |
 | P9: skip repeated validation of the same inputs | Owner-approved (8 Nov 2026) on the condition that every result stays byte-identical; see PR #43 and `tools/engine_fingerprint.py`. |
+| P13: restart a failed flash from the stability result | Done, owner-approved (22 Dec 2026), PR 88. 126 of the 147 flashes that failed for want of a two-phase root in 4000 random states now give a split; results that converged before are byte-identical. |
 | Parallel CI | Accepted default: the full suite runs with pytest-xdist (`-n auto --dist loadfile`); every test still runs once. |
 | Supported input range | Accepted default: 50–1000 K and 1 Pa–1 GPa, checked by the form, sweeps and case files (`adapters.py`). |
 
@@ -90,9 +90,7 @@ recomputed from the engine by the tests.
 
 | Item | Where | Effect |
 |---|---|---|
-| Butanes: merge | Draft PR 47, `docs/EXPERIMENTAL_VALIDATION.md` section E | Isobutane and n-butane are admitted on the branch for validation only, with Table 5 values. The owner reviews the accuracy before the merge. |
 | P10 (b): turn off the app envelope's global fallback | `docs/ENGINE_CHANGE_PROPOSALS.md`, `docs/investigations/p10_survey.md` | Survey of 16 cases (15 Nov): identical envelope points and termination reasons on all 32 branches; the fallback never rescued a step; 20.7 % less envelope time. Recommended: approve as a one-line app setting change. |
-| P13: merge the flash restart | Draft pull request of 22 Dec 2026, `docs/ENGINE_CHANGE_PROPOSALS.md` | Built with the owner's approval. 126 of the 147 flashes that failed for want of a two-phase root in 4000 random states now give a split; results that converged before are byte-identical. |
 | P14: check component names once per evaluation | `docs/ENGINE_CHANGE_PROPOSALS.md` | Gas cases 3 to 5 times faster in a prototype, with identical results. |
 | Release v1.9.0 | Draft release PR 72 (its release notes are in that PR) | P12 (b) note, P10 survey, second-source attempt, adapters mutation testing; not tagged |
 | Faculty review | review brief (private artifact) | Six scientific questions for a reviewer |
@@ -103,39 +101,42 @@ recomputed from the engine by the tests.
 - Volume translation in the solvers or in exports. The optional Péneloux table
   on Overview is display-only and fitted to pure saturated liquids, so liquid
   densities of mixtures are still not quantitative.
-- Components beyond C1–C4 (CO2 and N2 not started), and a kij input for the
-  butane pairs.
-- Fitted kij as a default: kij is optional and user-supplied, never applied
-  silently.
-- More than one experimental source.
+- Hydrocarbons heavier than n-butane, and a kij input for the butane pairs.
+- A non-zero kij between hydrocarbons by default: there it is optional and
+  user-supplied. Gas pairs (CO2, N2, H2S) use a fitted or a predicted kij, and the
+  app says so beside every result.
+- A second source inside the protected validation record. Other sources are
+  compared in studies outside it.
 
 ## Suggested next steps, in order
 
-1. **Desktop:** tag and publish v1.8.0 at `5ed8aeb`, PR 66's merge commit
-   (master CI passed there), as in `docs/MAINTAINER_GUIDE.md`.
-2. **Owner:** approve or decline v1.9.0 (draft PR 72). After approval: merge
-   it once CI is green, then the desktop tags v1.9.0 at its merge commit.
-3. **Owner:** decide P10 (b), using `docs/investigations/p10_survey.md`. The
-   survey supports it; adopting it is a one-line app setting change plus a
-   test.
-4. **Owner:** review the butane accuracy and approve or decline merging PR 47
-   (validation only), then the follow-up PR with the butane study and the
-   per-system accuracy table. Last, the draft with the butanes in the app (plan
-   step 5 (a)). An optional kij for the butane pairs is worth deciding on then.
-5. **Desktop:** follow the "Next attempt" checklist in
-   `docs/SECOND_SOURCE_PLAN.md` (ThermoML search API, the archive page, the
-   2026 Int. J. Thermophys. paper's supplementary data), then run
-   `tools/compare_thermoml_vle.py` and `tools/compare_liquid_density.py`. This
-   would be the first test of the record against a second laboratory.
-6. Follow `docs/CO2_N2_ADMISSION_PLAN.md` once its measured VLE datasets are
-   verified.
+1. **Owner:** decide P14 and P10 (b). Both make the slow part of the phase
+   envelope faster; both have been measured without a changed envelope point.
+2. **Owner:** approve or decline v1.9.0 (draft PR 72).
+3. **Owner:** refuse H2S mixtures below the freezing point of H2S, as the app
+   already does for CO2, or not.
+4. **Real reservoir oil:** C7+ characterisation, mixture liquid density, and two
+   standard laboratory tests, compared with a published laboratory report. Any
+   engine change needs the owner's approval first.
+5. **Owner:** ask a faculty member to review the evidence.
 
 ## Session log
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
-- **2026-12-22, desktop (P13, flash restart; draft PR, not merged):**
+- **2026-12-23, desktop (first impression; draft PR, not merged):**
+  - PR 88 (P13) was merged with the owner's yes; `master` CI passed at `b154c3a`.
+    The public app needs a reboot to load it.
+  - The Phase Envelope page shows its curve first: the extended trace takes 1.6 s
+    and the standard trace 28 s for the default case on one desktop, so the
+    extended trace now runs first. In a real browser the curve was on screen after
+    4 s and everything after 32 s. No engine file, result or export changed.
+  - README: pictures, a short summary, and two outdated limits corrected (other
+    laboratories have been compared; propane + butanes have been compared).
+  - Still for the owner: P14 and P10 (b), which would make the slow part faster.
+
+- **2026-12-22, desktop (P13, flash restart; PR 88, merged 22 Dec):**
   - PRs 84 to 87 were merged with the owner's yes and checked on the public app.
   - Engine change, approved by the owner as a draft: a flash that stops with
     `FLASH_NO_RR_ROOT` starts again from the stability result. 126 of the 147

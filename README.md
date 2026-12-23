@@ -7,6 +7,24 @@ the phase behaviour of light-hydrocarbon mixtures. It is an educational and
 portfolio project: every result states its status and the engine's own reason,
 and every number shown to students is recomputed from the engine by a test.
 
+![A phase envelope drawn by OpenPhase: bubble curve, dew curve and the operating point](docs/images/phase_envelope.png)
+
+*The phase envelope of 50 % methane + 50 % propane. The cross is the submitted
+state, 300 K and 5 MPa: inside the envelope, so gas and liquid coexist.*
+
+**In short**
+
+- Give it a mixture, a temperature and a pressure. It says whether you get gas,
+  liquid or both, and how much of each.
+- Eight components: methane to n-butane, CO2, N2 and H2S.
+- Compared with 1521 measured bubble pressures of gas mixtures from 28 published
+  papers: 4.6 % average error, with each paper left out of the fit when it is
+  tested.
+- About one measured state in ten has no converged answer. The app then shows the
+  solver's own reason instead of a guess.
+
+![The Overview page of the app after a flash calculation](docs/images/overview.png)
+
 - **Public app:** <https://pvt-phase-simulator-wpykmumyxwefbv3prht7gv.streamlit.app/>
   (Streamlit Community Cloud, served from `master`; it can take a minute to
   wake up).
@@ -110,14 +128,18 @@ dew pressures, and the engine reports *inconclusive* instead of picking one
 
 ## Known limits
 
-- **One experimental source.** Every validation state comes from May et al.
-  (2015).
+- **One source in the protected validation record.** Its states all come from
+  May et al. (2015). Other laboratories are compared in separate studies: the
+  gas pairs below, and
+  [three more hydrocarbon data sets](docs/investigations/independent_vle_check.md)
+  (methane + ethane down to 126 K, 3.09 %; propane + n-butane, 0.76 %; propane +
+  isobutane, 0.40 %; average bubble-pressure errors at kij = 0).
 - **Dew pressures** are often not unique in PR near the maximum vapour
   composition. The app then reports none, by design.
 - **Eight components.** Methane, ethane and propane; optionally isobutane and
   n-butane (sidebar, *More components: butanes*) and CO2, N2 and H2S (*More
-  components: CO2, N2, H2S*). Butane bubble pressures are less accurate, and
-  mixtures of a butane with ethane or propane have not been compared with data.
+  components: CO2, N2, H2S*). Bubble pressures of methane + butane are less
+  accurate, and mixtures of a butane with ethane have not been compared with data.
 - **CO2, N2 and H2S pairs use a fitted or a predicted kij.** Eight of the 18
   pairs use a kij fitted to published measurements, because it was better on data
   left out of the fit; the others use the predicted PPR78 kij, which changes with
@@ -131,7 +153,8 @@ dew pressures, and the engine reports *inconclusive* instead of picking one
 - **Near a critical point**, the stability test can wrongly call a state
   stable. Treat near-critical classifications with caution.
 - **The first phase envelope of a case is slow** (the page states the expected
-  time). Running the same case again is answered from a cache.
+  time). The curve itself is shown first, while the rest is still running.
+  Running the same case again is answered from a cache.
 - The extended envelope can stop early. When it does, it shows the engine's
   reason and the envelope is not called closed.
 

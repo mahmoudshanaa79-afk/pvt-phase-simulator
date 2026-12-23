@@ -7,6 +7,14 @@ made only with the owner's approval and are named below.
 
 ## Unreleased (on `master`, after v1.8.0)
 
+**App and documentation (23 December 2026)**
+- **The phase envelope shows its curve first.** The fast extended trace now runs
+  before the slow standard trace, and its curve is shown while the rest is still
+  running. The calculations and every stored result and export are unchanged.
+- The README has pictures and a short summary. It and the faculty summary no longer
+  say that only one laboratory's data was used, or that propane + butane mixtures
+  were never compared with data.
+
 **Engine (P13, owner-approved 22 December 2026)**
 - **A flash that finds no two-phase root starts again from the stability
   result.** The restart runs only after that failure. Its split must pass every

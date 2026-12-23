@@ -374,7 +374,7 @@ Then check, in this order (about five minutes):
 - Choose the example **Default two-phase-oriented case** and press **RUN
   FLASH**: Overview shows "Two phase" and "Solver status: Converged".
 - **Phase Envelope → RUN PHASE ENVELOPE** finishes (the first run takes about
-  one to three minutes, longer with CO2, N2 or H2S) and lists the bubble and dew pressure at the operating temperature.
+  one to three minutes, longer with CO2, N2 or H2S; the curve appears first) and lists the bubble and dew pressure at the operating temperature.
   Pressing it again answers at once.
 - **Second Model → COMPARE BOTH MODELS** shows two bubble and two dew pressures.
 - **Validation → GENERATE VALIDATION FIGURES** shows the figures.
@@ -409,9 +409,11 @@ if it recurs with diagnostic log evidence.
 
 The standard envelope steps in temperature, so it stops where a branch turns in
 pressure (the bubble side of the cricondenbar) or in temperature (the dew side of
-the cricondentherm). After the standard trace, the Phase Envelope page also calls
-the engine's existing opt-in pseudo-arclength continuation and overlays the result
-as dotted curves, with the engine's turning-point flags marked.
+the cricondentherm). The Phase Envelope page also calls the engine's existing
+opt-in pseudo-arclength continuation and overlays the result as dotted curves,
+with the engine's turning-point flags marked. It is much faster than the standard
+trace, so it runs first: its curve is shown as a "first view" while the standard
+trace is still running, and the full results then replace it.
 
 This is application-layer selection among existing engine methods; no numerical
 method was added and no engine result is altered. The overlay is bounded (one

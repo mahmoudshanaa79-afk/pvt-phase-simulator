@@ -66,9 +66,13 @@ alter results.
 
 ## Limitations
 
-- **One experimental source.** Every measured state comes from May et al.
-  (2015), one laboratory. A fitted kij of +0.0021 for methane + propane is
-  calibration on that source, not validation.
+- **One source in the protected validation record.** Its states all come from
+  May et al. (2015), one laboratory. Other laboratories are compared in separate
+  studies: the gas pairs below, and [three more hydrocarbon data
+  sets](investigations/independent_vle_check.md) (average bubble-pressure errors
+  at kij = 0: methane + ethane down to 126 K, 3.09 %; propane + n-butane, 0.76
+  %; propane + isobutane, 0.40 %). A fitted kij of +0.0021 for methane + propane
+  is calibration on that source, not validation.
 - **No predictive kij helps everywhere.** The published PPR78 kij roughly halves
   the butane bubble-pressure error but makes ethane and propane worse
   ([PPR78 study](investigations/ppr78_study.md)), so kij = 0 stays the default.
@@ -80,7 +84,7 @@ alter results.
   (methane), but makes the worst near-critical error worse, and no measured
   mixture density has been compared.
 - **Eight components.** Methane to n-butane, CO2, N2 and H2S. Mixtures of a
-  butane with ethane or propane have not been compared with data. The gas pairs
+  butane with ethane have not been compared with data. The gas pairs
   were scored on 1521 measured bubble pressures of binaries and 234 of
   three-component mixtures
   ([fitted kij study](investigations/fitted_kij_study.md)). CO2 mixtures are refused below
@@ -98,6 +102,5 @@ alter results.
 |---|---|
 | Offer a kij for the methane + butane pairs in the app | **Consider it, as an optional input like the others.** The [butane study](investigations/butane_study.md) lowers the average bubble error with it, but on the data it was fitted to. |
 | P10: faster envelope options that change result objects | **Approve option (b) only after a wider survey** shows no lost envelope points. Reject (a): it loses a branch and the hidden-root safety net. |
-| A second experimental source | **Fetch NIST ThermoML data from the desktop** (the web sessions' proxy blocks trc.nist.gov) and run the ready tools in `docs/SECOND_SOURCE_PLAN.md`. It is the most useful next piece of evidence. |
 | Volume translation default | **Keep it off** until measured mixture liquid densities are compared. |
 | Faculty review of the dew interpretation and the evidence | **Ask for it.** It is the main scientific claim a reviewer should check. |
