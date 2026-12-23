@@ -42,7 +42,10 @@ package:
 - `src/pvt_phase_simulator_ui/app.py` owns navigation and submitted inputs.
 - `src/pvt_phase_simulator_ui/case_files.py` owns the versioned, deterministic
   JSON case-file boundary and restores validated inputs only.
-- `src/pvt_phase_simulator_ui/pages/` contains the seven page scripts.
+- `src/pvt_phase_simulator_ui/pages/` contains the eight page scripts.
+- `src/pvt_phase_simulator_ui/reservoir_oil_view.py` is the Reservoir Oil page. It
+  has its own inputs, calls only `src/pvt_phase_simulator_oil/` (a package
+  separate from the engine) and feeds no other page, report or export.
 - `src/pvt_phase_simulator_ui/reference_model.py` calculates bubble and dew
   pressures with GERG-2008-type equations from CoolProp, and `reference_view.py`
   shows them beside the engine's on the Second Model page. They feed no other
@@ -376,6 +379,8 @@ Then check, in this order (about five minutes):
 - **Phase Envelope → RUN PHASE ENVELOPE** finishes (the first run takes about
   one to three minutes, longer with CO2, N2 or H2S; the curve appears first) and lists the bubble and dew pressure at the operating temperature.
   Pressing it again answers at once.
+- **Reservoir Oil → RUN LAB TESTS** shows a bubble point of 18.17 MPa, four charts
+  with measured circles and a separator table.
 - **Second Model → COMPARE BOTH MODELS** shows two bubble and two dew pressures.
 - **Validation → GENERATE VALIDATION FIGURES** shows the figures.
 - On a phone, the sidebar starts closed and the page does not scroll sideways.

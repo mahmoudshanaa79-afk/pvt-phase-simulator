@@ -4,7 +4,7 @@ version = "1.8.0"
 description = "OpenPhase: an open phase-behavior simulator built on the Peng-Robinson equation of state."
 readme = "README.md"
 authors = [
-    { name = "Magmoud Shanaa", email = "mahmoudshanaa79@gmail.com" }
+    { name = "Mahmoud Shanaa", email = "mahmoudshanaa79@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
@@ -26,7 +26,7 @@ requires = ["uv_build>=0.11.33,<0.12.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["pvt_phase_simulator", "pvt_phase_simulator_ui"]
+module-name = ["pvt_phase_simulator", "pvt_phase_simulator_oil", "pvt_phase_simulator_ui"]
 
 [dependency-groups]
 dev = [

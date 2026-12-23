@@ -16,6 +16,7 @@ run it.
 - [Validation framework](VALIDATION_FRAMEWORK.md)
 - [Pure-component saturation check](PURE_COMPONENT_SATURATION.md)
 - [Optional volume translation (Péneloux, P11)](VOLUME_TRANSLATION.md)
+- [Reservoir oil: C7+, densities and laboratory tests](RESERVOIR_OIL.md)
 - [Next components: butanes proposal](NEW_COMPONENTS_PROPOSAL.md) and
   [butanes admission plan](BUTANES_ADMISSION_PLAN.md)
 - [CO2 and N2 admission plan (documentation only)](CO2_N2_ADMISSION_PLAN.md)
@@ -43,6 +44,7 @@ run it.
 - [Fitted kij for gas pairs](investigations/fitted_kij_study.md)
 - [Restarting a failed flash (P13)](investigations/flash_restart_study.md)
 - [Peng–Robinson and GERG-2008 against the same data](investigations/reference_model_study.md)
+- [Reservoir oil against three laboratory reports](investigations/reservoir_oil_study.md)
 - [Usability review](investigations/usability_review.md)
 - [Health check, November 2026](investigations/health_check_2026_11.md)
 - The CSV and JSON files next to them are the data each study reads.
