@@ -50,7 +50,8 @@ the answer to the new inputs.
 ## 4. Other pages
 
 - **Phase Envelope.** Press **RUN PHASE ENVELOPE**. The first run of a case is
-  the slowest, and the page states how long to expect. The plot shows the
+  the slowest, and the page states how long to expect. The curve appears first,
+  while the rest is still running. The plot shows the
   bubble and dew curves, the extended trace towards the critical region and
   your operating point. A branch that stops early says why. The envelope is
   called closed only when both extended branches reach the engine's
