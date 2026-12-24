@@ -1,11 +1,12 @@
 # Changelog
 
 Newest first. Each version links to its full notes: the GitHub release for
-v1.0–v1.5, and `docs/release_notes/` from v1.6 on. Every version keeps the same
-Peng–Robinson model (classical mixing, kij = 0 by default); engine changes are
-made only with the owner's approval and are named below.
+v1.0–v1.5, and `docs/release_notes/` from v1.6 on. Every version uses the
+Peng–Robinson equation with classical mixing. kij = 0 is the default between
+hydrocarbons; from 1.9.0, pairs with CO2, N2 or H2S use a fitted or predicted kij.
+Engine changes are made only with the owner's approval and are named below.
 
-## 1.9.0 (prepared 15 November 2026; awaiting the owner's approval, not tagged)
+## 1.9.0 (December 2026)
 
 Full notes: [`docs/release_notes/v1.9.0.md`](docs/release_notes/v1.9.0.md).
 
@@ -29,6 +30,34 @@ Full notes: [`docs/release_notes/v1.9.0.md`](docs/release_notes/v1.9.0.md).
 - The README has pictures and a short summary. It and the faculty summary no longer
   say that only one laboratory's data was used, or that propane + butane mixtures
   were never compared with data.
+
+**New components (21 and 22 December 2026, owner-approved)**
+- **CO2, N2 and H2S** in the engine and, as optional inputs, in the app. Eight of the
+  18 gas pairs use a kij fitted to published measurements
+  (`eos/fitted_kij.py`); the others use the predicted PPR78 kij
+  (`eos/predictive_kij.py`). On 1521 measured bubble pressures, each paper left out
+  of the fit when it is tested, the average error is 4.6 %
+  ([study](docs/investigations/fitted_kij_study.md)). Mixtures with CO2 are refused
+  below 216.6 K, where solid CO2 can form.
+- **Isobutane and n-butane** in the validation record and, as optional inputs, in the
+  app. Their bubble pressures with methane are less accurate: 3.42 % and 3.55 % at
+  kij = 0.
+- **kij can follow temperature** in every solver. A fixed kij gives the same results
+  as before, byte for byte.
+- Cases with a butane or a gas are saved as case schema 1.2.0 or 1.3.0. Older case
+  files still load.
+
+**Second model (22 December 2026)**
+- **A new page, Second Model**, shows bubble and dew pressures from Peng–Robinson and
+  from GERG-2008 (CoolProp 6.6.0) side by side. Neither is always closer to the
+  measurements ([comparison](docs/investigations/reference_model_study.md)).
+
+**Critical point and bug fixes (21 and 22 December 2026)**
+- **RUN CRITICAL SOLVER starts from the phase envelope.** In a check of 52 mixtures
+  this start found 45 critical points; the Kay's-rule start found 7.
+- Fixed in the app: CO2 mixtures were refused because a search started too cold; an
+  envelope with no points showed an application error; an old envelope still marked
+  the new operating point; long chart titles were cut off.
 
 **Engine (P13, owner-approved 22 December 2026)**
 - **A flash that finds no two-phase root starts again from the stability
@@ -57,9 +86,13 @@ Full notes: [`docs/release_notes/v1.9.0.md`](docs/release_notes/v1.9.0.md).
   and without the global fallback on 16 cases gives identical points and
   termination reasons on all 32 branches; the fallback never rescued a step;
   20.7 % less time without it. Waiting for the owner's decision.
-- **Second-source plan:** the desktop's ThermoML attempt is recorded (search
-  service unavailable, no record for four candidate DOIs, the tool reproduces
-  the record on the real May (2015) file). Still no second source.
+- **Independent program:** wherever CoolProp's own Peng–Robinson solver and the
+  engine both give an answer on the 364 shared cases, the two agree to within one
+  part in a million ([check](docs/investigations/coolprop_verification.md)).
+- **Other laboratories:** three more hydrocarbon data sets
+  ([check](docs/investigations/independent_vle_check.md)), a second set for methane +
+  isobutane ([check](docs/investigations/kandil_2010_check.md)), and measured critical
+  points and a dew curve ([check](docs/investigations/phase_boundary_check.md)).
 - **Mutation testing of `adapters.py`** covers all 884 mutants: 75.9 % →
   95.0 % killed, excluding annotation-only mutants. New tests cover the
   envelope-location, error and kij helpers
