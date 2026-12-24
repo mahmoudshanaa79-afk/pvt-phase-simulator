@@ -17,13 +17,14 @@ from pvt_phase_simulator.eos.phase_envelope import (
 )
 from pvt_phase_simulator.eos.saturation_pressure import SaturationPressureResult
 from pvt_phase_simulator_ui.adapters import (
-    COMPONENT_NAMES,
+    ALL_COMPONENT_NAMES,
     KIJ_PAIR_LABELS,
     ScientificInputs,
     adapt_critical_result,
     adapt_flash_result,
     binary_interaction_assumption,
     effective_kij,
+    mixture_component_indices,
     pairs_present,
 )
 from pvt_phase_simulator_ui.solver_codes import explain_codes
@@ -311,16 +312,11 @@ def build_export_document(
 
     components = [
         {
-            "name": name,
-            "overall_mole_fraction": mole_fraction,
-            "composition_mol_percent": mol_percent,
+            "name": ALL_COMPONENT_NAMES[index],
+            "overall_mole_fraction": inputs.mole_fractions[index],
+            "composition_mol_percent": inputs.composition_mol_percent[index],
         }
-        for name, mole_fraction, mol_percent in zip(
-            COMPONENT_NAMES,
-            inputs.mole_fractions,
-            inputs.composition_mol_percent,
-            strict=True,
-        )
+        for index in inputs.component_indices
     ]
     return {
         "schema": {
@@ -337,7 +333,7 @@ def build_export_document(
             },
             "binary_interaction_assumption": inputs.binary_interaction_assumption,
             **_kij_parameters(inputs.mole_fractions, inputs.kij),
-            "verified_component_scope": list(COMPONENT_NAMES),
+            "verified_component_scope": list(inputs.component_names),
             "export_timestamp": {
                 "status": "omitted",
                 "reason": "Omitted to keep exports reproducible.",
@@ -516,11 +512,14 @@ def build_sweep_export_document(
     selected_units = units or UnitPreferences(
         temperature=request.temperature_unit, pressure=request.pressure_unit
     )
+    indices = mixture_component_indices(fractions)
+    names = tuple(ALL_COMPONENT_NAMES[index] for index in indices)
     components = [
-        {"name": name, "composition_mol_percent": mol_percent}
-        for name, mol_percent in zip(
-            COMPONENT_NAMES, request.composition_mol_percent, strict=True
-        )
+        {
+            "name": ALL_COMPONENT_NAMES[index],
+            "composition_mol_percent": request.composition_mol_percent[index],
+        }
+        for index in indices
     ]
     return {
         "schema": {
@@ -539,7 +538,7 @@ def build_sweep_export_document(
                 fractions, request.kij
             ),
             **_kij_parameters(fractions, request.kij),
-            "verified_component_scope": list(COMPONENT_NAMES),
+            "verified_component_scope": list(names),
             "export_timestamp": {
                 "status": "omitted",
                 "reason": "Omitted to keep exports reproducible.",

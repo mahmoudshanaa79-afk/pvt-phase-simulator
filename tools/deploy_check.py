@@ -27,6 +27,8 @@ PAGE_FILES = (
     "phase_envelope.py",
     "critical_point.py",
     "engineering_sweeps.py",
+    "reservoir_oil.py",
+    "second_model.py",
     "validation.py",
     "diagnostics.py",
 )

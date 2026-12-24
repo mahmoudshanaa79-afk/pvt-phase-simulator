@@ -14,6 +14,7 @@ from importlib.metadata import PackageNotFoundError, version
 from typing import Final
 
 from pvt_phase_simulator.eos.phase_envelope import EnvelopeTerminationReason
+from pvt_phase_simulator_ui.adapters import BUTANE_NOTE, BUTANES, GAS_NOTE, GASES
 from pvt_phase_simulator_ui.model_scope import ModelScope, RecordedSource
 
 REPORT_FORMAT_VERSION: Final = "1.0.0"
@@ -163,6 +164,19 @@ def _component_names(document: Mapping[str, object]) -> tuple[str, ...]:
         for index, component in enumerate(_sequence(case.get("components")), start=1)
     )
     return names or ("Component unavailable",)
+
+
+def _present_names(document: Mapping[str, object]) -> set[str]:
+    """Components with a positive amount (a gas case lists zero butanes)."""
+
+    case = _mapping(document.get("case"))
+    present: set[str] = set()
+    for component in _sequence(case.get("components")):
+        item = _mapping(component)
+        amount = item.get("composition_mol_percent")
+        if isinstance(amount, int | float) and amount > 0.0:
+            present.add(str(item.get("name")))
+    return present
 
 
 def _case_section(document: Mapping[str, object]) -> str:
@@ -764,7 +778,12 @@ def _doi(source: RecordedSource) -> str:
     return f'<a href="https://doi.org/{doi}">DOI {doi}</a>'
 
 
-def _scope_section(scope: ModelScope, assumption: str = "kij = 0") -> str:
+def _scope_section(
+    scope: ModelScope,
+    assumption: str = "kij = 0",
+    butanes: bool = False,
+    gases: bool = False,
+) -> str:
     property_sources = "".join(
         "<li>"
         f"<strong>{escape(source.name)}</strong>: {escape(source.citation)} "
@@ -808,9 +827,14 @@ def _scope_section(scope: ModelScope, assumption: str = "kij = 0") -> str:
             "<li>All omitted off-diagonal binary interactions use kij = 0; no "
             "fitted interaction parameters are used.</li>"
             if assumption == "kij = 0"
-            else f"<li>This case uses a {escape(assumption)}. A non-zero kij is a "
-            "fitted, non-predictive choice; kij = 0 is the validated default and "
-            "the validation reference. Pairs not listed use kij = 0.</li>"
+            else f"<li>This case uses a {escape(assumption)}. A user-supplied kij "
+            "is a fitted, non-predictive choice; kij = 0 is the validated default "
+            "and the validation reference. Pairs not listed use kij = 0.</li>"
+            if assumption.startswith("user-supplied")
+            else "<li>Hydrocarbon pairs use kij = 0. Pairs with CO2, N2 or H2S use a "
+            "kij fitted to published measurements of that pair where it was more "
+            "accurate on data left out of the fit, and the predicted PPR78 kij(T) "
+            "otherwise; no interaction parameter is fitted to this case.</li>"
         )
         + "<li>Engine result units are kelvin (K) and pascal (Pa). Presentation "
         "conversions do not alter the stored scientific result.</li>"
@@ -823,7 +847,9 @@ def _scope_section(scope: ModelScope, assumption: str = "kij = 0") -> str:
         "<ul>"
         "<li>Validation evidence covers only the recorded systems and state range; "
         "it does not establish accuracy for other mixtures or conditions.</li>"
-        "<li>Envelope continuation is bounded and may return unavailable branches "
+        + (f"<li>{escape(BUTANE_NOTE)}</li>" if butanes else "")
+        + (f"<li>{escape(GAS_NOTE)}</li>" if gases else "")
+        + "<li>Envelope continuation is bounded and may return unavailable branches "
         "or structured terminations.</li>"
         "<li>Only CriticalPointStatus.CONVERGED is a certified critical point. "
         "Turning points and a zero lambda_min alone are not labelled critical "
@@ -913,7 +939,10 @@ def export_engineering_report_html(
             _critical_section(document),
             _sweep_section(sweep_document),
             _scope_section(
-                scope, str(metadata.get("binary_interaction_assumption", "kij = 0"))
+                scope,
+                str(metadata.get("binary_interaction_assumption", "kij = 0")),
+                any(item.name in _present_names(document) for item in BUTANES),
+                any(item.name in _present_names(document) for item in GASES),
             ),
         )
     )

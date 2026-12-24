@@ -11,6 +11,9 @@ import streamlit as st
 
 from pvt_phase_simulator.eos.flash import calculate_two_phase_flash
 from pvt_phase_simulator_ui.adapters import (
+    BUTANE_NOTE,
+    COMPONENT_NAMES,
+    GAS_NOTE,
     KIJ_HELP,
     KIJ_KEYS,
     KIJ_MAXIMUM,
@@ -80,6 +83,9 @@ CASE_LOAD_FAILURE = (
     "No inputs were changed and no calculation was run."
 )
 USER_KIJ_BADGE = "user-supplied kij"
+#: The Reservoir Oil page has its own fluid, so the sidebar mixture is not
+#: described there.
+RESERVOIR_OIL_HEADER = "Peng-Robinson EOS - components and kij of the oil chosen below"
 CASE_SAVE_FAILURE = (
     "Case save unavailable because the current inputs could not be serialized "
     "safely. Review the inputs and try again."
@@ -194,6 +200,39 @@ def _kij_inputs(values: tuple[float, ...]) -> tuple[float, float, float]:
     return (entered[0], entered[1], entered[2])
 
 
+def _butane_inputs() -> tuple[float, float]:
+    """The optional butane amounts, with what is known about their accuracy."""
+
+    with st.expander("More components: butanes", expanded=False):
+        isobutane = st.number_input(
+            "Isobutane (mol %)", format="%.15g", key="isobutane_pct"
+        )
+        n_butane = st.number_input(
+            "n-Butane (mol %)", format="%.15g", key="n_butane_pct"
+        )
+        st.caption(BUTANE_NOTE)
+    return isobutane, n_butane
+
+
+def _gas_inputs() -> tuple[float, float, float]:
+    """The optional gas amounts, with what is known about their accuracy."""
+
+    with st.expander("More components: CO2, N2, H2S", expanded=False):
+        carbon_dioxide = st.number_input(
+            "Carbon dioxide, CO2 (mol %)", format="%.15g", key="carbon_dioxide_pct"
+        )
+        nitrogen = st.number_input(
+            "Nitrogen, N2 (mol %)", format="%.15g", key="nitrogen_pct"
+        )
+        hydrogen_sulfide = st.number_input(
+            "Hydrogen sulfide, H2S (mol %)",
+            format="%.15g",
+            key="hydrogen_sulfide_pct",
+        )
+        st.caption(GAS_NOTE)
+    return carbon_dioxide, nitrogen, hydrogen_sulfide
+
+
 def _input_form() -> tuple[ScientificInputs | None, bool]:
     with st.sidebar:
         # Capture any field edits from the prior browser event before building
@@ -265,7 +304,7 @@ def _input_form() -> tuple[ScientificInputs | None, bool]:
                 key="pressure_value",
             )
             if selected_example is None:
-                values = (methane, ethane, propane)
+                values: tuple[float, ...] = (methane, ethane, propane)
             else:
                 values = (
                     selected_example.methane_pct,
@@ -275,6 +314,20 @@ def _input_form() -> tuple[ScientificInputs | None, bool]:
                 temperature = float(session()["temperature_value"])
                 pressure = float(session()["pressure_value"])
             kij = _kij_inputs(values)
+            butanes = _butane_inputs()
+            if selected_example is not None:
+                butanes = (
+                    selected_example.isobutane_pct,
+                    selected_example.n_butane_pct,
+                )
+            gases = _gas_inputs()
+            if selected_example is not None:
+                gases = (
+                    selected_example.carbon_dioxide_pct,
+                    selected_example.nitrogen_pct,
+                    selected_example.hydrogen_sulfide_pct,
+                )
+            values += butanes + gases
             try:
                 # Validate the displayed fields, but construct scientific identity
                 # from the authoritative SI state maintained by the unit callback.
@@ -328,18 +381,33 @@ def _input_form() -> tuple[ScientificInputs | None, bool]:
     return validated, bool(submitted and validated is not None)
 
 
-def _header() -> None:
+def _header(*, on_reservoir_oil_page: bool) -> None:
+    """The title, and what the page below it is calculated from."""
+
     st.caption("OPENPHASE")
     st.title("Hydrocarbon Phase Behavior")
+    if on_reservoir_oil_page:
+        st.caption(RESERVOIR_OIL_HEADER)
+        return
     submitted = session().get("submitted_inputs")
-    if isinstance(submitted, ScientificInputs) and submitted.uses_kij:
-        st.badge(USER_KIJ_BADGE, icon=":material/tune:", color="orange")
+    count = len(COMPONENT_NAMES)
+    if isinstance(submitted, ScientificInputs):
+        count = len(submitted.component_names)
+    if isinstance(submitted, ScientificInputs) and (
+        submitted.uses_kij or submitted.uses_gases
+    ):
+        if submitted.uses_kij:
+            st.badge(USER_KIJ_BADGE, icon=":material/tune:", color="orange")
         st.caption(
-            "Peng-Robinson EOS - 3 verified components - "
+            f"Peng-Robinson EOS - {count} verified components - "
             f"{submitted.binary_interaction_assumption}"
         )
     else:
-        st.caption("Peng-Robinson EOS - 3 verified components - kij = 0")
+        st.caption(f"Peng-Robinson EOS - {count} verified components - kij = 0")
+    if isinstance(submitted, ScientificInputs) and submitted.uses_butanes:
+        st.warning(BUTANE_NOTE, icon=":material/info:")
+    if isinstance(submitted, ScientificInputs) and submitted.uses_gases:
+        st.warning(GAS_NOTE, icon=":material/info:")
 
 
 def run_app() -> None:
@@ -362,7 +430,11 @@ def run_app() -> None:
         return
     if run_flash:
         begin_result_attempt(session(), "flash")
-    _header()
+    reservoir_oil_page = st.Page(
+        PAGES_DIRECTORY / "reservoir_oil.py",
+        title="Reservoir Oil",
+        icon=":material/oil_barrel:",
+    )
     page = st.navigation(
         [
             st.Page(
@@ -386,6 +458,12 @@ def run_app() -> None:
                 title="Engineering Sweeps",
                 icon=":material/ssid_chart:",
             ),
+            reservoir_oil_page,
+            st.Page(
+                PAGES_DIRECTORY / "second_model.py",
+                title="Second Model",
+                icon=":material/compare:",
+            ),
             st.Page(
                 PAGES_DIRECTORY / "validation.py",
                 title="Validation",
@@ -399,6 +477,8 @@ def run_app() -> None:
         ],
         position="sidebar",
     )
+    # Compared as an object: without a Streamlit server a page has no title.
+    _header(on_reservoir_oil_page=page is reservoir_oil_page)
     try:
         page.run()
     except Exception:  # noqa: BLE001 - never expose Streamlit's raw exception UI

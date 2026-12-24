@@ -251,13 +251,40 @@ def _resolve_reference_index(component_count: int, requested: int | None) -> int
     return requested
 
 
+def _interaction_slopes(
+    slopes: BinaryInteractionMapping, component_names: tuple[str, ...]
+) -> tuple[tuple[float, ...], ...]:
+    """Matrix of ``d kij / dT`` (K^-1); omitted pairs and the diagonal are 0."""
+
+    known = set(component_names)
+    for (first, second), value in slopes.items():
+        if first not in known or second not in known or first == second:
+            raise ValueError(f"no kij slope can be given for {first}-{second}.")
+        if not isfinite(value):
+            raise ValueError("kij temperature derivatives must be finite.")
+        if slopes.get((second, first)) != value:
+            raise ValueError("kij temperature derivatives must be symmetric.")
+    return tuple(
+        tuple(
+            0.0 if first == second else float(slopes.get((first, second), 0.0))
+            for second in component_names
+        )
+        for first in component_names
+    )
+
+
 def calculate_mixture_parameter_derivatives(
     parameters: PengRobinsonMixtureParameters,
     binary_interactions: BinaryInteractionMapping | None = None,
     *,
     reference_component_index: int | None = None,
+    binary_interaction_temperature_derivatives: BinaryInteractionMapping | None = None,
 ) -> MixtureParameterDerivatives:
-    """Return analytical PR mixture derivatives at fixed ``kij`` values.
+    """Return analytical PR mixture derivatives.
+
+    ``kij`` is held fixed unless ``binary_interaction_temperature_derivatives``
+    gives ``d kij / dT``; the temperature derivatives then include
+    ``-(d kij / dT) sqrt(a_i a_j)`` for every pair.
 
     Pressure derivatives hold temperature and composition fixed. Temperature
     derivatives hold pressure and composition fixed. Composition derivatives
@@ -338,6 +365,18 @@ def calculate_mixture_parameter_derivatives(
         )
         for i in range(len(pure))
     )
+    if binary_interaction_temperature_derivatives is not None:
+        slopes = _interaction_slopes(
+            binary_interaction_temperature_derivatives, component_names
+        )
+        pair_temperature = tuple(
+            tuple(
+                pair_temperature[i][j]
+                - slopes[i][j] * sqrt(pure[i].a_alpha * pure[j].a_alpha)
+                for j in range(len(pure))
+            )
+            for i in range(len(pure))
+        )
     fractions = tuple(item.mole_fraction for item in parameters.component_parameters)
     attraction_sums = tuple(
         calculate_component_attraction_sum(
@@ -565,6 +604,7 @@ def calculate_fixed_root_mixture_fugacity_derivatives(
     binary_interactions: BinaryInteractionMapping | None = None,
     *,
     reference_component_index: int | None = None,
+    binary_interaction_temperature_derivatives: BinaryInteractionMapping | None = None,
 ) -> FixedRootMixtureFugacityDerivatives:
     """Return pressure, temperature, and simplex derivatives of ``ln(phi_i)``.
 
@@ -582,6 +622,9 @@ def calculate_fixed_root_mixture_fugacity_derivatives(
         parameters,
         binary_interactions,
         reference_component_index=reference_component_index,
+        binary_interaction_temperature_derivatives=(
+            binary_interaction_temperature_derivatives
+        ),
     )
     pressure_root = calculate_fixed_root_compressibility_derivative(
         compressibility_factor,

@@ -100,6 +100,11 @@ CODE_GLOSSARY: Final[dict[str, str]] = {
         "Some roots of a trial phase are on the edge of mechanical stability; they "
         "are kept in the record but not used in the trial."
     ),
+    "STABILITY_RESTART_USED": (
+        "The usual starting guess for the flash led nowhere, so it started again "
+        "from the stability result. The split passed every convergence check and "
+        "a check for a third phase."
+    ),
     # Two-phase flash failures: no phase split is reported.
     "FLASH_RR_FAILURE": (
         "The Rachford–Rice equation could not be evaluated with the current "
@@ -108,6 +113,10 @@ CODE_GLOSSARY: Final[dict[str, str]] = {
     "FLASH_NO_RR_ROOT": (
         "The feed is unstable, but the Rachford–Rice equation has no physical "
         "vapour fraction between 0 and 1, so no phase split is reported."
+    ),
+    "FLASH_SPLIT_NOT_STABLE": (
+        "A split into two phases was found, but a further phase would be more "
+        "stable. The engine has no three-phase flash, so no phase split is reported."
     ),
     "FLASH_PHASE_FAILURE": (
         "The equation of state could not be evaluated for one of the phases, so "

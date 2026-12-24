@@ -818,9 +818,15 @@ def test_root_switch_diagnostic_is_preserved_without_forcing_failure(
     assert diagnostic in result.diagnostics
 
 
+@pytest.mark.parametrize("restart", [True, False])
 def test_no_physical_rr_root_after_unstable_gate_is_failed_not_stable(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, restart: bool
 ) -> None:
+    """Without a usable restart the failure stays (P13 added the restart)."""
+
+    ordinary = calculate_two_phase_flash(
+        _unstable_mixture(), UNSTABLE_TEMPERATURE_K, UNSTABLE_PRESSURE_PA
+    )
     stability = analyze_mixture_phase_stability(
         _unstable_mixture(), UNSTABLE_TEMPERATURE_K, UNSTABLE_PRESSURE_PA
     )
@@ -835,9 +841,17 @@ def test_no_physical_rr_root_after_unstable_gate_is_failed_not_stable(
         "analyze_mixture_phase_stability",
         lambda *args, **kwargs: invalid_initialization,
     )
+    if not restart:
+        monkeypatch.setattr(
+            flash_module, "stability_restart_k_values", lambda stability: ()
+        )
     result = calculate_two_phase_flash(
         _unstable_mixture(), UNSTABLE_TEMPERATURE_K, UNSTABLE_PRESSURE_PA
     )
+    if restart:
+        assert result.convergence_status is FlashConvergenceStatus.CONVERGED
+        assert result.vapor_fraction == pytest.approx(ordinary.vapor_fraction, abs=1e-7)
+        return
     assert result.phase_state is FlashPhaseState.INCONCLUSIVE
     assert result.convergence_status is FlashConvergenceStatus.FAILED
     assert result.iteration_history == ()

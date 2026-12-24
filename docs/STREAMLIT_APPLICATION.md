@@ -42,7 +42,15 @@ package:
 - `src/pvt_phase_simulator_ui/app.py` owns navigation and submitted inputs.
 - `src/pvt_phase_simulator_ui/case_files.py` owns the versioned, deterministic
   JSON case-file boundary and restores validated inputs only.
-- `src/pvt_phase_simulator_ui/pages/` contains the six page scripts.
+- `src/pvt_phase_simulator_ui/pages/` contains the eight page scripts.
+- `src/pvt_phase_simulator_ui/reservoir_oil_view.py` is the Reservoir Oil page. It
+  has its own inputs, calls only `src/pvt_phase_simulator_oil/` (a package
+  separate from the engine) and feeds no other page, report or export.
+- `src/pvt_phase_simulator_ui/reference_model.py` calculates bubble and dew
+  pressures with GERG-2008-type equations from CoolProp, and `reference_view.py`
+  shows them beside the engine's on the Second Model page. They feed no other
+  page, report or export. CoolProp has ready-made packages for Python 3.12 only;
+  without it the page says so and everything else works.
 - `src/pvt_phase_simulator_ui/adapters.py` validates inputs, converts boundary
   units to K and Pa, and selects public result fields without changing them.
 - `src/pvt_phase_simulator_ui/units.py` is the single application-boundary
@@ -79,8 +87,21 @@ from the checked source manifest. The recorded citations and exact artifact path
 are available in the panel's **Recorded provenance** expander. Opening the panel
 does not run a scientific calculation.
 
-The persistent Fluid inputs form supports the verified v1.0 Methane, Ethane,
-and Propane components. Composition is entered in mol %. Temperature can be
+The persistent Fluid inputs form supports Methane, Ethane and Propane, and
+optionally Isobutane and n-Butane under **More components: butanes**. A case
+without a butane is calculated, saved and exported as a three-component case. A
+case with one shows a note on its lower accuracy, and is saved with case schema
+`1.2.0`. Every butane kij pair is 0, and volume translation is unavailable
+because no butane shift has been fitted. CO2, N2 and H2S are optional under
+**More components: CO2, N2, H2S** in the same way: a case with one shows a note
+on accuracy and is saved with case schema `1.3.0` (all eight components). Pairs
+with a gas use a kij fitted to measurements where that was better on data left
+out of the fit, and the predicted PPR78 kij(T) otherwise, evaluated at every
+temperature a solver visits; hydrocarbon pairs keep kij = 0 or the user's value. A CO2
+mixture is refused below 216.6 K, and the envelope, its extension, the critical
+search and the criticality scan never start below that limit. In a case with a
+gas only the components with an amount are sent to the engine: an absent one
+changes no result and makes every solve slower. Composition is entered in mol %. Temperature can be
 entered and displayed in K, °C, or °F; pressure can be entered and displayed in
 Pa, MPa, bar, or psi. Changing a unit converts the editable value and preserves
 the physical state; it does not run a calculation or make a current scientific
@@ -148,6 +169,11 @@ temperature uses the standard 273.15 and 459.67 offsets.
   result with its status, reason and diagnostic codes.
 - **Critical Point:** Module 20 certification evidence and optional Module 19
   maps, including Tc, Pc, lambda_min, C, direction, convergence, and conditioning.
+  The unchanged solver is started from the near-critical end of a traced dew or
+  bubble branch (`critical_start.py`; at most six traces, none started below the
+  216.6 K limit of a CO2 mixture), then from the submitted
+  state. Every attempt is listed. The settings are those measured in
+  `docs/investigations/coolprop_verification.md`.
 - **Engineering Sweeps:** bounded pressure or temperature sweeps at the other
   submitted variable, with vapor-fraction and Z-factor curves, a phase-state
   table, a progress indicator, and CSV/JSON export in the selected units. Each point is one call into
@@ -260,8 +286,9 @@ Retrospective nearest-root diagnostics are separate and explicitly labelled
 ## Limitations and relationship to v1.0
 
 The frontend inherits all v1.0 applicability limits. Supported property scope
-is Methane, Ethane, and Propane with the documented default-zero interaction
-assumption. The bounded UI envelope trace cold-starts 30 K below the entered
+is Methane, Ethane, Propane, Isobutane, n-Butane, Carbon dioxide, Nitrogen and
+Hydrogen sulfide, with the default-zero interaction assumption for hydrocarbon
+pairs and a fitted or predicted (PPR78) kij for gas pairs. The bounded UI envelope trace cold-starts 30 K below the entered
 temperature and continues both branches through the operating temperature; it
 may legitimately return unavailable branches or structured termination.
 
@@ -345,13 +372,16 @@ It picks up `master` when it wakes from sleep; otherwise the owner reboots it:
 Then check, in this order (about five minutes):
 
 - The page loads with no error box, and Overview shows the **Start here** box.
-- **Model and limitations** names the three components, kij = 0, the input
-  range and the validation source (May et al. (2015), via NIST ThermoML).
+- **Model and limitations** names the eight components, kij = 0, the fitted and
+  PPR78 kij of gas pairs, the input range and the validation source (May et al. (2015), via NIST ThermoML).
 - Choose the example **Default two-phase-oriented case** and press **RUN
   FLASH**: Overview shows "Two phase" and "Solver status: Converged".
 - **Phase Envelope → RUN PHASE ENVELOPE** finishes (the first run takes about
-  one to three minutes) and lists the bubble and dew pressure at the operating temperature.
+  one to three minutes, longer with CO2, N2 or H2S; the curve appears first) and lists the bubble and dew pressure at the operating temperature.
   Pressing it again answers at once.
+- **Reservoir Oil → RUN LAB TESTS** shows a bubble point of 18.17 MPa, four charts
+  with measured circles and a separator table.
+- **Second Model → COMPARE BOTH MODELS** shows two bubble and two dew pressures.
 - **Validation → GENERATE VALIDATION FIGURES** shows the figures.
 - On a phone, the sidebar starts closed and the page does not scroll sideways.
 - **Manage app → logs** show no traceback.
@@ -384,17 +414,28 @@ if it recurs with diagnostic log evidence.
 
 The standard envelope steps in temperature, so it stops where a branch turns in
 pressure (the bubble side of the cricondenbar) or in temperature (the dew side of
-the cricondentherm). After the standard trace, the Phase Envelope page also calls
-the engine's existing opt-in pseudo-arclength continuation and overlays the result
-as dotted curves, with the engine's turning-point flags marked.
+the cricondentherm). The Phase Envelope page also calls the engine's existing
+opt-in pseudo-arclength continuation and overlays the result as dotted curves,
+with the engine's turning-point flags marked. It is much faster than the standard
+trace, so it runs first: its curve is shown as a "first view" while the standard
+trace is still running, and the full results then replace it.
 
 This is application-layer selection among existing engine methods; no numerical
 method was added and no engine result is altered. The overlay is bounded (one
-bubble attempt, at most three dew attempts, 60 accepted points each) and display
+bubble attempt, at most four dew attempts, 60 accepted points each) and display
 only: exports, the engineering report and the operating-point classification still
 use the standard envelope. If the extension itself fails unexpectedly, the standard
 envelope is kept and a plain-language error says the extended branches were not
 drawn.
+
+The dew starts are at the operating temperature and 10 K to either side. With CO2
+the first dew start is instead just above the 216.6 K limit, because a warmer
+start often lies between the critical temperature and the cricondentherm, where
+there are two dew pressures. Without CO2 a cold start, 30 K below the operating
+temperature, is used only when no other start gave a point.
+
+If the standard trace accepts no point on either branch, the page shows no chart,
+says so, and lists the solver's reason for each branch.
 
 A branch is described as reaching the critical region only when the engine stopped
 it with its own near-critical guard. That is not a certified critical point, and a
@@ -447,6 +488,13 @@ engine for the stated case:
 `tests/test_app_learn.py` recomputes each one, so the text cannot drift from the
 model without a failing test. The real-browser smoke test turns Learn mode on
 and off.
+
+## Validation page: accuracy per system
+
+After **GENERATE VALIDATION FIGURES**, a table gives the states, converged
+states, average error (AARD), bias and worst error for each binary, so the
+larger butane errors are visible and not averaged into the others. Errors cover
+converged states only. A system with none shows an empty error, never zero.
 
 ## Validation page: further evidence
 

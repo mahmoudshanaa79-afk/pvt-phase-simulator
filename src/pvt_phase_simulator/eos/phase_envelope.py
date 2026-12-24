@@ -12,8 +12,9 @@ from pvt_phase_simulator.eos.diagnostics import (
 )
 from pvt_phase_simulator.eos.flash import PhaseInteractionProvenance
 from pvt_phase_simulator.eos.mixing_rules import (
-    BinaryInteractionMapping,
+    BinaryInteractionInput,
     BinaryInteractionPolicy,
+    TemperatureDependentInteractions,
     calculate_peng_robinson_mixture_parameters,
 )
 from pvt_phase_simulator.eos.peng_robinson import (
@@ -359,7 +360,12 @@ class PhaseEnvelopePoint:
 
 @dataclass(frozen=True, slots=True)
 class PhaseEnvelopeBranchResult:
-    """Ordered accepted points plus every rejected correction attempt."""
+    """Ordered accepted points plus every rejected correction attempt.
+
+    When ``kij`` follows temperature, the branch-level interaction fields hold
+    the values at the starting temperature; every point's saturation result
+    records the values used at its own temperature.
+    """
 
     branch_kind: EnvelopeBranchKind
     feed_mixture: FluidMixture
@@ -412,7 +418,7 @@ def _provenance(
     mixture: FluidMixture,
     temperature_k: float,
     pressure_pa: float,
-    binary_interactions: BinaryInteractionMapping | None,
+    binary_interactions: BinaryInteractionInput | None,
     policy: BinaryInteractionPolicy,
 ) -> PhaseInteractionProvenance:
     parameters = calculate_peng_robinson_mixture_parameters(
@@ -529,7 +535,7 @@ def correct_envelope_prediction(
     prediction: EnvelopePrediction,
     requested_step_k: float,
     settings: EnvelopeContinuationSettings,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -733,7 +739,18 @@ def _validate_converged_result(
     branch_kind: EnvelopeBranchKind,
     expected_provenance: PhaseInteractionProvenance,
     settings: EnvelopeContinuationSettings,
+    binary_interactions: BinaryInteractionInput | None = None,
 ) -> None:
+    if isinstance(binary_interactions, TemperatureDependentInteractions):
+        # kij follows temperature: each state is checked against the values at
+        # its own temperature.
+        expected_provenance = _provenance(
+            mixture,
+            result.temperature_k,
+            result.pressure_pa or 0.0,
+            binary_interactions,
+            expected_provenance.binary_interaction_policy,
+        )
     if result.status is not SaturationStatus.CONVERGED:
         raise ValueError("starting saturation result must be converged.")
     if result.saturation_kind is not _saturation_kind(branch_kind):
@@ -1022,7 +1039,7 @@ def _attempt_continuation_step(
     initial_prediction: EnvelopePrediction,
     diagnostics: tuple[EOSDiagnostic, ...],
     expected_provenance: PhaseInteractionProvenance,
-    binary_interactions: BinaryInteractionMapping | None,
+    binary_interactions: BinaryInteractionInput | None,
     binary_interaction_policy: BinaryInteractionPolicy,
 ) -> _ContinuationStepOutcome:
     """Correct one temperature step, including retries and failure evidence."""
@@ -1073,7 +1090,12 @@ def _attempt_continuation_step(
         )
         if result is not None:
             _validate_converged_result(
-                result, mixture, branch_kind, expected_provenance, settings
+                result,
+                mixture,
+                branch_kind,
+                expected_provenance,
+                settings,
+                binary_interactions,
             )
             source = attempts[-1].source
             candidate = _make_point(
@@ -1232,7 +1254,7 @@ def trace_phase_envelope_branch(
     settings: EnvelopeContinuationSettings,
     start_temperature_k: float | None = None,
     starting_result: SaturationPressureResult | None = None,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -1313,7 +1335,12 @@ def trace_phase_envelope_branch(
         binary_interaction_policy,
     )
     _validate_converged_result(
-        initial, mixture, branch_kind, expected_provenance, settings
+        initial,
+        mixture,
+        branch_kind,
+        expected_provenance,
+        settings,
+        binary_interactions,
     )
     direction = 1.0 if settings.target_temperature_k > initial.temperature_k else -1.0
     if isclose(
@@ -1543,7 +1570,7 @@ def trace_bubble_branch(
     settings: EnvelopeContinuationSettings,
     start_temperature_k: float | None = None,
     starting_result: SaturationPressureResult | None = None,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -1566,7 +1593,7 @@ def trace_dew_branch(
     settings: EnvelopeContinuationSettings,
     start_temperature_k: float | None = None,
     starting_result: SaturationPressureResult | None = None,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
@@ -1590,7 +1617,7 @@ def calculate_phase_envelope(
     dew_settings: EnvelopeContinuationSettings,
     bubble_start_temperature_k: float,
     dew_start_temperature_k: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),

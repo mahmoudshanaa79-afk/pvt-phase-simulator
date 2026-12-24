@@ -53,6 +53,8 @@ def test_learn_mode_is_off_by_default_and_adds_nothing() -> None:
         ("phase_envelope.py", "phase_envelope"),
         ("critical_point.py", "critical_point"),
         ("engineering_sweeps.py", "engineering_sweeps"),
+        ("reservoir_oil.py", "reservoir_oil"),
+        ("second_model.py", "second_model"),
         ("validation.py", "validation"),
         ("diagnostics.py", "diagnostics"),
     ),

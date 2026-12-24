@@ -9,6 +9,34 @@ made only with the owner's approval and are named below.
 
 Full notes: [`docs/release_notes/v1.9.0.md`](docs/release_notes/v1.9.0.md).
 
+**Reservoir oil (23 December 2026)**
+- **A new page, Reservoir Oil, for a real oil with C7+.** It splits C7+ into
+  groups with a published method (Pedersen et al., 2024), corrects the liquid
+  density, and calculates the bubble point, a constant composition expansion, a
+  differential liberation and a separator test.
+- It is compared with three published laboratory reports, every typed value
+  included. The untuned bubble point is 8 to 10 % too low; with the bubble point
+  matched, volumes are within 0.3 % and densities within 2 % on average, but the
+  gas of the differential test is 13 to 29 % too high
+  ([details](docs/RESERVOIR_OIL.md)).
+- The calculations are in a new package, `pvt_phase_simulator_oil`. The engine is
+  unchanged; the tests let it confirm the new package's bubble points.
+
+**App and documentation (23 December 2026)**
+- **The phase envelope shows its curve first.** The fast extended trace now runs
+  before the slow standard trace, and its curve is shown while the rest is still
+  running. The calculations and every stored result and export are unchanged.
+- The README has pictures and a short summary. It and the faculty summary no longer
+  say that only one laboratory's data was used, or that propane + butane mixtures
+  were never compared with data.
+
+**Engine (P13, owner-approved 22 December 2026)**
+- **A flash that finds no two-phase root starts again from the stability
+  result.** The restart runs only after that failure. Its split must pass every
+  convergence test and a check for a more stable third phase; otherwise the
+  failure is still reported. New codes: `STABILITY_RESTART_USED` and
+  `FLASH_SPLIT_NOT_STABLE`. Results that converged before are byte-identical.
+
 **Engine (owner-approved 15 November 2026: P12, part (b) only)**
 - **A stable verdict that rests only on trivial trials is labelled.** When the
   stability verdict is *stable* and both production trials returned the

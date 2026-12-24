@@ -33,6 +33,7 @@ LOCK = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
 DISTRIBUTION = {"yaml": "pyyaml", "sklearn": "scikit-learn"}
 FIRST_PARTY = {
     "pvt_phase_simulator",
+    "pvt_phase_simulator_oil",
     "pvt_phase_simulator_ui",
     "pvt_phase_simulator_validation",
     "app",
@@ -89,7 +90,11 @@ def test_the_app_and_engine_import_only_packages_the_build_ships() -> None:
     """A non-editable install (a wheel) contains only the built modules."""
 
     built = set(PYPROJECT["tool"]["uv"]["build-backend"]["module-name"])
-    for package in ("pvt_phase_simulator", "pvt_phase_simulator_ui"):
+    for package in (
+        "pvt_phase_simulator",
+        "pvt_phase_simulator_oil",
+        "pvt_phase_simulator_ui",
+    ):
         assert _first_party_imports(ROOT / "src" / package) <= built, package
 
 
@@ -142,7 +147,12 @@ def test_the_known_limits_name_components_kij_source_and_input_range() -> None:
     scope = load_model_scope(ROOT)
     app = AppTest.from_file(ROOT / "streamlit_app.py", default_timeout=60).run()
     text = " ".join(item.value for item in app.markdown)
-    assert "**Methane, Ethane, Propane**" in text
+    assert (
+        "**Methane, Ethane, Propane, Isobutane, n-Butane, Carbon dioxide, "
+        "Nitrogen, Hydrogen sulfide**"
+    ) in text
+    assert "pairs with CO2, N2 or H2S use a **kij fitted to measurements**" in text
+    assert "the predicted **PPR78 kij(T)** otherwise" in text
     assert "**kij = 0**" in text
     source = short_citation(scope.validation_source.citation)
     assert source == "May et al. (2015)"

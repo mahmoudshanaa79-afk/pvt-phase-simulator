@@ -490,3 +490,81 @@ app can say that "stable" here means "no instability found" rather than
 That would also flag ordinary compressed liquids and vapours far from any
 critical point (for example 50/50 at 300 K and 20 MPa, where both trials are
 trivial and the feed is genuinely single-phase).
+
+---
+
+## P13. Start a failed flash again from the stability result
+
+**Status: owner approved building it as a draft on 22 December 2026; applied in
+the draft pull request, to be merged only with the owner's approval.** Study:
+[`investigations/flash_restart_study.md`](investigations/flash_restart_study.md);
+tests: `tests/test_flash_restart.py`.
+
+**Problem.** `calculate_two_phase_flash` starts only from Wilson K-values. They
+describe the CO2, N2 and H2S pairs poorly. When a Rachford–Rice step has no
+two-phase root, the flash stopped with `FLASH_NO_RR_ROOT`, although the
+stability test had just shown that the feed must split. The failure was
+reported honestly; no wrong answer was shown.
+
+**Change.** Only after this failure, K-values are built from the unstable
+stability trials and the same loop runs again, with the same convergence tests
+(`docs/FLASH_DESIGN.md`). If every restart fails, the first failure is returned.
+
+| Feed (mol %) | T (K) | P (MPa) | Vapour fraction now |
+|---|---:|---:|---:|
+| 62.5 C3, 37.5 CO2 | 219 | 0.3 | 0.2984 |
+| 33.2 C2, 14.7 C3, 52.1 CO2 | 296 | 4.9 | 0.6564 |
+| 25.9 C1, 74.1 H2S | 289 | 10.8 | 0.0377 |
+| 8.9 n-C4, 91.1 H2S | 263 | 0.7 | 0.7627 |
+
+**Added to the proposal: a check for a third phase.** The proposal reported 2
+such splits in 69. Its survey left out H2S below 190 K and used the older
+predicted kij (which gives 0.5295 in the last row above). The new survey covers
+the whole input range of the app. In a trial without a check, 20 of 141 restarted
+splits were two-phase answers where a third phase is more stable.
+So a restarted split is reported only if the engine's own stability trials,
+from every fallback start, find nothing below it. Otherwise the failure stays,
+with the added code `FLASH_SPLIT_NOT_STABLE`.
+
+**Effect.** 126 of the 147 flashes that failed this way in 4000 random states
+now give a split, and separate equations confirm equal fugacities in all 126.
+In 2 of them a third phase is still missed. 15 are refused by the new check and
+6 still have no root. Results that converged before are byte-identical: the
+engine fingerprint (801 cases), the golden master and the validation record are
+unchanged.
+
+**Seen in the same survey, not changed.** 19 of the 949 ordinary splits also
+have a more stable third phase. All contain H2S, below its freezing point
+(187.7 K) or within 4 K of it. The same check could be applied to every split, but that would
+change results that converge today, so it needs its own decision.
+
+---
+
+## P14. Check component names once per evaluation, not once per pair
+
+**Status: proposed (desktop session, 22 December 2026). Not applied; awaiting
+owner decision.**
+
+**Problem.** `get_binary_interaction_coefficient` checks the whole kij table for
+every pair of components in every evaluation. With all eight components the
+table has 36 entries and is scanned for each of the 64 ordered pairs. In a
+profile of one dew solve about 75 % of the time is spent there, not on the
+equation of state.
+
+**Suggested change.** Inside the pair loops of `mixing_rules.py`,
+`mixture_fugacity.py` and `derivatives.py`, whose inputs have already been
+validated, look kij up directly. The public functions keep every check.
+
+**Effect, on a scratch prototype** (one dew solve at 220 K, one machine):
+
+| Mixture | Now (s) | Prototype (s) | Dew pressure |
+|---|---:|---:|---|
+| C1 + CO2, 2 components (240 K) | 2.9 | 2.4 | identical in every digit |
+| Sour gas, 6 components | 11.1 | 3.9 | identical in every digit |
+| All 8 components | 40.3 | 7.7 | identical in every digit |
+
+The app's envelope for all eight components at 240 K takes 1123 s now and 198 s
+with the prototype, with the same point counts and stop reasons on both branches.
+
+The arithmetic and its order do not change. The condition would be the one used
+for P9: a byte-identical engine fingerprint, golden master and validation record.

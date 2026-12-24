@@ -1,0 +1,323 @@
+{
+  "status": "Investigation data only; not part of data/ or the validation gates.",
+  "access_date": "2026-12-21",
+  "raw_snapshot_retained": false,
+  "raw_snapshot_policy": "Same policy as data/experimental/may_2015_*_manifest.json: each NIST JSON was inspected and hashed but is not redistributed.",
+  "points_csv": "docs/investigations/gas_vle_points.csv",
+  "sources": [
+    {
+      "source_id": "kim2005",
+      "doi": "10.1016/j.fluid.2005.09.006",
+      "title": "Vapor liquid equilibria for the carbon dioxide + propane system over a temperature range from 253.15 to 323.15K",
+      "authors": [
+        "Kim, J. H.",
+        "Kim, M. S."
+      ],
+      "year": "2005",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2005.09.006.json",
+      "raw_json_bytes": 159794,
+      "raw_json_sha256": "AAE71A8560787FF0A010648053C40EB530FBFA1BAAB46403CC1578DCF58AF613",
+      "liquid_data_sets": [
+        3
+      ],
+      "vapour_data_sets": [
+        4
+      ],
+      "mixture_points": 110
+    },
+    {
+      "source_id": "tanaka2009",
+      "doi": "10.1021/je800938s",
+      "title": "Measurements of the Vapor-Liquid Equilibrium for the CO2 + R290 Mixture",
+      "authors": [
+        "Tanaka, K.",
+        "Higashi, Y.",
+        "Akasaka, R.",
+        "Kayukawa, Y.",
+        "Fujii, K."
+      ],
+      "year": "2009",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1021/je800938s.json",
+      "raw_json_bytes": 44641,
+      "raw_json_sha256": "C514AA92D42EE339A28B7EA1B6FB415A22641DF96AD4891F99A5BF43CBF14CCB",
+      "liquid_data_sets": [
+        1
+      ],
+      "vapour_data_sets": [
+        2
+      ],
+      "mixture_points": 33
+    },
+    {
+      "source_id": "nagata2011",
+      "doi": "10.1016/j.jct.2010.09.004",
+      "title": "The precise measurement of the (vapour + liquid) equilibrium properties for (CO2 + isobutane) binary mixtures",
+      "authors": [
+        "Nagata, Y.",
+        "Mizutani, K.",
+        "Miyamoto, H."
+      ],
+      "year": "2011",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.jct.2010.09.004.json",
+      "raw_json_bytes": 60662,
+      "raw_json_sha256": "2885EAFA2D8F39B3DC36C08F6B51F0803DFC7C90C6C2BEEE8FE6920CD7A37EEB",
+      "liquid_data_sets": [
+        1,
+        3
+      ],
+      "vapour_data_sets": [
+        2,
+        4
+      ],
+      "mixture_points": 42
+    },
+    {
+      "source_id": "petropoulou2018",
+      "doi": "10.1016/j.fluid.2018.01.011",
+      "title": "Vapor - liquid equilibrium of the carbon dioxide/methane mixture at three isotherms",
+      "authors": [
+        "Petropoulou, Eirini",
+        "Voutsas, Epaminondas",
+        "Westman, Snorre Foss",
+        "Austegard, Anders",
+        "Lovseth, ... Sigurd Weidemann"
+      ],
+      "year": "2018",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2018.01.011.json",
+      "raw_json_bytes": 50701,
+      "raw_json_sha256": "F26F16B53FE6C6AD73240215937A01F6E58239C8622A58A9B637D1391D211AC8",
+      "liquid_data_sets": [
+        1
+      ],
+      "vapour_data_sets": [],
+      "mixture_points": 37
+    },
+    {
+      "source_id": "ahmad2014",
+      "doi": "10.1016/j.fluid.2013.11.009",
+      "title": "Effect of impurities in captured CO2 on liquid-vapor equilibrium",
+      "authors": [
+        "Ahmad, M.",
+        "Gernert, J.",
+        "Wilbers, E."
+      ],
+      "year": "2014",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2013.11.009.json",
+      "raw_json_bytes": 70746,
+      "raw_json_sha256": "34988ECF395F5CD72B1A91D78389A3C311F61769C06FBF9BAE9C15680B76D9BC",
+      "liquid_data_sets": [
+        2,
+        8
+      ],
+      "vapour_data_sets": [],
+      "mixture_points": 21
+    },
+    {
+      "source_id": "susial2019",
+      "doi": "10.1016/j.jct.2019.03.027",
+      "title": "A novel technique based in a cylindrical microwave resonator for high pressure phase equilibrium determination",
+      "authors": [
+        "Susial, Rodrigo",
+        "Gomez-Hernandez, Angel",
+        "Lozano-Martin, Daniel",
+        "Campo, Dolores del",
+        "Martin, M. Carmen",
+        "Segovia, Jose J."
+      ],
+      "year": "2019",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.jct.2019.03.027.json",
+      "raw_json_bytes": 47191,
+      "raw_json_sha256": "9ED4770679D6800D6938E6FECBC2352F8446B712621DDA7B55A26FA640F49B09",
+      "liquid_data_sets": [
+        2
+      ],
+      "vapour_data_sets": [],
+      "mixture_points": 8
+    },
+    {
+      "source_id": "westman2016",
+      "doi": "10.1016/j.fluid.2015.09.034",
+      "title": "Vapor-liquid equilibrium data for the carbon dioxide and nitrogen (CO2+N2 ) system at the temperatures 223, 270, 298 and 303 K and pressures up to 18 MPa",
+      "authors": [
+        "Westman, S.F.",
+        "Stang, H. G. J.",
+        "Lovseth, S. W.",
+        "Austegard, A.",
+        "Snustad, I.",
+        "Storset, S. O.",
+        "Ertesvag, I. S."
+      ],
+      "year": "2016",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2015.09.034.json",
+      "raw_json_bytes": 57282,
+      "raw_json_sha256": "4DF9F1E620F96CBD0508073BD4372506CA440234711EE3391CC34CF76A956CF2",
+      "liquid_data_sets": [
+        2
+      ],
+      "vapour_data_sets": [],
+      "mixture_points": 36
+    },
+    {
+      "source_id": "lasala2016",
+      "doi": "10.1016/j.fluid.2016.05.015",
+      "title": "VLE properties of CO2 - based binary systems containing N2, O2 and Ar: Experimental measurements and modelling results with advanced cubic equations of state",
+      "authors": [
+        "Lasala, S.",
+        "Chiesa, P.",
+        "Privat, R.",
+        "Jaubert, J.-N."
+      ],
+      "year": "2016",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2016.05.015.json",
+      "raw_json_bytes": 252657,
+      "raw_json_sha256": "8B8F4837D66415B6A6345DA61038B8CCA15BDC629F32DB18FDF9DC1B6E2ABD8E",
+      "liquid_data_sets": [
+        2
+      ],
+      "vapour_data_sets": [
+        1
+      ],
+      "mixture_points": 58
+    },
+    {
+      "source_id": "chapoy2013",
+      "doi": "10.1016/j.fluid.2013.07.050",
+      "title": "Vapour-liquid equilibrium data for the hydrogen sulphide(H2S) + carbon dioxide (CO2) system at temperatures from 258 to 313 K",
+      "authors": [
+        "Chapoy, A.",
+        "Coquelet, C.",
+        "Liu, H.",
+        "Valtz, A.",
+        "Tohidi, B."
+      ],
+      "year": "2013",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2013.07.050.json",
+      "raw_json_bytes": 37352,
+      "raw_json_sha256": "1E72859F84D3F113B3C63C82C631CDA419A3EB09567D8B9722CA4CA1B3A90ECF",
+      "liquid_data_sets": [
+        1
+      ],
+      "vapour_data_sets": [
+        2
+      ],
+      "mixture_points": 23
+    },
+    {
+      "source_id": "coquelet2014",
+      "doi": "10.1016/j.fluid.2014.09.025",
+      "title": "Phase equilibrium data for the hydrogen sulphide + methane system at temperatures from 186 to 313 K and pressures up to about 14 MPa",
+      "authors": [
+        "Coquelet, C.",
+        "Valtz, A.",
+        "Stringari, P.",
+        "Popovic, M.",
+        "Richon, D.",
+        "Mougin, P."
+      ],
+      "year": "2014",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2014.09.025.json",
+      "raw_json_bytes": 68555,
+      "raw_json_sha256": "DCB5A5474F0073DDACE68B8EF3CCB4CFD54C1FFEAB8EF43299EAC7F2E7565141",
+      "liquid_data_sets": [
+        3
+      ],
+      "vapour_data_sets": [
+        4
+      ],
+      "mixture_points": 39
+    },
+    {
+      "source_id": "dicko2012",
+      "doi": "10.1021/je300111m",
+      "title": "Phase Equilibria of H2S-Hydrocarbons (Propane, n-Butane, and n-Pentane) Binary Systems at Low Temperatures",
+      "authors": [
+        "Dicko, M.",
+        "Coquelet, C.",
+        "Theveneau, P.",
+        "Mougin, P."
+      ],
+      "year": "2012",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1021/je300111m.json",
+      "raw_json_bytes": 199651,
+      "raw_json_sha256": "E4F8901277430708F1A7FB1C86198FEBADA46DF150492B12D40ACDFAD4F52B26",
+      "liquid_data_sets": [
+        4,
+        5
+      ],
+      "vapour_data_sets": [],
+      "mixture_points": 235
+    },
+    {
+      "source_id": "lobo2006",
+      "doi": "10.1016/j.jct.2006.03.013",
+      "title": "Vapour pressure and excess Gibbs free energy of binary mixtures of hydrogen sulphide with ethane, propane, and n-butane at temperature of 182.33 K",
+      "authors": [
+        "Lobo, L. Q.",
+        "Ferreira, A. G. M.",
+        "Fonseca, I. M. A.",
+        "Senra, A. M. P."
+      ],
+      "year": "2006",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1016/j.jct.2006.03.013.json",
+      "raw_json_bytes": 31676,
+      "raw_json_sha256": "E6A50282A2BBE814FD4F7EF10B3520F33AAA1A4D91B950A151CBAB9C908C018D",
+      "liquid_data_sets": [
+        6,
+        7,
+        8
+      ],
+      "vapour_data_sets": [],
+      "mixture_points": 18
+    },
+    {
+      "source_id": "han2012",
+      "doi": "10.1021/je201299u",
+      "title": "Vapor-Liquid Equilibrium for the Mixture Nitrogen (N2) + Methane (CH4) in the Temperature Range of (110 to 125) K",
+      "authors": [
+        "Han, X. H. H.",
+        "Zhang, Y. J. J.",
+        "Gao, Z. J.",
+        "Xu, Y. J.",
+        "Wang, Q.",
+        "Chen, G. M."
+      ],
+      "year": "2012",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1021/je201299u.json",
+      "raw_json_bytes": 114007,
+      "raw_json_sha256": "544046D81D284224FF55E44E5FB9A9D8BEA14B7C69EFBF5C76A9F69B830F78C6",
+      "liquid_data_sets": [
+        3
+      ],
+      "vapour_data_sets": [
+        4
+      ],
+      "mixture_points": 70
+    },
+    {
+      "source_id": "janisch2007",
+      "doi": "10.1021/je700210n",
+      "title": "Vapor-Liquid Equilibria and Saturated Liquid Densities in Binary Mixtures of Nitrogen, Methane, and Ethane and Their Correlation Using the VTPR and PSRK GCEOS",
+      "authors": [
+        "Janisch, J.",
+        "Raabe, G.",
+        "Kohler, J."
+      ],
+      "year": "2007",
+      "thermoml_json_url": "https://trc.nist.gov/ThermoML/10.1021/je700210n.json",
+      "raw_json_bytes": 159833,
+      "raw_json_sha256": "D5D2D42F65D2BDA97D6B85E54D5A69608BCB450C5A9894A650699285046218BD",
+      "liquid_data_sets": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "vapour_data_sets": [
+        4,
+        8
+      ],
+      "mixture_points": 71
+    }
+  ],
+  "points_csv_sha256": "BCF73507789BB9F92F5589AA6DA67023BE329DEDD125DFDA002C7C523E95DE64"
+}

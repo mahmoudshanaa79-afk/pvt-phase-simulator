@@ -1,4 +1,9 @@
 {
+  "butane_source": {
+    "normalized_csv_sha256": "1FBC16D977DE21254FF33667689C7ED51158072B681343BB31A8E10EC1D70450",
+    "source_id": "may_et_al_2015_thermoml_butanes",
+    "source_point_count": 36
+  },
   "interpretation": {
     "dew_branch_diagnostics": "Retrospective validation-only scan; the experimental pressure identifies the nearest already-existing PR root but never replaces the production prediction.",
     "production_selected_metrics": "Prospective outputs of the unchanged production solver."
@@ -186,6 +191,158 @@
         "success_count": 1
       },
       "system_id": "ch4_c3"
+    },
+    {
+      "dew_branch_diagnostics": {
+        "failed_no_root_found_in_scan_count": 0,
+        "failed_root_demonstrated_count": 17,
+        "multiple_root_state_count": 17,
+        "nearest_available_root_all_states": {
+          "aard_percent": 4.481077046946509,
+          "bias_percent": 1.9386079006101715,
+          "count": 17,
+          "maximum_absolute_relative_percent": 13.783827169906814,
+          "mean_absolute_error_pa": 258199.14146172337,
+          "rms_relative_percent": 5.771449111814856
+        },
+        "nearest_available_root_production_successful_states": {
+          "aard_percent": null,
+          "bias_percent": null,
+          "count": 0,
+          "maximum_absolute_relative_percent": null,
+          "mean_absolute_error_pa": null,
+          "rms_relative_percent": null
+        },
+        "production_failure_count": 17,
+        "production_intermediate_root_count": 0,
+        "production_lower_root_count": 0,
+        "production_single_root_count": 0,
+        "production_success_count": 0,
+        "production_unmatched_root_count": 0,
+        "production_upper_root_count": 0,
+        "single_root_state_count": 0,
+        "states_examined": 17,
+        "zero_root_state_count": 0
+      },
+      "experimental_state_fugacity_residual": {
+        "count": 17,
+        "maximum": 0.21302179732937887,
+        "mean": 0.052093543106431536,
+        "rms": 0.06926300263748308
+      },
+      "production_selected_bubble_metrics": {
+        "composition_maximum_absolute_component_error": 0.005929266465376504,
+        "composition_mean_absolute_component_error": 0.001477516789689251,
+        "composition_uncertainty_available_count": 17,
+        "composition_within_one_uncertainty_count": 9,
+        "composition_within_two_uncertainties_count": 15,
+        "failure_count": 0,
+        "pressure_aard_percent": 3.4212216586265463,
+        "pressure_bias_percent": -3.4212216586265463,
+        "pressure_maximum_absolute_relative_percent": 7.591936189036785,
+        "pressure_mean_absolute_error_pa": 208447.42980502272,
+        "pressure_rms_relative_percent": 3.8542886088099535,
+        "pressure_uncertainty_available_count": 17,
+        "pressure_within_one_uncertainty_count": 2,
+        "pressure_within_two_uncertainties_count": 5,
+        "source_count": 17,
+        "success_count": 17
+      },
+      "production_selected_dew_metrics": {
+        "composition_maximum_absolute_component_error": null,
+        "composition_mean_absolute_component_error": null,
+        "composition_uncertainty_available_count": null,
+        "composition_within_one_uncertainty_count": null,
+        "composition_within_two_uncertainties_count": null,
+        "failure_count": 17,
+        "pressure_aard_percent": null,
+        "pressure_bias_percent": null,
+        "pressure_maximum_absolute_relative_percent": null,
+        "pressure_mean_absolute_error_pa": null,
+        "pressure_rms_relative_percent": null,
+        "pressure_uncertainty_available_count": 0,
+        "pressure_within_one_uncertainty_count": 0,
+        "pressure_within_two_uncertainties_count": 0,
+        "source_count": 17,
+        "success_count": 0
+      },
+      "system_id": "ch4_ic4"
+    },
+    {
+      "dew_branch_diagnostics": {
+        "failed_no_root_found_in_scan_count": 2,
+        "failed_root_demonstrated_count": 17,
+        "multiple_root_state_count": 16,
+        "nearest_available_root_all_states": {
+          "aard_percent": 13.085401009076925,
+          "bias_percent": -5.95876987490431,
+          "count": 17,
+          "maximum_absolute_relative_percent": 94.37987716247869,
+          "mean_absolute_error_pa": 1008700.3288126859,
+          "rms_relative_percent": 24.840432663080755
+        },
+        "nearest_available_root_production_successful_states": {
+          "aard_percent": null,
+          "bias_percent": null,
+          "count": 0,
+          "maximum_absolute_relative_percent": null,
+          "mean_absolute_error_pa": null,
+          "rms_relative_percent": null
+        },
+        "production_failure_count": 19,
+        "production_intermediate_root_count": 0,
+        "production_lower_root_count": 0,
+        "production_single_root_count": 0,
+        "production_success_count": 0,
+        "production_unmatched_root_count": 0,
+        "production_upper_root_count": 0,
+        "single_root_state_count": 1,
+        "states_examined": 19,
+        "zero_root_state_count": 2
+      },
+      "experimental_state_fugacity_residual": {
+        "count": 19,
+        "maximum": 0.2628528717120089,
+        "mean": 0.08592618088139606,
+        "rms": 0.10571644741533902
+      },
+      "production_selected_bubble_metrics": {
+        "composition_maximum_absolute_component_error": 0.003029124583508125,
+        "composition_mean_absolute_component_error": 0.0012899937755333091,
+        "composition_uncertainty_available_count": 19,
+        "composition_within_one_uncertainty_count": 19,
+        "composition_within_two_uncertainties_count": 19,
+        "failure_count": 0,
+        "pressure_aard_percent": 3.550211039891015,
+        "pressure_bias_percent": -2.572930050243776,
+        "pressure_maximum_absolute_relative_percent": 7.762864028082463,
+        "pressure_mean_absolute_error_pa": 202711.2645286827,
+        "pressure_rms_relative_percent": 3.8587003743620265,
+        "pressure_uncertainty_available_count": 19,
+        "pressure_within_one_uncertainty_count": 1,
+        "pressure_within_two_uncertainties_count": 3,
+        "source_count": 19,
+        "success_count": 19
+      },
+      "production_selected_dew_metrics": {
+        "composition_maximum_absolute_component_error": null,
+        "composition_mean_absolute_component_error": null,
+        "composition_uncertainty_available_count": null,
+        "composition_within_one_uncertainty_count": null,
+        "composition_within_two_uncertainties_count": null,
+        "failure_count": 19,
+        "pressure_aard_percent": null,
+        "pressure_bias_percent": null,
+        "pressure_maximum_absolute_relative_percent": null,
+        "pressure_mean_absolute_error_pa": null,
+        "pressure_rms_relative_percent": null,
+        "pressure_uncertainty_available_count": 0,
+        "pressure_within_one_uncertainty_count": 0,
+        "pressure_within_two_uncertainties_count": 0,
+        "source_count": 19,
+        "success_count": 0
+      },
+      "system_id": "ch4_nc4"
     }
   ]
 }

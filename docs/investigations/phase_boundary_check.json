@@ -1,0 +1,136 @@
+{
+  "critical_points": [
+    {
+      "methane_mole_fraction": 0.8344,
+      "envelope": {
+        "status": "converged",
+        "attempts": "dew@0.8:near_critical->converged",
+        "temperature_k": 245.77298318383308,
+        "pressure_pa": 9173981.210230269
+      },
+      "kay": {
+        "status": "line_search_failed",
+        "attempts": "",
+        "temperature_k": null,
+        "pressure_pa": null
+      }
+    },
+    {
+      "methane_mole_fraction": 0.724,
+      "envelope": {
+        "status": "converged",
+        "attempts": "dew@0.8:near_critical->converged",
+        "temperature_k": 277.1504581006842,
+        "pressure_pa": 9971296.295244878
+      },
+      "kay": {
+        "status": "line_search_failed",
+        "attempts": "",
+        "temperature_k": null,
+        "pressure_pa": null
+      }
+    },
+    {
+      "methane_mole_fraction": 0.5762,
+      "envelope": {
+        "status": "converged",
+        "attempts": "dew@0.8:near_critical->converged",
+        "temperature_k": 308.9739678112043,
+        "pressure_pa": 9216075.139306333
+      },
+      "kay": {
+        "status": "converged",
+        "attempts": "",
+        "temperature_k": 308.973967811796,
+        "pressure_pa": 9216075.139315207
+      }
+    }
+  ],
+  "dew_trace": {
+    "start_temperature_k": 160.0,
+    "termination_reason": "near_critical",
+    "points": 63
+  },
+  "production_dew_solver": [
+    {
+      "temperature_k": 203.15,
+      "status": "converged",
+      "codes": [
+        "DEFAULTED_BINARY_INTERACTIONS",
+        "SATURATION_INNER_MAXIMUM",
+        "SATURATION_TRIVIAL_STATE"
+      ],
+      "pressure_pa": 2404272.6527309986
+    },
+    {
+      "temperature_k": 205.999,
+      "status": "inconclusive",
+      "codes": [
+        "DEFAULTED_BINARY_INTERACTIONS",
+        "HIDDEN_SATURATION_ROOT",
+        "MULTIPLE_SATURATION_ROOTS",
+        "SATURATION_INNER_MAXIMUM",
+        "SATURATION_TRIVIAL_STATE"
+      ],
+      "pressure_pa": null
+    },
+    {
+      "temperature_k": 206.54,
+      "status": "inconclusive",
+      "codes": [
+        "DEFAULTED_BINARY_INTERACTIONS",
+        "HIDDEN_SATURATION_ROOT",
+        "MULTIPLE_SATURATION_ROOTS",
+        "SATURATION_INNER_MAXIMUM",
+        "SATURATION_TRIVIAL_STATE"
+      ],
+      "pressure_pa": null
+    },
+    {
+      "temperature_k": 208.174,
+      "status": "inconclusive",
+      "codes": [
+        "DEFAULTED_BINARY_INTERACTIONS",
+        "HIDDEN_SATURATION_ROOT",
+        "MULTIPLE_SATURATION_ROOTS",
+        "SATURATION_INNER_MAXIMUM",
+        "SATURATION_TRIVIAL_STATE"
+      ],
+      "pressure_pa": null
+    },
+    {
+      "temperature_k": 208.34,
+      "status": "inconclusive",
+      "codes": [
+        "DEFAULTED_BINARY_INTERACTIONS",
+        "HIDDEN_SATURATION_ROOT",
+        "MULTIPLE_SATURATION_ROOTS",
+        "SATURATION_INNER_MAXIMUM",
+        "SATURATION_TRIVIAL_STATE"
+      ],
+      "pressure_pa": null
+    },
+    {
+      "temperature_k": 209.756,
+      "status": "not_found",
+      "codes": [
+        "DEFAULTED_BINARY_INTERACTIONS",
+        "SATURATION_BRACKET_NOT_FOUND",
+        "SATURATION_INNER_MAXIMUM",
+        "SATURATION_TRIVIAL_STATE"
+      ],
+      "pressure_pa": null
+    },
+    {
+      "temperature_k": 209.879,
+      "status": "not_found",
+      "codes": [
+        "DEFAULTED_BINARY_INTERACTIONS",
+        "SATURATION_BRACKET_NOT_FOUND",
+        "SATURATION_INNER_MAXIMUM",
+        "SATURATION_TRIVIAL_STATE"
+      ],
+      "pressure_pa": null
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 # Module 17 Experimental VLE Validation
 
+> **Updated 20 December 2026 (isobutane and n-butane admitted, owner-approved,
+> validation only).** The record now also holds the 36 butane states of the
+> same source: 17 for CH4+iC4 and 19 for CH4+nC4. Their critical constants are
+> Yang & Richter (2025) Table 5, as printed. All 36 bubble states converge, at
+> 3.42 % and 3.55 % AARD, which is clearly less accurate than CH4+C2 and CH4+C3
+> (about 1 %). No butane dew state has a unique PR dew pressure. The CH4+C2 and
+> CH4+C3 rows are byte-identical to before. See section E. Since
+> 21 December 2026 the app also accepts isobutane and n-butane as optional
+> components.
+
 > **Updated 1 November 2026 (engine changes P7 and P8, owner-approved).** Two
 > more refinements of the production saturation solver:
 >
@@ -240,15 +250,65 @@ CH4+C2 mean/RMS/maximum is
 0.03251196/0.05193279/0.18643184. These residuals help distinguish direct PR
 thermodynamic mismatch from outer pressure-search and branch-selection behavior.
 
+## E. Methane + isobutane and methane + n-butane
+
+These 36 states come from the same paper and the same ThermoML file as the
+CH4+C2 and CH4+C3 states, so they are **not** a second, independent source.
+They are kept in their own file, `data/experimental/may_2015_butanes_vle.csv`,
+SHA-256 `1FBC16D977DE21254FF33667689C7ED51158072B681343BB31A8E10EC1D70450`.
+The extractor, the solver and its defaults are the ones used above, with
+`kij=0` and nothing fitted.
+
+| System/direction | Source / success / failure | Pressure AARD (%) | RMS (%) | Bias (%) | Maximum (%) | Composition MAE / maximum |
+|---|---:|---:|---:|---:|---:|---:|
+| CH4+iC4 bubble | 17 / 17 / 0 | 3.421222 | 3.854289 | -3.421222 | 7.591936 | 0.00147752 / 0.00592927 |
+| CH4+iC4 production-selected dew | 17 / 0 / 17 | none | none | none | none | none |
+| CH4+nC4 bubble | 19 / 19 / 0 | 3.550211 | 3.858700 | -2.572930 | 7.762864 | 0.00128999 / 0.00302912 |
+| CH4+nC4 production-selected dew | 19 / 0 / 19 | none | none | none | none | none |
+
+**Bubble pressures.** PR under-predicts at all 17 CH4+iC4 states and at 16 of
+19 CH4+nC4 states. The error is usually larger than the measurement
+uncertainty: CH4+iC4 2/17 within 1U and 5/17 within 2U; CH4+nC4 1/19 and 3/19.
+So this is a real model error at `kij=0`, not scatter in the data. Vapour
+compositions agree better: 9/17 and 15/17 for CH4+iC4, and 19/19 for CH4+nC4.
+
+**Dew pressures.** The production solver reports none of the 36. It gives two
+reasons:
+
+- 34 states: *Multiple apparent saturation-pressure roots were observed.*
+- 2 states (CH4+nC4 007 and 016): *No trustworthy saturation-pressure bracket
+  was found.*
+
+| Diagnostic accounting | CH4+iC4 | CH4+nC4 |
+|---|---:|---:|
+| Dew states examined | 17 | 19 |
+| Zero / one / multiple roots | 0 / 0 / 17 | 2 / 1 / 16 |
+| Production success | 0 | 0 |
+| Production failures with demonstrated root | 17 | 17 |
+| Production failures with no root found in scan | 0 | 2 |
+
+Nearest available PR dew-root AARD is 4.481077% for CH4+iC4 (17 states) and
+13.085401% for CH4+nC4 (17 states, maximum 94.38%). As in section C, this is a
+retrospective diagnostic and not a prediction.
+
+Measured-state fugacity residual mean/RMS/maximum is
+0.05209354/0.06926300/0.21302180 for CH4+iC4 and
+0.08592618/0.10571645/0.26285287 for CH4+nC4.
+
+**Independent check.** `tests/test_butanes_independent_check.py` solves the
+same bubble points with a separate Peng--Robinson implementation that imports
+nothing from the engine. It reproduces every bubble pressure in this record.
+That verifies the calculation; it says nothing about the model's accuracy.
+
 ## Artifacts, limitations, and review gate
 
 `tools/run_module17_validation.py` regenerates the result CSV and machine-readable
 summary. Their SHA-256 values are currently:
 
-- result CSV: `EB924553F2F62692032C77016F5BD4B873C3ED97B5135EE84EB9990FC0CC5614`;
-- summary JSON: `033A40234745133806E827062F72D86D4EBCD6E4191116C1DB292DAE3642F465`.
+- result CSV: `EB4945FFD359C0793F23009D1B0D811598D27AD9048FBB8A74A84A9F0CD92383`;
+- summary JSON: `40FBE404D147752DE48F5E457766FEF427A70ED4F0AEE92BE3EFDBDAB1F739E7`.
 
-Coverage remains limited to two binaries, one source, its sampled domain,
+Coverage remains limited to four methane binaries, one source, its sampled domain,
 `kij=0`, and a finite diagnostic scan. No numerical T or liquid-x uncertainty
 is available. The nearest-root diagnostic is retrospective and cannot select a
 prospective production branch. No production solver issue is fixed here.

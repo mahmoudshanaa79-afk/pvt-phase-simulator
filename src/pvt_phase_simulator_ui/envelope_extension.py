@@ -14,7 +14,7 @@ Rules kept on purpose:
 * A branch is called ``reached_critical_region`` only when the engine itself stopped
   it with its near-critical guard. That is not a certified critical point; the
   Critical Point solver remains the only source of one.
-* The extension is bounded: at most one bubble attempt and three dew attempts, each
+* The extension is bounded: at most one bubble attempt and four dew attempts, each
   limited to ``MAXIMUM_POINTS`` accepted points.
 """
 
@@ -26,7 +26,7 @@ from typing import Any, Final, Literal
 
 import plotly.graph_objects as go  # type: ignore[import-untyped]
 
-from pvt_phase_simulator.eos.mixing_rules import BinaryInteractionMapping
+from pvt_phase_simulator.eos.mixing_rules import BinaryInteractionInput
 from pvt_phase_simulator.eos.phase_envelope import EnvelopeBranchKind
 from pvt_phase_simulator.eos.pseudo_arclength import (
     PseudoArclengthBranchResult,
@@ -45,6 +45,15 @@ BUBBLE_START_OFFSET_K: Final = -30.0
 #: start inside a region where the engine cannot assign phase roles is rejected by
 #: the engine; the next start is then tried.
 DEW_START_OFFSETS_K: Final = (0.0, 10.0, -10.0)
+#: Between the critical temperature and the cricondentherm a mixture has two dew
+#: pressures, so a start there is ambiguous. A cold start avoids that range, and
+#: a small first step keeps the second starting state out of it too. Mixtures
+#: with a lowest allowed temperature (CO2) start there first; the others use the
+#: bubble extension's start, and only when no other start gave a point.
+DEW_COLD_START_TEMPERATURE_STEP_K: Final = 2.0
+#: Kept above a mixture's lowest allowed temperature: the tracer works in ln T,
+#: where a start at the limit itself rounds below it.
+MINIMUM_TEMPERATURE_MARGIN_K: Final = 0.5
 NEAR_CRITICAL: Final = "near_critical"
 
 BranchName = Literal["bubble", "dew"]
@@ -96,10 +105,11 @@ def _attempt(
     mixture: FluidMixture,
     kind: EnvelopeBranchKind,
     start_temperature_k: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
+    temperature_step_k: float = INITIAL_TEMPERATURE_STEP_K,
 ) -> tuple[ExtensionAttempt, tuple[ExtensionPoint, ...]]:
     settings = PseudoArclengthSettings(
-        initial_temperature_step_k=INITIAL_TEMPERATURE_STEP_K,
+        initial_temperature_step_k=temperature_step_k,
         maximum_points=MAXIMUM_POINTS,
     )
     try:
@@ -137,14 +147,23 @@ def _extend_branch(
     mixture: FluidMixture,
     branch: BranchName,
     kind: EnvelopeBranchKind,
-    starts_k: tuple[float, ...],
-    binary_interactions: BinaryInteractionMapping | None = None,
+    starts: tuple[tuple[float, float], ...],
+    binary_interactions: BinaryInteractionInput | None = None,
+    last_resort: tuple[float, float] | None = None,
 ) -> ExtendedBranch:
+    """Try ``(start temperature, first step)`` pairs until one closes the branch.
+
+    ``last_resort`` is tried only when none of them gave a point.
+    """
+
     attempts: list[ExtensionAttempt] = []
     best_points: tuple[ExtensionPoint, ...] = ()
     best_attempt: ExtensionAttempt | None = None
-    for start in starts_k:
-        attempt, points = _attempt(mixture, kind, start, binary_interactions)
+    schedule = starts if last_resort is None else (*starts, last_resort)
+    for index, (start, step) in enumerate(schedule):
+        if index >= len(starts) and best_points:
+            break
+        attempt, points = _attempt(mixture, kind, start, binary_interactions, step)
         attempts.append(attempt)
         if points and attempt.termination_reason == NEAR_CRITICAL:
             best_points, best_attempt = points, attempt
@@ -166,24 +185,47 @@ def _extend_branch(
 def trace_extended_envelope(
     mixture: FluidMixture,
     operating_temperature_k: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
+    minimum_temperature_k: float = 0.0,
 ) -> ExtendedEnvelope:
-    """Trace both branches with the engine's pseudo-arclength continuation."""
+    """Trace both branches with the engine's pseudo-arclength continuation.
 
+    ``minimum_temperature_k`` is the lowest temperature the engine accepts for
+    this mixture (216.6 K with CO2), or 0 when it has none; no start is lower.
+    """
+
+    has_limit = minimum_temperature_k > 0.0
+    lowest = (
+        minimum_temperature_k + MINIMUM_TEMPERATURE_MARGIN_K
+        if has_limit
+        else float("-inf")
+    )
+    bubble_start = max(operating_temperature_k + BUBBLE_START_OFFSET_K, lowest)
+    dew_starts = tuple(
+        dict.fromkeys(
+            (max(operating_temperature_k + offset, lowest), INITIAL_TEMPERATURE_STEP_K)
+            for offset in DEW_START_OFFSETS_K
+        )
+    )
+    cold = (
+        lowest if has_limit else bubble_start,
+        DEW_COLD_START_TEMPERATURE_STEP_K,
+    )
     return ExtendedEnvelope(
         bubble=_extend_branch(
             mixture,
             "bubble",
             EnvelopeBranchKind.BUBBLE,
-            (operating_temperature_k + BUBBLE_START_OFFSET_K,),
+            ((bubble_start, INITIAL_TEMPERATURE_STEP_K),),
             binary_interactions,
         ),
         dew=_extend_branch(
             mixture,
             "dew",
             EnvelopeBranchKind.DEW,
-            tuple(operating_temperature_k + offset for offset in DEW_START_OFFSETS_K),
+            (cold, *dew_starts) if has_limit else dew_starts,
             binary_interactions,
+            last_resort=None if has_limit else cold,
         ),
     )
 

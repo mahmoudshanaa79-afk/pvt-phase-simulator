@@ -18,7 +18,7 @@ from pvt_phase_simulator.experimental_validation import (
     load_experimental_vle_dataset,
 )
 from pvt_phase_simulator_ui.adapters import (
-    COMPONENTS,
+    ALL_COMPONENTS,
     load_module17_records,
 )
 from pvt_phase_simulator_ui.units import PressureUnit, pressure_from_pa
@@ -78,7 +78,7 @@ def _property_records(component: Component) -> tuple[ComponentPropertyProvenance
 def _verified_component_names() -> tuple[str, ...]:
     return tuple(
         component.name
-        for component in COMPONENTS
+        for component in ALL_COMPONENTS
         if _property_records(component)
         and all(
             record.status is PropertySourceStatus.VERIFIED
@@ -89,7 +89,7 @@ def _verified_component_names() -> tuple[str, ...]:
 
 def _property_sources() -> tuple[RecordedSource, ...]:
     sources: dict[tuple[str, str, str | None], RecordedSource] = {}
-    for component in COMPONENTS:
+    for component in ALL_COMPONENTS:
         for record in _property_records(component):
             name = record.source_reference_name or "Unspecified source"
             citation = (
@@ -103,7 +103,9 @@ def _property_sources() -> tuple[RecordedSource, ...]:
     return tuple(sources.values())
 
 
-def _validation_system_name(system_id: str) -> str:
+def validation_system_name(system_id: str) -> str:
+    """Display name of a record system, for example Methane + Ethane."""
+
     component_ids = SYSTEM_COMPONENTS.get(system_id)
     if component_ids is None:
         return system_id
@@ -129,9 +131,7 @@ def load_model_scope(repository_root: Path) -> ModelScope:
         verified_component_names=_verified_component_names(),
         interaction_policy=BinaryInteractionPolicy.DEFAULT_ZERO,
         validation_state_count=len(records),
-        validation_system_names=tuple(
-            _validation_system_name(item) for item in systems
-        ),
+        validation_system_names=tuple(validation_system_name(item) for item in systems),
         validation_temperature_range_k=(min(temperatures), max(temperatures)),
         validation_pressure_range_pa=(min(pressures_pa), max(pressures_pa)),
         property_sources=_property_sources(),
@@ -141,4 +141,15 @@ def load_model_scope(repository_root: Path) -> ModelScope:
             source.doi,
         ),
         validation_artifact=VALIDATION_ARTIFACT,
+    )
+
+
+def validation_dataset_sentence(scope: ModelScope) -> str:
+    """Say which measured systems the record holds."""
+
+    names = scope.validation_system_names
+    listed = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
+    return (
+        f"Existing experimental dataset: {scope.validation_state_count} measured "
+        f"VLE states of {listed}."
     )

@@ -12,10 +12,11 @@ run it.
 - [Streamlit application: pages, behaviour, deployment](STREAMLIT_APPLICATION.md)
 - [Experimental VLE validation (Module 17)](EXPERIMENTAL_VALIDATION.md)
 - [Dew-branch investigation](DEW_INVESTIGATION.md)
-- [Engine change proposals P1–P11](ENGINE_CHANGE_PROPOSALS.md)
+- [Engine change proposals P1–P14](ENGINE_CHANGE_PROPOSALS.md)
 - [Validation framework](VALIDATION_FRAMEWORK.md)
 - [Pure-component saturation check](PURE_COMPONENT_SATURATION.md)
 - [Optional volume translation (Péneloux, P11)](VOLUME_TRANSLATION.md)
+- [Reservoir oil: C7+, densities and laboratory tests](RESERVOIR_OIL.md)
 - [Next components: butanes proposal](NEW_COMPONENTS_PROPOSAL.md) and
   [butanes admission plan](BUTANES_ADMISSION_PLAN.md)
 - [CO2 and N2 admission plan (documentation only)](CO2_N2_ADMISSION_PLAN.md)
@@ -36,9 +37,14 @@ run it.
 ### Investigations (evidence behind decisions)
 
 - [kij study (P6)](investigations/kij_study.md)
+- [Butane study: kij and the dew question](investigations/butane_study.md)
 - [Extended-envelope survey](investigations/envelope_survey.md)
 - [Validation with and without Newton refinement (P4)](investigations/validation_newton_comparison.md)
 - [App performance, before and after P9](investigations/app_performance.md)
+- [Fitted kij for gas pairs](investigations/fitted_kij_study.md)
+- [Restarting a failed flash (P13)](investigations/flash_restart_study.md)
+- [Peng–Robinson and GERG-2008 against the same data](investigations/reference_model_study.md)
+- [Reservoir oil against three laboratory reports](investigations/reservoir_oil_study.md)
 - [Usability review](investigations/usability_review.md)
 - [Health check, November 2026](investigations/health_check_2026_11.md)
 - The CSV and JSON files next to them are the data each study reads.

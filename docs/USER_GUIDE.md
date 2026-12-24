@@ -18,7 +18,10 @@ On a phone the sidebar starts closed; open it with **»** at the top left.
 In the sidebar:
 
 1. Choose an **Example case**, or type a composition in mol % for methane,
-   ethane and propane. The composition must add up to 100 %. The app refuses
+   ethane and propane. For isobutane or n-butane, open **More components:
+   butanes** and read the note on accuracy; for CO2, nitrogen or H2S, open
+   **More components: CO2, N2, H2S**. Mixtures with CO2 need at least 216.6 K.
+   The composition must add up to 100 %. The app refuses
    other totals instead of rescaling them.
 2. Enter the temperature and pressure. **Display and entry units** lets you
    choose K, °C or °F and Pa, MPa, bar or psi. The engine always works in K
@@ -47,17 +50,33 @@ the answer to the new inputs.
 ## 4. Other pages
 
 - **Phase Envelope.** Press **RUN PHASE ENVELOPE**. The first run of a case is
-  the slowest, and the page states how long to expect. The plot shows the
+  the slowest, and the page states how long to expect. The curve appears first,
+  while the rest is still running. The plot shows the
   bubble and dew curves, the extended trace towards the critical region and
   your operating point. A branch that stops early says why. The envelope is
   called closed only when both extended branches reach the engine's
   near-critical guard.
 - **Critical Point.** **RUN CRITICAL SOLVER** looks for the mixture critical
-  point from a seed. Only a *converged* result is a certified critical point.
+  point. The solver needs a start close to the answer, so the app follows the
+  dew curve, then the bubble curve, to its near-critical end and starts there;
+  your temperature and pressure are tried last. The page lists every start and
+  its outcome. Only a *converged* result is a certified critical point. Mixtures
+  of very similar components, such as the two butanes, may find none.
   **RUN CRITICALITY MAP** shows the stability curvature around it.
 - **Engineering Sweeps.** Choose pressure or temperature, set the bounds and
   press **RUN SWEEP**. Each point is an ordinary flash. A failed point stays
   failed, and the line breaks there instead of joining across it.
+- **Reservoir Oil.** A real oil with C7+, with its own inputs: the sidebar mixture
+  is not used. Choose a published oil, or *My own analysis* to type a laboratory
+  analysis, and press **RUN LAB TESTS**. Lines are calculated and circles are
+  measured. *Match the measured bubble point* changes one number until the bubble
+  point is right; without a measured one, expect it 8 to 10 % too low. The page
+  says how close each quantity is to real reports.
+- **Second Model.** **COMPARE BOTH MODELS** calculates the bubble and dew
+  pressure at your temperature with Peng–Robinson and with GERG-2008, a much
+  longer equation made for natural gases, and shows the difference. It can take
+  a minute with several components. A model without a verified answer says so.
+  Every other page uses Peng–Robinson only.
 - **Validation.** **GENERATE VALIDATION FIGURES** draws the protected
   comparison with the measured May et al. (2015) data, always at kij = 0.
   The *Further evidence* tabs show the dew-conditioning study, the Newton

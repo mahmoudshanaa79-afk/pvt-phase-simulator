@@ -7,6 +7,26 @@ the phase behaviour of light-hydrocarbon mixtures. It is an educational and
 portfolio project: every result states its status and the engine's own reason,
 and every number shown to students is recomputed from the engine by a test.
 
+![A phase envelope drawn by OpenPhase: bubble curve, dew curve and the operating point](docs/images/phase_envelope.png)
+
+*The phase envelope of 50 % methane + 50 % propane. The cross is the submitted
+state, 300 K and 5 MPa: inside the envelope, so gas and liquid coexist.*
+
+**In short**
+
+- Give it a mixture, a temperature and a pressure. It says whether you get gas,
+  liquid or both, and how much of each.
+- Eight components: methane to n-butane, CO2, N2 and H2S.
+- A separate page for a real reservoir oil with C7+: bubble point, density and
+  three standard laboratory tests, compared with three published reports.
+- Compared with 1521 measured bubble pressures of gas mixtures from 28 published
+  papers: 4.6 % average error, with each paper left out of the fit when it is
+  tested.
+- About one measured state in ten has no converged answer. The app then shows the
+  solver's own reason instead of a guess.
+
+![The Overview page of the app after a flash calculation](docs/images/overview.png)
+
 - **Public app:** <https://pvt-phase-simulator-wpykmumyxwefbv3prht7gv.streamlit.app/>
   (Streamlit Community Cloud, served from `master`; it can take a minute to
   wake up).
@@ -31,10 +51,11 @@ and every number shown to students is recomputed from the engine by a test.
 
 - **Not commercial PVT software**, and not a substitute for engineering
   review.
-- Not a reservoir-fluid characterisation tool: no C7+ or pseudo-components,
-  no CCE/CVD, separators or depletion, and no EOS tuning.
+- Not a full reservoir-fluid package. The Reservoir Oil page covers black oils
+  only, with one adjustable number: no gas condensates, no constant-volume
+  depletion, no viscosity and no general EOS tuning.
 - Not a three-phase or multiphase flash.
-- Not a density tool. Plain PR saturated-liquid densities are off by up to about 13 %.
+- Not a density tool for its eight components. Plain PR saturated-liquid densities are off by up to about 13 %.
   An optional, display-only volume translation narrows the average error for
   pure saturated liquids, but no mixture density has been validated
   ([`docs/VOLUME_TRANSLATION.md`](docs/VOLUME_TRANSLATION.md)).
@@ -63,6 +84,8 @@ The app opens in your browser. Pick an example in the sidebar, press
 | Phase Envelope | Bubble and dew curves, the optional extended trace towards the critical region, and the operating point |
 | Critical Point | The certified critical-point solver and a criticality map |
 | Engineering Sweeps | Flash results over a pressure or temperature range; failed points stay failed |
+| Reservoir Oil | A real oil with C7+: constant composition expansion, differential liberation and separator test, beside published laboratory data |
+| Second Model | Bubble and dew pressure from Peng–Robinson and from GERG-2008, side by side |
 | Validation | The protected comparison with measured data, plus further evidence tabs |
 | Diagnostics | Solver codes and engine messages in plain language |
 
@@ -94,6 +117,8 @@ at kij = 0:
 |---|---|---|
 | methane + ethane | 1.02 % AARD, 17 of 17 states | 8 of 17 states |
 | methane + propane | 1.01 % AARD, 23 of 23 states | 1 of 23 states |
+| methane + isobutane | 3.42 % AARD, 17 of 17 states | 0 of 17 states |
+| methane + n-butane | 3.55 % AARD, 19 of 19 states | 0 of 19 states |
 
 Most dew failures are not solver crashes. At those states PR itself has two
 dew pressures, and the engine reports *inconclusive* instead of picking one
@@ -105,19 +130,58 @@ dew pressures, and the engine reports *inconclusive* instead of picking one
 - the equations and where each is implemented:
   [`docs/EQUATIONS.md`](docs/EQUATIONS.md).
 
+### Reservoir oil
+
+Three published laboratory reports, average error from the best oil to the
+worst ([method and weak points](docs/RESERVOIR_OIL.md)):
+
+![The Reservoir Oil page: calculated lines and measured points of a laboratory report](docs/images/reservoir_oil.png)
+
+*A Core Laboratories report, bubble point matched. The volumes follow the
+measurements; the gas in solution, Rs, is too high.*
+
+| Quantity | Error, no tuning | Error, bubble point matched |
+|---|---|---|
+| Bubble-point pressure | 8.1 to 10.2 % | matched |
+| Volume below the bubble point | 2.3 to 2.4 % | 0.2 to 0.3 % |
+| Oil density | 0.9 to 1.7 % | 0.9 to 1.9 % |
+| Bo, differential test | 4.3 to 5.1 % | 3.4 to 4.3 % |
+| Rs, differential test | 16.2 to 33.8 % | 12.7 to 29.1 % |
+| Bo, separator test | 0.2 to 2.1 % | 0.6 to 2.5 % |
+| Gas/oil ratio, separator test | 0.6 to 3.0 % | 0.9 to 3.1 % |
+
+Rs in the differential test is the weak point. Three oils are few, and none is a
+heavy oil.
+
 ## Known limits
 
-- **One experimental source.** Every validation state comes from May et al.
-  (2015).
+- **One source in the protected validation record.** Its states all come from
+  May et al. (2015). Other laboratories are compared in separate studies: the
+  gas pairs below, and
+  [three more hydrocarbon data sets](docs/investigations/independent_vle_check.md)
+  (methane + ethane down to 126 K, 3.09 %; propane + n-butane, 0.76 %; propane +
+  isobutane, 0.40 %; average bubble-pressure errors at kij = 0).
 - **Dew pressures** are often not unique in PR near the maximum vapour
   composition. The app then reports none, by design.
-- **Three components only.** Isobutane and n-butane are prepared on a draft
-  branch but wait for the owner's check of the published constants
-  ([`docs/BUTANES_ADMISSION_PLAN.md`](docs/BUTANES_ADMISSION_PLAN.md)).
+- **Eight components.** Methane, ethane and propane; optionally isobutane and
+  n-butane (sidebar, *More components: butanes*) and CO2, N2 and H2S (*More
+  components: CO2, N2, H2S*). Bubble pressures of methane + butane are less
+  accurate, and mixtures of a butane with ethane have not been compared with data.
+- **CO2, N2 and H2S pairs use a fitted or a predicted kij.** Eight of the 18
+  pairs use a kij fitted to published measurements, because it was better on data
+  left out of the fit; the others use the predicted PPR78 kij, which changes with
+  temperature. On 1521 measured two-component bubble pressures, each tested with
+  its own paper left out of the fit, the error is 4.6 % on average (median
+  2.5 %), against 5.4 % for PPR78 alone; on 234 three-component states it is
+  3.6 %, against 6.4 %. About one state in ten, mostly near the critical point,
+  has no converged answer
+  ([`docs/investigations/fitted_kij_study.md`](docs/investigations/fitted_kij_study.md)).
+  Mixtures with CO2 are refused below 216.6 K, where solid CO2 can form.
 - **Near a critical point**, the stability test can wrongly call a state
   stable. Treat near-critical classifications with caution.
 - **The first phase envelope of a case is slow** (the page states the expected
-  time). Running the same case again is answered from a cache.
+  time). The curve itself is shown first, while the rest is still running.
+  Running the same case again is answered from a cache.
 - The extended envelope can stop early. When it does, it shows the engine's
   reason and the envelope is not called closed.
 

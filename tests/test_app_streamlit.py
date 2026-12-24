@@ -17,6 +17,7 @@ from streamlit.testing.v1 import AppTest
 import pvt_phase_simulator_ui
 import pvt_phase_simulator_ui.styles
 from pvt_phase_simulator.eos.flash import FlashConvergenceStatus
+from pvt_phase_simulator.experimental_validation import butanes_admitted
 from pvt_phase_simulator_ui import app as ui_app
 from pvt_phase_simulator_ui import views
 from pvt_phase_simulator_ui.adapters import (
@@ -88,6 +89,13 @@ def test_streamlit_apptest_starts_and_exposes_explicit_form_boundary() -> None:
         "kij C1–C2 (not in mixture)",
         "kij C1–C3",
         "kij C2–C3 (not in mixture)",
+        # The optional butanes (collapsed), zero unless entered.
+        "Isobutane (mol %)",
+        "n-Butane (mol %)",
+        # The optional gases (collapsed), zero unless entered.
+        "Carbon dioxide, CO2 (mol %)",
+        "Nitrogen, N2 (mol %)",
+        "Hydrogen sulfide, H2S (mol %)",
     ]
     assert [button.label for button in app.button] == ["Load case", "RUN FLASH"]
     assert app.button[0].disabled
@@ -268,14 +276,27 @@ def test_overview_exposes_repository_backed_model_and_limitations_panel() -> Non
 def test_model_scope_reads_recorded_component_and_validation_provenance() -> None:
     scope = load_model_scope(ROOT)
 
-    assert scope.verified_component_names == ("Methane", "Ethane", "Propane")
-    assert scope.validation_state_count == 40
+    # The butanes are in the validation record and optional in the app.
+    admitted = butanes_admitted()
+    assert scope.verified_component_names == (
+        "Methane",
+        "Ethane",
+        "Propane",
+        "Isobutane",
+        "n-Butane",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen sulfide",
+    )
+    assert scope.validation_state_count == (76 if admitted else 40)
     assert scope.validation_system_names == (
         "Methane + Ethane",
         "Methane + Propane",
-    )
+    ) + (("Methane + Isobutane", "Methane + n-Butane") if admitted else ())
     assert scope.validation_temperature_range_k == (203.22, 283.38)
-    assert scope.validation_pressure_range_mpa == (0.891, 8.32)
+    assert scope.validation_pressure_range_mpa == (
+        (0.891, 10.132) if admitted else (0.891, 8.32)
+    )
     assert {source.doi for source in scope.property_sources} == {
         "10.1021/acs.jced.5c00110"
     }
@@ -300,6 +321,11 @@ def test_example_selection_populates_inputs_without_populating_results() -> None
         0.0,  # kij C1–C2
         0.0,  # kij C1–C3
         0.0,  # kij C2–C3
+        0.0,  # isobutane
+        0.0,  # n-butane
+        0.0,  # CO2
+        0.0,  # N2
+        0.0,  # H2S
     ]
     assert app.session_state["submitted_inputs"] is None
     assert app.session_state["results"] == {}
@@ -328,6 +354,8 @@ def test_every_navigation_page_renders_without_hidden_calculation() -> None:
         "phase_envelope.py": "Phase envelope",
         "critical_point.py": "Critical point",
         "engineering_sweeps.py": "Engineering sweeps",
+        "reservoir_oil.py": "Reservoir oil",
+        "second_model.py": "Second model (GERG-2008)",
         "validation.py": "Validation",
         "diagnostics.py": "Diagnostics",
     }
@@ -591,7 +619,7 @@ def test_navigation_module21_reuse_and_no_deprecated_width_argument() -> None:
     )
     assert "st.navigation" in app_source
     assert 'position="sidebar"' in app_source
-    assert app_source.count("st.Page(") == 6
+    assert app_source.count("st.Page(") == 8
     assert "st.form(" in app_source
     assert "st.form_submit_button(" in app_source
     assert "plot_phase_envelope(" in view_source

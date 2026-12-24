@@ -84,6 +84,8 @@ PAGES = (
     ("Phase Envelope", "Phase envelope", "phase_envelope"),
     ("Critical Point", "Critical point", "critical_point"),
     ("Engineering Sweeps", "Engineering sweeps", "engineering_sweeps"),
+    ("Reservoir Oil", "Reservoir oil", "reservoir_oil"),
+    ("Second Model", "Second model (GERG-2008)", "second_model"),
     ("Validation", "Validation", "validation"),
     ("Diagnostics", "Diagnostics", "diagnostics"),
 )

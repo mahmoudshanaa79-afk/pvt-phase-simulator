@@ -21,7 +21,6 @@ from pvt_phase_simulator.eos.critical_point import (
     CriticalPointScanSettings,
     MixtureCriticalPointResult,
     scan_mixture_criticality,
-    solve_mixture_critical_point,
 )
 from pvt_phase_simulator.eos.flash import TwoPhaseFlashResult
 from pvt_phase_simulator.eos.phase_envelope import (
@@ -36,6 +35,7 @@ from pvt_phase_simulator.eos.saturation_pressure import (
     SaturationStatus,
     calculate_saturation_pressure,
 )
+from pvt_phase_simulator.fluid_models import FluidMixture
 from pvt_phase_simulator.plotting import (
     CompositionDisplay,
     plot_critical_solver_conditioning,
@@ -54,7 +54,8 @@ from pvt_phase_simulator.plotting import (
     PressureUnit as PlotPressureUnit,
 )
 from pvt_phase_simulator_ui.adapters import (
-    COMPONENT_NAMES,
+    CARBON_DIOXIDE_INDEX,
+    GAS_PAIRS_ASSUMPTION,
     MAXIMUM_PRESSURE_PA,
     MAXIMUM_TEMPERATURE_K,
     MINIMUM_PRESSURE_PA,
@@ -68,9 +69,16 @@ from pvt_phase_simulator_ui.adapters import (
     location_relative_to_envelope,
     stability_verdict_note,
     status_text,
+    uses_user_kij,
+    validation_error_by_system,
     validation_pressure_error_summary,
 )
 from pvt_phase_simulator_ui.context import session, unit_preferences
+from pvt_phase_simulator_ui.critical_start import (
+    CriticalPointSearch,
+    CriticalStartAttempt,
+    find_critical_point,
+)
 from pvt_phase_simulator_ui.envelope_extension import (
     CLOSURE_NOTE,
     DISPLAY_ONLY_NOTE,
@@ -88,7 +96,12 @@ from pvt_phase_simulator_ui.exports import (
     export_sweep_csv_bytes,
 )
 from pvt_phase_simulator_ui.learn import render_learn_panel
-from pvt_phase_simulator_ui.model_scope import ModelScope, load_model_scope
+from pvt_phase_simulator_ui.model_scope import (
+    ModelScope,
+    load_model_scope,
+    validation_dataset_sentence,
+    validation_system_name,
+)
 from pvt_phase_simulator_ui.reports import export_engineering_report_html
 from pvt_phase_simulator_ui.solver_codes import (
     CODE_GLOSSARY,
@@ -398,10 +411,37 @@ START_HERE: Final = (
 #: after P9 (78-107 s before; median of 3 on a 2.1 GHz machine,
 #: docs/investigations/app_performance_after_p9.csv), longer on a shared server.
 #: tests/test_app_usability.py checks the note against that file.
+EMPTY_ENVELOPE_NOTE: Final = (
+    "No chart: the solver accepted no point on either branch near this "
+    "temperature. Its reason for each branch is given below. A temperature "
+    "between the components' boiling points usually gives an envelope."
+)
 ENVELOPE_TIME_NOTE: Final = (
+    "The curve appears first, while the rest is still running. "
     "The first run of a case takes about one to three minutes, depending on how "
-    "busy the server is; running the same case again is answered from the cache "
-    "at once."
+    "busy the server is. With CO2, N2 or H2S it takes several minutes, and about "
+    "20 minutes with all eight components. Running the same case again is "
+    "answered from the cache at once."
+)
+
+
+#: Shown above the first view of the curve while the slower part still runs.
+ENVELOPE_PREVIEW_NOTE: Final = (
+    "**First view.** This is the extended curve from this run. The standard trace, "
+    "which exports and the report use, is still running; the full results replace "
+    "this view when it finishes."
+)
+
+
+CRITICAL_START_NOTE: Final = (
+    "The solver needs a start close to the answer, so the app follows the dew curve, "
+    "then the bubble curve, towards the critical region and starts from where the "
+    "engine stops the curve. The submitted temperature and pressure are tried last. "
+    "Every start is listed with its outcome."
+)
+CRITICAL_TIME_NOTE: Final = (
+    "This usually takes seconds, and longer for mixtures of very similar components "
+    "such as the two butanes, where every start may fail."
 )
 
 
@@ -414,6 +454,21 @@ def phase_split_text(liquid: float | None, vapor: float | None) -> str:
 #: Plotly titles never wrap. Beyond this length a "Name — detail" title is split
 #: onto two lines so it stays inside the figure at phone width.
 TITLE_WRAP_LENGTH: Final = 32
+TITLE_DETAIL_LINE_LENGTH: Final = 64
+
+
+def _wrapped_figure_text(text: str, width: int) -> str:
+    """Break figure text into lines: Plotly cuts off a line that is too long.
+
+    Lines end only after a space or a slash, and no character is dropped.
+    """
+
+    lines = [""]
+    for part in re.findall(r"[^ /]*[ /]?", text):
+        if lines[-1] and len(lines[-1]) + len(part.rstrip()) > width:
+            lines.append("")
+        lines[-1] += part
+    return "<br>".join(lines)
 
 
 def _responsive_title(figure: Any) -> Any:
@@ -425,6 +480,8 @@ def _responsive_title(figure: Any) -> Any:
     head, separator, tail = text.partition(" — ")
     if not separator:
         return figure
+    tail = _wrapped_figure_text(tail, TITLE_DETAIL_LINE_LENGTH)
+    extra_lines = tail.count("<br>")
     wrapped = go.Figure(figure)
     bottom = wrapped.layout.margin.b or 0
     wrapped.update_layout(
@@ -438,7 +495,7 @@ def _responsive_title(figure: Any) -> Any:
             "xanchor": "left",
             "x": 0.0,
         },
-        margin={"t": 96, "b": max(bottom, 150)},
+        margin={"t": 96 + 18 * extra_lines, "b": max(bottom, 150)},
     )
     return wrapped
 
@@ -484,34 +541,19 @@ def add_operating_point(
     return figure
 
 
-def _annotate_missing_envelope_branches(
-    figure: Any, result: PhaseEnvelopeResult
-) -> Any:
-    missing = tuple(
-        branch
+def _missing_envelope_branch_notes(result: PhaseEnvelopeResult) -> tuple[str, ...]:
+    """Say which branch has no curve, with the solver's own reason.
+
+    Shown above the chart: a box inside it hid the operating point and was cut
+    off on a narrow screen.
+    """
+
+    return tuple(
+        f"{status_text(branch.branch_kind)} branch not plotted — "
+        f"{status_text(branch.termination_reason)}: {branch.termination_message}"
         for branch in (result.bubble_branch, result.dew_branch)
         if not branch.points
     )
-    for index, branch in enumerate(missing):
-        branch_name = status_text(branch.branch_kind)
-        reason = status_text(branch.termination_reason)
-        figure.add_annotation(
-            x=0.01,
-            y=0.99 - 0.1 * index,
-            xref="paper",
-            yref="paper",
-            xanchor="left",
-            yanchor="top",
-            showarrow=False,
-            align="left",
-            text=(
-                f"{branch_name} branch not plotted — {reason}: "
-                f"{branch.termination_message}"
-            ),
-            borderpad=5,
-            bgcolor="rgba(255,255,255,0.9)",
-        )
-    return figure
 
 
 def _stale(name: str, inputs: ScientificInputs | None) -> bool:
@@ -546,7 +588,14 @@ def _status_rows(rows: list[tuple[str, object, str]]) -> None:
     )
 
 
+def _names(mixture: FluidMixture) -> tuple[str, ...]:
+    """Component names of a result, in the order of its compositions."""
+
+    return tuple(item.component.name for item in mixture.components)
+
+
 def _composition_table(result: TwoPhaseFlashResult) -> None:
+    names = _names(result.feed_mixture)
     rows: dict[str, tuple[float, ...]] = {
         "Feed": tuple(
             100.0 * item.mole_fraction for item in result.feed_mixture.components
@@ -559,11 +608,11 @@ def _composition_table(result: TwoPhaseFlashResult) -> None:
     if result.vapor_phase is not None:
         rows["Vapor"] = tuple(100.0 * value for value in result.vapor_phase.composition)
     st.dataframe(
-        pd.DataFrame(rows, index=COMPONENT_NAMES).T,
+        pd.DataFrame(rows, index=names).T,
         width="stretch",
         column_config={
             name: st.column_config.NumberColumn(name, format="%.6g mol %%")
-            for name in COMPONENT_NAMES
+            for name in names
         },
     )
 
@@ -596,7 +645,7 @@ def _flash_details(result: TwoPhaseFlashResult) -> None:
         ]
     )
     component_rows: list[dict[str, object]] = []
-    for index, name in enumerate(COMPONENT_NAMES):
+    for index, name in enumerate(_names(result.feed_mixture)):
         component_rows.append(
             {
                 "Component": name,
@@ -674,7 +723,7 @@ def _render_model_scope_panel() -> None:
     scope = _model_scope()
     units = unit_preferences()
     components = ", ".join(scope.verified_component_names)
-    systems = " and ".join(scope.validation_system_names)
+    systems = ", ".join(scope.validation_system_names)
     temperature_min, temperature_max = (
         _display_temperature(value, units)
         for value in scope.validation_temperature_range_k
@@ -693,13 +742,18 @@ def _render_model_scope_panel() -> None:
                 "record and Learn mode use kij = 0."
             )
         else:
-            interactions = "No fitted interaction parameters are used."
+            interactions = (
+                "No fitted interaction parameters are used for hydrocarbon pairs."
+            )
         st.markdown(
             f"**Model.** {scope.eos_name} for {len(scope.verified_component_names)} "
             f"property-verified components: **{components}**. The default "
             "interaction policy is "
             f"`{scope.interaction_policy.value}`: every omitted off-diagonal "
-            f"binary interaction is **kij = 0**. {interactions}"
+            f"binary interaction is **kij = 0**, except that pairs with CO2, N2 "
+            "or H2S use a **kij fitted to measurements** where it was better on "
+            "data left out of the fit, and the predicted **PPR78 kij(T)** "
+            f"otherwise. {interactions}"
         )
         st.markdown(
             "**Supported calculations.** Phase stability and isothermal flash; "
@@ -804,7 +858,7 @@ def render_overview(inputs: ScientificInputs | None) -> None:
     state_columns[2].metric("Model", "Peng-Robinson")
     state_columns[3].metric(
         "Interactions",
-        "kij = 0" if _result_assumption("flash") == "kij = 0" else "user-supplied kij",
+        _interaction_label(_result_assumption("flash")),
     )
     _kij_result_note("flash")
     phase_columns = st.columns(4, vertical_alignment="center")
@@ -920,7 +974,11 @@ def render_overview(inputs: ScientificInputs | None) -> None:
 
 @st.cache_resource(show_spinner=False, max_entries=LARGE_RESULT_CACHE_ENTRIES)
 def _calculate_envelope(inputs: ScientificInputs) -> PhaseEnvelopeResult:
-    start_temperature_k = inputs.temperature_k - 30.0
+    # Never start below the lowest temperature the engine accepts for this
+    # mixture (216.6 K with CO2); the branches may still stop there.
+    start_temperature_k = max(
+        inputs.temperature_k - 30.0, inputs.minimum_model_temperature_k
+    )
     settings = EnvelopeContinuationSettings(
         target_temperature_k=inputs.temperature_k + 30.0,
         initial_temperature_step_k=5.0,
@@ -969,6 +1027,16 @@ def _result_assumption(name: str) -> str:
     return binary_interaction_assumption(signature[0], signature[3])
 
 
+def _interaction_label(assumption: str) -> str:
+    """Short label of a result's kij: none, the user's, or the gas pairs'."""
+
+    if assumption.startswith("user-supplied"):
+        return "user-supplied kij"
+    if GAS_PAIRS_ASSUMPTION in assumption:
+        return "Fitted or PPR78 for gas pairs"
+    return "kij = 0"
+
+
 def _result_metadata(name: str) -> str:
     assumption = _result_assumption(name)
     if assumption == "kij = 0":
@@ -979,12 +1047,19 @@ def _result_metadata(name: str) -> str:
 def _kij_result_note(name: str) -> None:
     """Say so beside any result calculated with a user-supplied kij."""
 
-    assumption = _result_assumption(name)
-    if assumption != "kij = 0":
+    signature = cast(dict[str, Any], session().get("result_signatures", {})).get(name)
+    if not signature or len(signature) < 4:
+        return
+    if uses_user_kij(signature[0], signature[3]):
         st.warning(
-            f"Calculated with {assumption}. A non-zero kij is a fitted, "
-            "non-predictive choice; kij = 0 is the validated default.",
+            f"Calculated with {_result_assumption(name)}. A user-supplied kij is "
+            "a fitted, non-predictive choice; kij = 0 is the validated default.",
             icon=":material/tune:",
+        )
+    elif len(signature[0]) > CARBON_DIOXIDE_INDEX:
+        st.info(
+            f"Calculated with {_result_assumption(name)}.",
+            icon=":material/science:",
         )
 
 
@@ -1023,7 +1098,9 @@ def _incipient_text(result: SaturationPressureResult) -> str:
     composition = " / ".join(
         f"{name} {100.0 * value:.4g}"
         for name, value in zip(
-            COMPONENT_NAMES, result.incipient_composition, strict=True
+            _names(result.feed_mixture),
+            result.incipient_composition,
+            strict=True,
         )
     )
     return f"Incipient {phase}: {composition} mol % · "
@@ -1067,6 +1144,25 @@ def _calculate_extended_envelope(inputs: ScientificInputs) -> ExtendedEnvelope:
         inputs.mixture(),
         inputs.temperature_k,
         binary_interactions=inputs.binary_interactions(),
+        minimum_temperature_k=inputs.minimum_model_temperature_k,
+    )
+
+
+def _envelope_preview_figure(
+    extension: ExtendedEnvelope, inputs: ScientificInputs, units: UnitPreferences
+) -> go.Figure | None:
+    """The extended curve alone, or ``None`` when neither branch has a point."""
+
+    if not (extension.bubble.points or extension.dew.points):
+        return None
+    figure = add_operating_point(
+        add_extended_branches(go.Figure(), extension),
+        inputs.temperature_k,
+        inputs.pressure_pa,
+    )
+    figure.update_layout(title="Phase Envelope — first view", hovermode="closest")
+    return _presentation_figure(
+        figure, units, x_quantity="temperature", y_quantity="pressure"
     )
 
 
@@ -1090,30 +1186,48 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
         begin_result_attempt(session(), "envelope")
         begin_result_attempt(session(), "envelope_extension")
         begin_result_attempt(session(), "saturation")
-        with st.status("Tracing bubble and dew branches…", expanded=True) as status:
-            status.write(
-                "Cold-starting below the operating point, then continuing both "
-                "branches through its temperature."
-            )
+        preview = st.empty()  # above the status box, so the curve is on screen
+        status = st.status("Tracing bubble and dew branches…", expanded=True)
+        with status:
             status.write(ENVELOPE_TIME_NOTE)
             status.caption("An unchanged submitted case reuses the bounded UI cache.")
+            # The extension takes seconds and the standard trace much longer, so
+            # the extension runs first and its curve is shown while the rest runs.
+            status.write("Following both branches through their turning points…")
+            extension_result: ExtendedEnvelope | None = None
+            extension_failure: str | None = None
+            try:
+                extension_result = _calculate_extended_envelope(action_inputs)
+            except Exception as error:  # noqa: BLE001 - the envelope stays valid
+                LOGGER.exception("Unexpected failure extending the phase envelope")
+                extension_failure = failure_with_engine_reason(
+                    EXTENSION_ACTION_FAILURE, error
+                )
+            if extension_result is not None:
+                first_view = _envelope_preview_figure(
+                    extension_result, action_inputs, units
+                )
+                if first_view is not None:
+                    with preview.container():
+                        st.caption(ENVELOPE_PREVIEW_NOTE)
+                        _wide_chart(first_view, key="phase_envelope_preview_chart")
+            status.write(
+                "Running the standard trace: cold-starting below the operating "
+                "point, then continuing both branches through its temperature."
+            )
             try:
                 result = _calculate_envelope(action_inputs)
                 store_result(session(), "envelope", result, action_inputs)
-                status.write("Extending both branches through their turning points…")
-                try:
+                if extension_failure is None:
                     store_result(
                         session(),
                         "envelope_extension",
-                        _calculate_extended_envelope(action_inputs),
+                        extension_result,
                         action_inputs,
                     )
-                except Exception as error:  # noqa: BLE001 - the envelope stays valid
-                    LOGGER.exception("Unexpected failure extending the phase envelope")
+                else:
                     store_result_action_failure(
-                        session(),
-                        "envelope_extension",
-                        failure_with_engine_reason(EXTENSION_ACTION_FAILURE, error),
+                        session(), "envelope_extension", extension_failure
                     )
                 status.write("Solving bubble and dew pressure at the operating point…")
                 try:
@@ -1139,6 +1253,7 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
                     failure_with_engine_reason(ENVELOPE_ACTION_FAILURE, error),
                 )
                 status.update(label="Envelope trace failed", state="error")
+        preview.empty()
     _action_requirement(action_inputs)
     raw = get_result(session(), "envelope")
     if raw is None:
@@ -1162,32 +1277,35 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
     )
     if result_is_stale(session(), "envelope_extension", inputs):
         extension = None
-    envelope_figure = _neutral_dew_stop_label(
-        plot_phase_envelope(
-            result,
-            pressure_unit=PlotPressureUnit.PA,
-            critical_point=critical,
-            metadata={"model": _result_metadata("envelope")},
+    if result.bubble_branch.points or result.dew_branch.points:
+        envelope_figure = _neutral_dew_stop_label(
+            plot_phase_envelope(
+                result,
+                pressure_unit=PlotPressureUnit.PA,
+                critical_point=critical,
+                metadata={"model": _result_metadata("envelope")},
+            )
         )
-    )
-    if extension is not None:
-        envelope_figure = add_extended_branches(envelope_figure, extension)
-    if inputs is not None and not result_is_stale(session(), "envelope", inputs):
-        envelope_figure = add_operating_point(
-            envelope_figure, inputs.temperature_k, inputs.pressure_pa
-        )
-    _wide_chart(
-        _annotate_missing_envelope_branches(
+        if extension is not None:
+            envelope_figure = add_extended_branches(envelope_figure, extension)
+        if inputs is not None and not result_is_stale(session(), "envelope", inputs):
+            envelope_figure = add_operating_point(
+                envelope_figure, inputs.temperature_k, inputs.pressure_pa
+            )
+        for note in _missing_envelope_branch_notes(result):
+            st.warning(note, icon=":material/warning:")
+        _wide_chart(
             _presentation_figure(
                 envelope_figure,
                 units,
                 x_quantity="temperature",
                 y_quantity="pressure",
             ),
-            result,
-        ),
-        key="phase_envelope_chart",
-    )
+            key="phase_envelope_chart",
+        )
+    else:
+        # Not an application error: the solver ran and accepted no point.
+        st.warning(EMPTY_ENVELOPE_NOTE, icon=":material/warning:")
     _status_rows(
         [
             (
@@ -1239,7 +1357,8 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
             + " "
             + DISPLAY_ONLY_NOTE
         )
-    if inputs is not None:
+    # A stale envelope belongs to another case, so it says nothing about this one.
+    if inputs is not None and not result_is_stale(session(), "envelope", inputs):
         st.info(
             "Operating point: "
             + location_relative_to_envelope(
@@ -1250,7 +1369,8 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
         "Pressure or temperature turning indicators are continuation geometry, "
         "not certified critical points."
     )
-    component = st.selectbox("Composition component", COMPONENT_NAMES)
+    names = _names(result.feed_mixture)
+    component = st.selectbox("Composition component", names)
     branch = cast(
         Literal["bubble", "dew"],
         st.segmented_control(
@@ -1267,7 +1387,7 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
                     plot_phase_compositions(
                         result,
                         branch=branch,
-                        component_index=COMPONENT_NAMES.index(component),
+                        component_index=names.index(component),
                         display=CompositionDisplay.MOL_PERCENT,
                         pressure_unit=PlotPressureUnit.PA,
                     ),
@@ -1281,13 +1401,13 @@ def render_phase_envelope(inputs: ScientificInputs | None) -> None:
 
 
 @st.cache_resource(show_spinner=False, max_entries=SMALL_RESULT_CACHE_ENTRIES)
-def _calculate_critical(inputs: ScientificInputs) -> MixtureCriticalPointResult:
-    return solve_mixture_critical_point(
+def _calculate_critical(inputs: ScientificInputs) -> CriticalPointSearch:
+    return find_critical_point(
         inputs.mixture(),
         inputs.temperature_k,
         inputs.pressure_pa,
         binary_interactions=inputs.binary_interactions(),
-        initialization_source="streamlit_user_conditions",
+        minimum_temperature_k=inputs.minimum_model_temperature_k,
     )
 
 
@@ -1296,7 +1416,7 @@ def _calculate_scan(inputs: ScientificInputs) -> CriticalPointScanResult:
     return scan_mixture_criticality(
         inputs.mixture(),
         CriticalPointScanSettings(
-            0.8 * inputs.temperature_k,
+            max(0.8 * inputs.temperature_k, inputs.minimum_model_temperature_k),
             1.2 * inputs.temperature_k,
             0.5 * inputs.pressure_pa,
             1.5 * inputs.pressure_pa,
@@ -1304,6 +1424,49 @@ def _calculate_scan(inputs: ScientificInputs) -> CriticalPointScanResult:
             pressure_points=7,
         ),
         binary_interactions=inputs.binary_interactions(),
+    )
+
+
+def _critical_attempts_table(units: UnitPreferences) -> None:
+    """List every start that was tried, failed ones included."""
+
+    attempts = cast(
+        tuple[CriticalStartAttempt, ...] | None,
+        get_result(session(), "critical_attempts"),
+    )
+    if not attempts:
+        return
+    st.markdown("**Starts tried, in order**")
+    st.dataframe(
+        [
+            {
+                "Start": attempt.start,
+                "Trace ended": (
+                    "not traced"
+                    if attempt.trace_outcome == "not_traced"
+                    else status_text(attempt.trace_outcome)
+                ),
+                f"Start T ({units.temperature.value})": (
+                    None
+                    if attempt.start_temperature_k is None
+                    else _display_temperature(attempt.start_temperature_k, units)
+                ),
+                f"Start P ({units.pressure.value})": (
+                    None
+                    if attempt.start_pressure_pa is None
+                    else _display_pressure(attempt.start_pressure_pa, units)
+                ),
+                "Solver": (
+                    "not run"
+                    if attempt.solver_status is None
+                    else status_text(attempt.solver_status)
+                ),
+                "Engine reason": attempt.reason,
+            }
+            for attempt in attempts
+        ],
+        hide_index=True,
+        width="stretch",
     )
 
 
@@ -1316,6 +1479,7 @@ def render_critical_point(inputs: ScientificInputs | None) -> None:
         "A zero minimum stability eigenvalue alone identifies a spinodal condition, "
         "not a critical point."
     )
+    st.caption(CRITICAL_START_NOTE)
     action_inputs = _action_inputs(inputs)
     with st.container(horizontal=True):
         run_solver = st.button(
@@ -1333,13 +1497,14 @@ def render_critical_point(inputs: ScientificInputs | None) -> None:
     if run_solver:
         assert action_inputs is not None
         begin_result_attempt(session(), "critical")
+        begin_result_attempt(session(), "critical_attempts")
         with st.status("Solving production critical conditions…") as status:
+            status.caption(CRITICAL_TIME_NOTE)
             try:
+                search = _calculate_critical(action_inputs)
+                store_result(session(), "critical", search.result, action_inputs)
                 store_result(
-                    session(),
-                    "critical",
-                    _calculate_critical(action_inputs),
-                    action_inputs,
+                    session(), "critical_attempts", search.attempts, action_inputs
                 )
                 status.update(label="Critical solver complete", state="complete")
             except Exception as error:  # noqa: BLE001 - a safe application boundary
@@ -1439,6 +1604,7 @@ def render_critical_point(inputs: ScientificInputs | None) -> None:
                 ),
             ]
         )
+        _critical_attempts_table(units)
         if st.toggle("Show critical solver figures", key="critical_figures"):
             if result.history:
                 _wide_chart(
@@ -1496,8 +1662,7 @@ def render_validation() -> None:
     render_learn_panel("validation")
     units = unit_preferences()
     st.info(
-        "Existing experimental dataset: 40 methane/ethane and methane/propane "
-        "VLE states. "
+        f"{validation_dataset_sentence(_model_scope())} "
         "Production predictions use kij = 0 with no fitted interaction parameters. "
         "Figures report only fields present in the protected Module 17 records."
     )
@@ -1545,6 +1710,28 @@ def render_validation() -> None:
     summary[1].metric(f"{selected.capitalize()} error records", str(error_count))
     summary[2].metric("Median absolute pressure error", _optional(median_error) + "%")
     summary[3].metric("Worst absolute pressure error", _optional(worst_error) + "%")
+    st.dataframe(
+        pd.DataFrame(
+            {
+                "System": validation_system_name(system),
+                "States": states,
+                "Converged": converged,
+                "Average error, AARD (%)": aard,
+                "Bias (%)": bias,
+                "Worst error (%)": worst,
+            }
+            for system, states, converged, aard, bias, worst in (
+                validation_error_by_system(records, selected)
+            )
+        ).round(2),
+        hide_index=True,
+        width="stretch",
+        key="validation_by_system",
+    )
+    st.caption(
+        f"{selected.capitalize()} pressure errors over converged states only. "
+        "An empty error means no state converged to a unique pressure."
+    )
     with st.status("Rendering Module 21 validation figures…") as status:
         figures = (
             _presentation_figure(

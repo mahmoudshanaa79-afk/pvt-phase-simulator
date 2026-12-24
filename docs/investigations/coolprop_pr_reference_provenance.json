@@ -1,0 +1,63 @@
+{
+  "generator": "tools/generate_coolprop_pr_reference.py",
+  "coolprop_version": "6.6.0",
+  "coolprop_gitrevision": "ba21c74fd1c3a4934bbecbf459936983dec424c2",
+  "backend": "PR (CoolProp cubic backend), custom fluids with the engine's constants",
+  "kij": 0.0,
+  "component_properties_sha256": "50B369DC2296EAB471E0C760B86D0D06C66B63A84BC87A7A2AB0BE6EB79BFE03",
+  "constants_used": {
+    "methane": {
+      "critical_temperature": 190.564,
+      "critical_pressure": 4599200.0,
+      "acentric_factor": 0.01142
+    },
+    "ethane": {
+      "critical_temperature": 305.322,
+      "critical_pressure": 4872200.0,
+      "acentric_factor": 0.0995
+    },
+    "propane": {
+      "critical_temperature": 369.89,
+      "critical_pressure": 4251200.0,
+      "acentric_factor": 0.1521
+    },
+    "isobutane": {
+      "critical_temperature": 407.81,
+      "critical_pressure": 3629000.0,
+      "acentric_factor": 0.184
+    },
+    "n_butane": {
+      "critical_temperature": 425.125,
+      "critical_pressure": 3796000.0,
+      "acentric_factor": 0.201
+    }
+  },
+  "binary_fractions": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "saturation_reduced_temperatures": [
+    0.6,
+    0.75,
+    0.9
+  ],
+  "multicomponent_feeds": {
+    "natural_gas_c1_c2_c3": {
+      "methane": 0.95039,
+      "ethane": 0.03961,
+      "propane": 0.01
+    },
+    "equimolar_five": {
+      "methane": 0.2,
+      "ethane": 0.2,
+      "propane": 0.2,
+      "isobutane": 0.2,
+      "n_butane": 0.2
+    }
+  },
+  "case_count": 364,
+  "converged_count": 363
+}

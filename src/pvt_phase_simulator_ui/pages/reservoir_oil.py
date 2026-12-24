@@ -1,0 +1,3 @@
+from pvt_phase_simulator_ui.reservoir_oil_view import render_reservoir_oil
+
+render_reservoir_oil()

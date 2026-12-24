@@ -637,9 +637,7 @@ def test_ui_envelope_trace_is_centered_on_operating_temperature(
     assert bubble_settings.maximum_points == 15  # type: ignore[attr-defined]
 
 
-def test_empty_envelope_branch_is_annotated_with_engine_termination() -> None:
-    annotations: list[dict[str, object]] = []
-    figure = SimpleNamespace(add_annotation=lambda **kwargs: annotations.append(kwargs))
+def test_empty_envelope_branch_is_explained_with_engine_termination() -> None:
     result = SimpleNamespace(
         bubble_branch=SimpleNamespace(
             branch_kind="bubble",
@@ -654,14 +652,9 @@ def test_empty_envelope_branch_is_annotated_with_engine_termination() -> None:
             termination_message="Target reached.",
         ),
     )
-    returned = views._annotate_missing_envelope_branches(  # type: ignore[arg-type]
-        figure, result
-    )
-    assert returned is figure
-    assert len(annotations) == 1
-    assert annotations[0]["text"] == (
+    assert views._missing_envelope_branch_notes(result) == (  # type: ignore[arg-type]
         "Bubble branch not plotted — Corrector failed: "
-        "No trustworthy bracket was found."
+        "No trustworthy bracket was found.",
     )
 
 
@@ -697,15 +690,15 @@ def test_app_code_contains_labels_but_no_thermodynamic_implementation() -> None:
         ),
         (
             "data/component_properties.csv",
-            "C6F6BA9AE9C2F4C7F257BBC09A75DF0D7065255868AA46BF3E8C81AC5A8B9B3A",
+            "50B369DC2296EAB471E0C760B86D0D06C66B63A84BC87A7A2AB0BE6EB79BFE03",
         ),
         (
             "docs/validation/module17_vle_validation.csv",
-            "EB924553F2F62692032C77016F5BD4B873C3ED97B5135EE84EB9990FC0CC5614",
+            "EB4945FFD359C0793F23009D1B0D811598D27AD9048FBB8A74A84A9F0CD92383",
         ),
         (
             "docs/validation/module17_vle_validation_summary.json",
-            "033A40234745133806E827062F72D86D4EBCD6E4191116C1DB292DAE3642F465",
+            "40FBE404D147752DE48F5E457766FEF427A70ED4F0AEE92BE3EFDBDAB1F739E7",
         ),
     ),
 )

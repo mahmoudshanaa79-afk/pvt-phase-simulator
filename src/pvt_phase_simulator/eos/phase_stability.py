@@ -23,12 +23,14 @@ from pvt_phase_simulator.eos.diagnostics import (
     evaluate_mixture_eos_diagnostics,
 )
 from pvt_phase_simulator.eos.mixing_rules import (
+    BinaryInteractionInput,
     BinaryInteractionMapping,
     BinaryInteractionPolicy,
     CanonicalBinaryInteractionPairs,
     CanonicalBinaryInteractions,
     calculate_peng_robinson_mixture_parameters,
     canonical_binary_interactions_to_mapping,
+    resolve_binary_interactions,
 )
 from pvt_phase_simulator.eos.mixture_fugacity import (
     calculate_mixture_fugacity_coefficients,
@@ -1395,13 +1397,17 @@ def analyze_mixture_phase_stability(
     mixture: FluidMixture,
     temperature_k: float,
     pressure_pa: float,
-    binary_interactions: BinaryInteractionMapping | None = None,
+    binary_interactions: BinaryInteractionInput | None = None,
     binary_interaction_policy: BinaryInteractionPolicy = (
         BinaryInteractionPolicy.DEFAULT_ZERO
     ),
     maximum_iterations: int = DEFAULT_MAXIMUM_ITERATIONS,
 ) -> MixturePhaseStabilityResult:
     """Run vapor-like and liquid-like TPD trials without performing a flash."""
+
+    binary_interactions = resolve_binary_interactions(
+        binary_interactions, temperature_k
+    )
 
     feed_reference = evaluate_feed_phase_reference(
         mixture,
