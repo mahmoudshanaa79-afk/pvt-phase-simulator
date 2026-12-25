@@ -1,7 +1,7 @@
 # Project status
 
-Last updated: 23 December 2026. v1.8.0 is released, at `5ed8aeb`.
-v1.9.0 is prepared as a draft release PR, awaiting the owner.
+Last updated: 24 December 2026. v1.8.0 is released, at `5ed8aeb`.
+v1.9.0 is prepared in PR 72 and is published only after the owner approves it.
 v1.7.0 is at `923d492`. For a short overview see [STATE_OF_OPENPHASE.md](STATE_OF_OPENPHASE.md);
 for how to work on the project see [MAINTAINER_GUIDE.md](MAINTAINER_GUIDE.md).
 
@@ -95,7 +95,7 @@ recomputed from the engine by the tests.
 |---|---|---|
 | P10 (b): turn off the app envelope's global fallback | `docs/ENGINE_CHANGE_PROPOSALS.md`, `docs/investigations/p10_survey.md` | Survey of 16 cases (15 Nov): identical envelope points and termination reasons on all 32 branches; the fallback never rescued a step; 20.7 % less envelope time. Recommended: approve as a one-line app setting change. |
 | P14: check component names once per evaluation | `docs/ENGINE_CHANGE_PROPOSALS.md` | Gas cases 3 to 5 times faster in a prototype, with identical results. |
-| Release v1.9.0 | Draft release PR 72 (its release notes are in that PR) | P12 (b) note, P10 survey, second-source attempt, adapters mutation testing; not tagged |
+| Release v1.9.0 | Release PR 72, `docs/release_notes/v1.9.0.md` | Everything merged since v1.8.0: five more components, the Reservoir Oil and Second Model pages, P12 (b), P13 and the envelope work |
 | Faculty review | review brief (private artifact) | Six scientific questions for a reviewer |
 
 ## Not implemented (by design, for now)
@@ -116,7 +116,7 @@ recomputed from the engine by the tests.
 
 1. **Owner:** decide P14 and P10 (b). Both make the slow part of the phase
    envelope faster; both have been measured without a changed envelope point.
-2. **Owner:** approve or decline v1.9.0 (draft PR 72).
+2. **Owner:** approve or decline v1.9.0 (PR 72).
 3. **Owner:** refuse H2S mixtures below the freezing point of H2S, as the app
    already does for CO2, or not.
 4. **Owner:** review the Reservoir Oil page. More reports would make its
@@ -127,6 +127,21 @@ recomputed from the engine by the tests.
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-24, desktop (release v1.9.0 brought up to date; PR 72):**
+  - PRs 89 and 90 were merged with the owner's yes; `master` CI passed at `40c3832`.
+  - The draft covered 5 of the 23 merges since v1.8.0. `master` is merged in, and
+    `docs/release_notes/v1.9.0.md` now covers all of them, with their limits.
+    `tests/test_release_notes_v1_9.py` recomputes the numbers it quotes.
+  - New check for this release: v1.8.0 and this branch were run side by side on the
+    801 cases of `tools/engine_fingerprint.py` (`verdict_diagnostics` left out):
+    795 are byte-identical. The other six are the app's critical-point button, which
+    starts from the phase envelope since PR 81; from the same start the engine's
+    solver gives identical results for all six.
+  - The changelog no longer says that kij = 0 is the default for every pair: gas
+    pairs use a fitted or predicted kij since PR 83.
+  - Next: the owner approves or declines the release. After the merge: tag, publish,
+    reboot the public app.
 
 - **2026-12-23, desktop (reservoir oil; PR 90, merge approved by the owner):**
   - New package `pvt_phase_simulator_oil` and page: C7+ split and grouped by the
@@ -411,6 +426,14 @@ work and added in that task's PR. Sessions read only the latest few entries.
     awaiting the owner).
   - Next: the owner reads the six Table 5 values; then the final step in
     PR 47. The owner also decides v1.9.0.
+
+- **2026-11-15, web (release v1.9.0 prepared, draft, not merged):**
+  - Done: version 1.9.0 with `uv lock`; `docs/release_notes/v1.9.0.md`
+    (merged work only, honest limits) with `tests/test_release_notes_v1_9.py`
+    recomputing every number; CHANGELOG 1.9.0 section.
+  - Open PRs: 47 (butanes draft) and this draft (awaiting the owner).
+  - Next: owner approves or declines v1.9.0; the desktop tags v1.8.0 at
+    `5ed8aeb` and, if approved, v1.9.0 at this PR's merge commit.
 
 - **2026-11-15, web (final handoff of the web session):**
   - Done: merged PR 66 (v1.8.0, merge commit `5ed8aeb`), PR 68 (P12 (b),
