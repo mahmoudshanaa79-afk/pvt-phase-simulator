@@ -6,7 +6,7 @@ Peng–Robinson equation with classical mixing. kij = 0 is the default between
 hydrocarbons; from 1.9.0, pairs with CO2, N2 or H2S use a fitted or predicted kij.
 Engine changes are made only with the owner's approval and are named below.
 
-## 1.9.0 (December 2026)
+## 1.9.0 (25 December 2026)
 
 Full notes: [`docs/release_notes/v1.9.0.md`](docs/release_notes/v1.9.0.md).
 

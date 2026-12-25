@@ -1,8 +1,7 @@
 # Project status
 
-Last updated: 24 December 2026. v1.8.0 is released, at `5ed8aeb`.
-v1.9.0 is prepared in PR 72 and is published only after the owner approves it.
-v1.7.0 is at `923d492`. For a short overview see [STATE_OF_OPENPHASE.md](STATE_OF_OPENPHASE.md);
+Last updated: 25 December 2026. v1.9.0 is released, at `8b78fdc`.
+v1.8.0 is at `5ed8aeb` and v1.7.0 at `923d492`. For a short overview see [STATE_OF_OPENPHASE.md](STATE_OF_OPENPHASE.md);
 for how to work on the project see [MAINTAINER_GUIDE.md](MAINTAINER_GUIDE.md).
 
 This page brings together what OpenPhase does today, what supports it, and what
@@ -95,7 +94,6 @@ recomputed from the engine by the tests.
 |---|---|---|
 | P10 (b): turn off the app envelope's global fallback | `docs/ENGINE_CHANGE_PROPOSALS.md`, `docs/investigations/p10_survey.md` | Survey of 16 cases (15 Nov): identical envelope points and termination reasons on all 32 branches; the fallback never rescued a step; 20.7 % less envelope time. Recommended: approve as a one-line app setting change. |
 | P14: check component names once per evaluation | `docs/ENGINE_CHANGE_PROPOSALS.md` | Gas cases 3 to 5 times faster in a prototype, with identical results. |
-| Release v1.9.0 | Release PR 72, `docs/release_notes/v1.9.0.md` | Everything merged since v1.8.0: five more components, the Reservoir Oil and Second Model pages, P12 (b), P13 and the envelope work |
 | Faculty review | review brief (private artifact) | Six scientific questions for a reviewer |
 
 ## Not implemented (by design, for now)
@@ -116,18 +114,24 @@ recomputed from the engine by the tests.
 
 1. **Owner:** decide P14 and P10 (b). Both make the slow part of the phase
    envelope faster; both have been measured without a changed envelope point.
-2. **Owner:** approve or decline v1.9.0 (PR 72).
-3. **Owner:** refuse H2S mixtures below the freezing point of H2S, as the app
+2. **Owner:** refuse H2S mixtures below the freezing point of H2S, as the app
    already does for CO2, or not.
-4. **Owner:** review the Reservoir Oil page. More reports would make its
+3. **Owner:** review the Reservoir Oil page. More reports would make its
    comparison stronger: three oils are few.
-5. **Owner:** ask a faculty member to review the evidence.
+4. **Owner:** ask a faculty member to review the evidence.
 
 ## Session log
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
+- **2026-12-25, desktop (v1.9.0 released, owner-approved):**
+  - The owner approved merging and publishing v1.9.0. PR 72 was merged at `8b78fdc`;
+    `master` CI passed there before the tag was made and the release published.
+  - Public app: it was asleep, and waking it loaded the new version, so no reboot was
+    needed. The Reservoir Oil page is there; its first oil gives a bubble point of
+    18.17 MPa, with its charts and no error. Nothing else was checked there today.
+  - Next, for the owner: P14 and P10 (b); then the faculty review.
 - **2026-12-24, desktop (release v1.9.0 brought up to date; PR 72):**
   - PRs 89 and 90 were merged with the owner's yes; `master` CI passed at `40c3832`.
   - The draft covered 5 of the 23 merges since v1.8.0. `master` is merged in, and
