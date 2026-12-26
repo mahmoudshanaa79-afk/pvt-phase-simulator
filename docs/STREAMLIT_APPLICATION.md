@@ -298,7 +298,8 @@ This extension adds no reservoir depletion, CCE/CVD, separator trains,
 pseudocomponents or C7+, EOS tuning, kij fitting, new components, experimental
 datasets, arbitrary reservoir-fluid validation, or commercial-PVT readiness.
 Scientific source, validation evidence, golden masters, tolerances, and public
-APIs remain unchanged.
+APIs remain unchanged. Since v1.9.0 the Reservoir Oil page describes black oils
+with C7+ and calculates their laboratory tests (`docs/RESERVOIR_OIL.md`).
 
 ## Continuous verification
 

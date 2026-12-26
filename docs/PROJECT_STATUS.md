@@ -129,7 +129,21 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
-- **2026-12-26, desktop (P15, near-critical bubble points; PR 93, merge approved by the owner):**
+- **2026-12-26, desktop (overall check of the app; branch `app-check-fixes`):**
+  - PRs 92 and 93 were merged with the owner's yes. Then every page and main button was
+    run with 12 mixtures (one to eight components, near and beyond critical, sour gas,
+    the input limits) and in a real browser. No page failed, and no error was hidden.
+  - Out-of-date texts, corrected: the Overview and the HTML report denied C7+ and
+    laboratory tests, which the Reservoir Oil page has had since v1.9.0; the Validation
+    page said that production predictions use kij = 0, true only for that page.
+  - Result cards cut off digits and units in a small window ("8.6715 ..."). They now
+    continue on a second line. `tests/test_app_overall_check.py` fails without the fixes.
+  - `tools/browser_walk.py` failed at the example list: its click scrolled the sidebar,
+    and scrolling closes an open list. It now scrolls first. The app is not at fault: a
+    list that is already in view opens at the first click.
+  - No calculation changed.
+
+- **2026-12-26, desktop (P15, near-critical bubble points; PR 93, merged with the owner's yes):**
   - When the bubble-pressure search fails, the engine now follows the bubble-point
     curve from the pure components to the mixture (`eos/bubble_curve.py`). Its answer
     must still pass the Newton solve, every existing final gate and a stability check.

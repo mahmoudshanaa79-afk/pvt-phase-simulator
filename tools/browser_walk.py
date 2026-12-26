@@ -562,6 +562,9 @@ class Walk:
         message = self.page.get_by_text("Submission unavailable", exact=False).first
         expect(message).to_contain_text("Enter a positive mol % for at least one")
         example = self.page.get_by_role("combobox", name="Example case")
+        # Scrolling closes an open list, so scroll to it before the click.
+        example.scroll_into_view_if_needed()
+        self.wait_idle()
         example.click()
         self.page.get_by_text(
             "Default two-phase-oriented case", exact=True
