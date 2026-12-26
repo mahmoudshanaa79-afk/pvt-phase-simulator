@@ -6,14 +6,14 @@ models solve.
 
 | Set | states | both solve | Peng-Robinson | GERG-2008 | GERG-2008 closer | not solved: Peng-Robinson | not solved: GERG-2008 |
 |---|---|---|---|---|---|---|---|
-| CO2, N2 and H2S pairs, bubble | 1521 | 1343 | 4.54 (2.48) | 2.94 (1.79) | 824 | 161 | 46 |
-| three-component gas mixtures, bubble | 234 | 218 | 3.61 (2.17) | 4.81 (2.64) | 113 | 16 | 2 |
+| CO2, N2 and H2S pairs, bubble | 1521 | 1480 | 4.38 (2.39) | 2.88 (1.69) | 916 | 18 | 26 |
+| three-component gas mixtures, bubble | 234 | 232 | 3.73 (2.22) | 4.67 (2.54) | 124 | 0 | 2 |
 | CO2, N2 and H2S pairs, dew | 1139 | 791 | 7.66 (2.06) | 8.45 (2.79) | 280 | 343 | 61 |
 | three-component gas mixtures, dew | 234 | 130 | 9.45 (1.86) | 9.95 (2.13) | 64 | 104 | 1 |
 | methane + ethane or propane, bubble | 40 | 40 | 1.01 (0.81) | 1.46 (1.23) | 17 | 0 | 0 |
 | methane + isobutane or n-butane, bubble | 36 | 36 | 3.49 (3.59) | 6.08 (5.14) | 13 | 0 | 0 |
 
-GERG-2008 outcomes over all sets: converged 3094, not_certified 86, not_found 24. Answers by search: CoolProp search 12, Started from Peng-Robinson 2555, Started from Wilson's estimate 14, Warmed up from a cold start 513.
+GERG-2008 outcomes over all sets: converged 3114, not_certified 87, not_found 3. Answers by search: CoolProp search 4, Started from Peng-Robinson 2695, Started from Wilson's estimate 14, Warmed up from a cold start 401.
 
 ## Bubble pressures by system
 
@@ -23,30 +23,30 @@ in bold.
 | System | both solve | Peng-Robinson | GERG-2008 |
 |---|---|---|---|
 | Carbon dioxide + Ethane | 37 | **0.81** | 1.69 |
-| Carbon dioxide + Ethane + Methane | 81 | 1.42 | **1.38** |
+| Carbon dioxide + Ethane + Methane | 84 | 1.40 | **1.35** |
 | Carbon dioxide + Hydrogen sulfide | 23 | **1.41** | 1.51 |
-| Carbon dioxide + Isobutane | 80 | **1.56** | 1.71 |
-| Carbon dioxide + Methane | 19 | 0.61 | **0.45** |
-| Carbon dioxide + Nitrogen | 80 | 4.58 | **2.13** |
+| Carbon dioxide + Isobutane | 92 | **1.65** | 1.77 |
+| Carbon dioxide + Methane | 52 | **0.83** | 0.93 |
+| Carbon dioxide + Nitrogen | 102 | 4.08 | **1.83** |
 | Carbon dioxide + Nitrogen + Propane | 32 | 8.37 | **3.61** |
-| Carbon dioxide + Nitrogen + n-Butane | 105 | **3.84** | 7.82 |
-| Carbon dioxide + Propane | 155 | **1.27** | 1.72 |
-| Carbon dioxide + n-Butane | 196 | 2.78 | **2.23** |
+| Carbon dioxide + Nitrogen + n-Butane | 116 | **4.13** | 7.37 |
+| Carbon dioxide + Propane | 157 | **1.26** | 1.71 |
+| Carbon dioxide + n-Butane | 228 | 2.73 | **2.11** |
 | Ethane + Hydrogen sulfide | 4 | **2.78** | 6.24 |
 | Ethane + Methane | 17 | **1.02** | 1.35 |
 | Ethane + Nitrogen | 35 | 5.54 | **1.66** |
-| Hydrogen sulfide + Isobutane | 64 | 3.37 | **1.92** |
+| Hydrogen sulfide + Isobutane | 75 | 3.49 | **1.88** |
 | Hydrogen sulfide + Methane | 38 | **6.30** | 8.77 |
 | Hydrogen sulfide + Nitrogen | 70 | 11.72 | **9.34** |
 | Hydrogen sulfide + Propane | 120 | 3.29 | **1.11** |
-| Hydrogen sulfide + n-Butane | 152 | 5.19 | **2.14** |
+| Hydrogen sulfide + n-Butane | 160 | 5.05 | **2.10** |
 | Isobutane + Methane | 17 | 3.42 | **2.78** |
-| Isobutane + Nitrogen | 59 | 7.75 | **5.67** |
-| Methane + Nitrogen | 101 | **3.02** | 3.30 |
+| Isobutane + Nitrogen | 63 | 7.64 | **6.19** |
+| Methane + Nitrogen | 105 | **2.96** | 3.23 |
 | Methane + Propane | 23 | **1.01** | 1.55 |
 | Methane + n-Butane | 19 | **3.55** | 9.03 |
-| Nitrogen + Propane | 60 | 16.95 | **4.90** |
-| Nitrogen + n-Butane | 50 | 7.08 | **4.24** |
+| Nitrogen + Propane | 61 | 16.85 | **4.92** |
+| Nitrogen + n-Butane | 58 | 7.54 | **5.36** |
 
 ## How to read this
 

@@ -1,6 +1,7 @@
 # Project status
 
-Last updated: 25 December 2026. v1.9.0 is released, at `8b78fdc`.
+Last updated: 26 December 2026. v1.9.0 is released, at `8b78fdc`. PRs 92, 93 and 94 came
+after it and are on `master`, not in a release.
 v1.8.0 is at `5ed8aeb` and v1.7.0 at `923d492`. For a short overview see [STATE_OF_OPENPHASE.md](STATE_OF_OPENPHASE.md);
 for how to work on the project see [MAINTAINER_GUIDE.md](MAINTAINER_GUIDE.md).
 
@@ -85,6 +86,7 @@ recomputed from the engine by the tests.
 | P12: near-critical false "stable" verdicts | Owner decision of 15 Nov 2026: (b) implemented, (a) not approved. A stable verdict that rests only on trivial trials now carries `STABILITY_TRIVIAL_TRIALS_ONLY` in a new field; the verdict and every pre-existing result field are byte-identical. The Overview shows a short note. |
 | P9: skip repeated validation of the same inputs | Owner-approved (8 Nov 2026) on the condition that every result stays byte-identical; see PR #43 and `tools/engine_fingerprint.py`. |
 | P13: restart a failed flash from the stability result | Done, owner-approved (22 Dec 2026), PR 88. 126 of the 147 flashes that failed for want of a two-phase root in 4000 random states now give a split; results that converged before are byte-identical. |
+| P15: follow the bubble-point curve when the search fails | Done, owner-approved (26 Dec 2026), PR 93. Measured gas states without a bubble point: 160 -> 16 of 1521 and 16 -> 0 of 234. Every earlier answer is unchanged. |
 | Parallel CI | Accepted default: the full suite runs with pytest-xdist (`-n auto --dist loadfile`); every test still runs once. |
 | Supported input range | Accepted default: 50–1000 K and 1 Pa–1 GPa, checked by the form, sweeps and case files (`adapters.py`). |
 
@@ -116,14 +118,58 @@ recomputed from the engine by the tests.
    envelope faster; both have been measured without a changed envelope point.
 2. **Owner:** refuse H2S mixtures below the freezing point of H2S, as the app
    already does for CO2, or not.
-3. **Owner:** review the Reservoir Oil page. More reports would make its
-   comparison stronger: three oils are few.
+3. **Owner:** review the Reservoir Oil page. It is now compared with sixteen oils;
+   none of them is a heavy oil.
 4. **Owner:** ask a faculty member to review the evidence.
 
 ## Session log
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-26, desktop (overall check of the app; PR 94, merged with the owner's yes):**
+  - PRs 92 and 93 were merged with the owner's yes. Then every page and main button was
+    run with 12 mixtures (one to eight components, near and beyond critical, sour gas,
+    the input limits) and in a real browser. No page failed, and no error was hidden.
+  - Out-of-date texts, corrected: the Overview and the HTML report denied C7+ and
+    laboratory tests, which the Reservoir Oil page has had since v1.9.0; the Validation
+    page said that production predictions use kij = 0, true only for that page.
+  - Result cards cut off digits and units in a small window ("8.6715 ..."). They now
+    continue on a second line. `tests/test_app_overall_check.py` fails without the fixes.
+  - `tools/browser_walk.py` failed at the example list: its click scrolled the sidebar,
+    and scrolling closes an open list. It now scrolls first. The app is not at fault: a
+    list that is already in view opens at the first click.
+  - No calculation changed.
+
+- **2026-12-26, desktop (P15, near-critical bubble points; PR 93, merged with the owner's yes):**
+  - When the bubble-pressure search fails, the engine now follows the bubble-point
+    curve from the pure components to the mixture (`eos/bubble_curve.py`). Its answer
+    must still pass the Newton solve, every existing final gate and a stability check.
+  - Measured gas states without an answer, shipped kij: 160 -> 16 of 1521 and 16 -> 0
+    of 234. Of the 16, 15 lie beyond the model's own critical point, and the result
+    says so; the other has several roots.
+  - The first CI run failed on one state that this Windows computer had solved: close
+    to a critical point the curve's stopping rule sat below the rounding error. It now
+    stops when a tiny correction no longer shrinks. With nine roundings of each of the
+    299 states that the curve decides, none changes its outcome (six did before).
+  - `ahmad2014`: CO2 and methane were exchanged in 11 rows of the published record.
+    Corrected and recorded; no kij changed.
+  - On papers left out of the fit, average bubble-pressure error 5.12 -> 4.45 % (two
+    components) and 6.20 -> 4.00 % (three components, never fitted). The last number
+    was 3.61 %: it rises because the 16 hardest states are now counted.
+  - Engine fingerprint: 34 of 801 cases differ, and all 34 were failures before.
+
+- **2026-12-26, desktop (thirteen more oils; PR 92, merged with the owner's yes):**
+  - Jaubert et al. (2002), read through the AUB Libraries: 13 oils, 19 bubble points,
+    12 expansions and 6 differential tests, calculated with the method as it was.
+    `tools/run_thirteen_oils_study.py` writes every value.
+  - Untuned bubble point: 6.0 % average error, 5.7 % too low on average, 13.5 % at
+    worst. With the average kij of the three earlier reports: 5.0 %, so the earlier
+    "within 2 %" does not carry over to new oils. The guide now says so.
+  - Three compositions are misprinted in the paper (two add up to 70 and 90 %, one
+    has methane and ethane exchanged). The paper's own separator tables prove the
+    right values; the data file keeps the printed ones beside them.
+  - No calculation changed.
 
 - **2026-12-25, desktop (v1.9.0 released, owner-approved):**
   - The owner approved merging and publishing v1.9.0. PR 72 was merged at `8b78fdc`;
@@ -132,6 +178,7 @@ work and added in that task's PR. Sessions read only the latest few entries.
     needed. The Reservoir Oil page is there; its first oil gives a bubble point of
     18.17 MPa, with its charts and no error. Nothing else was checked there today.
   - Next, for the owner: P14 and P10 (b); then the faculty review.
+
 - **2026-12-24, desktop (release v1.9.0 brought up to date; PR 72):**
   - PRs 89 and 90 were merged with the owner's yes; `master` CI passed at `40c3832`.
   - The draft covered 5 of the 23 merges since v1.8.0. `master` is merged in, and

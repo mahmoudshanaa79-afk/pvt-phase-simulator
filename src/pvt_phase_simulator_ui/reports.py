@@ -854,9 +854,9 @@ def _scope_section(
         "<li>Only CriticalPointStatus.CONVERGED is a certified critical point. "
         "Turning points and a zero lambda_min alone are not labelled critical "
         "points.</li>"
-        "<li>No reservoir depletion, CCE/CVD, separator trains, pseudocomponents or "
-        "C7+, EOS tuning, kij fitting, new-component support, or arbitrary "
-        "reservoir-fluid validation is provided.</li>"
+        "<li>This report covers one mixture of the listed components. It contains no "
+        "C7+ fraction, laboratory test (CCE, CVD, separator), reservoir depletion, "
+        "EOS tuning or reservoir-fluid validation.</li>"
         "<li>This report is not a substitute for engineering review.</li>"
         "</ul>"
     )

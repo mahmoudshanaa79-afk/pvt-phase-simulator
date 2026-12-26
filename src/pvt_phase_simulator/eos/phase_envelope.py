@@ -659,6 +659,7 @@ def correct_envelope_prediction(
                 newton_max_backtracking_iterations=(
                     settings.newton_max_backtracking_iterations
                 ),
+                follow_bubble_curve=False,
             )
         except (OverflowError, ValueError) as error:
             reason = f"Wilson fallback correction failed: {error}"
@@ -1298,6 +1299,7 @@ def trace_phase_envelope_branch(
             newton_max_backtracking_iterations=(
                 settings.newton_max_backtracking_iterations
             ),
+            follow_bubble_curve=False,
         )
         if initial.status is not SaturationStatus.CONVERGED:
             return _empty_branch(

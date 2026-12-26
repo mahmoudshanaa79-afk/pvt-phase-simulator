@@ -259,6 +259,42 @@ solver retries from normal initialization. Historical inner and Newton
 trial/final acceptance use the same phase-distinction and phase-role rules, and
 the requested saturation kind is never silently changed.
 
+## When the bubble-point search fails: following the curve (P15)
+
+Close to a mixture critical point the bubble point lies where the liquid and the
+vapour are almost alike. The pressure search can then step over it
+(`SATURATION_BRACKET_NOT_FOUND`) or confirm it without being able to bracket it
+(`SATURATION_ROOT_UNBRACKETED`). Only after one of these two endings, and only for
+a bubble point, `eos/bubble_curve.py` looks for it another way.
+
+It starts at the boiling point of a pure component, at the same temperature, and
+moves the composition in a straight line to the feed. The unknowns are the position
+on that line, `ln K_i`, and the logarithms of the two molar volumes; the equations
+are equal fugacity, vapour fractions that add up to one, and equal pressure. The
+curve is followed by its arc length, through the feed and on to its end. At a
+critical point the equations are singular, so the last short piece is crossed in one
+jump and the critical state is interpolated. Every pure component that can boil at
+this temperature is used as a start.
+
+The curve only supplies a starting state. A pressure is reported when all of this
+holds:
+
+1. every followed curve that reaches the feed gives the same single pressure, within
+   a relative 1e-6;
+2. the engine's own Newton solve converges from that state;
+3. the result passes the final gates above, unchanged;
+4. the liquid 0.1 % above the pressure is stable.
+
+It then carries `SATURATION_BUBBLE_CURVE_FOLLOWED`, and the failed search stays in
+its history. If every curve ends at a critical point before the feed, the failure
+stays a failure, with `SATURATION_BEYOND_CRITICAL_POINT` added: the model has no
+bubble point to find on these curves. In every other case the search's own result is
+returned unchanged. A search that saw several roots is never settled this way.
+
+A starting guess from the caller, a lower inner iteration limit, or
+`follow_bubble_curve=False` switches this off. The envelope tracers use the last
+one, so their results are what they were.
+
 ## Optional Module 15 Newton layer
 
 `saturation_newton_enabled=False` preserves the exact historical workflow

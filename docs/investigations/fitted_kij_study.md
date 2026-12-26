@@ -26,10 +26,10 @@ test.
 
 | States | PPR78, nothing fitted | New rule, this paper left out of the fit | New rule, this temperature left out of the fit | New rule as shipped (fitted to these data) |
 |---|---|---|---|---|
-| all, 1352 | 5.37 (2.92) | 4.58 (2.46) | 4.09 (2.14) | 3.87 (2.04) |
-| 200 K and above, 1176 | 4.93 (2.71) | 4.04 (2.22) | 3.48 (1.91) | 3.22 (1.77) |
-| below 200 K, 176 | 8.33 (4.64) | 8.22 (4.60) | 8.22 (4.60) | 8.22 (4.60) |
-| not solved, of 1521 | 152 | 161 | 166 | 160 |
+| all, 1503 | 5.12 (2.83) | 4.45 (2.38) | 4.00 (2.13) | 3.81 (2.06) |
+| 200 K and above, 1323 | 4.71 (2.65) | 3.96 (2.20) | 3.45 (1.92) | 3.23 (1.82) |
+| below 200 K, 180 | 8.18 (4.59) | 8.07 (4.53) | 8.07 (4.53) | 8.07 (4.53) |
+| not solved, of 1521 | 13 | 18 | 18 | 16 |
 
 The last column has seen the data it is scored on, so it is the flattering
 one. The two before it are the honest estimates.
@@ -38,12 +38,12 @@ one. The two before it are the honest estimates.
 
 | States | PPR78, nothing fitted | New rule, this paper left out of the fit | New rule as shipped (fitted to these data) |
 |---|---|---|---|
-| all, 218 | 6.41 (5.64) | 3.61 (2.17) | 2.81 (1.90) |
-| `wei1995`, methane + ethane + CO2, 81 | 1.42 (1.49) | 1.42 (1.49) | 1.42 (1.49) |
+| all, 234 | 6.20 (5.19) | 4.00 (2.27) | 3.26 (1.96) |
+| `wei1995`, methane + ethane + CO2, 84 | 1.40 (1.46) | 1.40 (1.46) | 1.40 (1.46) |
 | `yucelen1999`, N2 + CO2 + propane, 32 | 8.37 (6.84) | 8.37 (6.84) | 3.90 (3.22) |
-| `shibata1989`, N2 + CO2 + n-butane, 33 | 9.36 (8.05) | 3.77 (3.40) | 3.82 (3.45) |
-| `brown1994`, N2 + CO2 + n-butane, 72 | 9.79 (8.81) | 3.87 (3.78) | 3.42 (3.54) |
-| not solved, of 234 | 14 | 16 | 16 |
+| `shibata1989`, N2 + CO2 + n-butane, 45 | 7.94 (6.89) | 5.97 (3.91) | 6.04 (3.88) |
+| `brown1994`, N2 + CO2 + n-butane, 73 | 9.69 (8.70) | 3.84 (3.76) | 3.39 (3.47) |
+| not solved, of 234 | 0 | 0 | 0 |
 
 ## By pair
 
@@ -51,24 +51,24 @@ Average error, percent, on the states every column solves.
 
 | Pair | states | papers | T (K) | kij used | PPR78 | paper left out | temperature left out | as shipped |
 |---|---|---|---|---|---|---|---|---|
-| CO2 + N2 | 79 of 104 | 3 | 223–303 | PPR78 | 4.87 | 4.61 | 4.02 | 4.87 |
+| CO2 + N2 | 104 of 104 | 3 | 223–303 | PPR78 | 4.43 | 4.20 | 3.76 | 4.43 |
 | CO2 + H2S | 23 of 23 | 1 | 258–313 | +0.097 | 1.41 | one paper | 1.32 | 0.99 |
-| CO2 + methane | 22 of 56 | 3 | 233–303 | PPR78 | 0.55 | 0.55 | 0.55 | 0.55 |
+| CO2 + methane | 56 of 56 | 3 | 233–303 | PPR78 | 0.78 | 0.78 | 0.78 | 0.78 |
 | CO2 + ethane | 37 of 37 | 1 | 230–270 | PPR78 | 0.81 | one paper | 0.81 | 0.81 |
-| CO2 + propane | 155 of 157 | 3 | 253–330 | PPR78 | 1.27 | 1.27 | 1.27 | 1.27 |
-| CO2 + isobutane | 80 of 93 | 2 | 300–394 | +0.122 | 4.60 | 1.56 | 1.71 | 1.46 |
-| CO2 + n-butane | 195 of 229 | 5 | 228–418 | +0.131 | 3.08 | 2.78 | 2.45 | 2.40 |
+| CO2 + propane | 157 of 157 | 3 | 253–330 | PPR78 | 1.26 | 1.26 | 1.26 | 1.26 |
+| CO2 + isobutane | 92 of 93 | 2 | 300–394 | +0.122 | 4.61 | 1.65 | 1.81 | 1.59 |
+| CO2 + n-butane | 228 of 229 | 5 | 228–418 | +0.131 | 3.03 | 2.73 | 2.43 | 2.38 |
 | N2 + H2S | 70 of 70 | 2 | 200–344 | +0.182 | 15.77 | 11.72 | 8.34 | 7.90 |
-| N2 + methane | 101 of 105 | 2 | 100–180 | PPR78 | 3.02 | 3.02 | 3.02 | 3.02 |
-| N2 + ethane | 35 of 36 | 1 | 150–270 | +0.053 | 5.54 | one paper | 5.54 | 4.96 |
-| N2 + propane | 60 of 61 | 2 | 114–330 | +0.080 | 16.95 | 16.95 | 16.95 | 11.74 |
-| N2 + isobutane | 59 of 63 | 2 | 180–394 | PPR78 | 7.75 | 7.75 | 7.75 | 7.75 |
-| N2 + n-butane | 50 of 60 | 3 | 250–411 | +0.097 | 14.56 | 7.08 | 6.09 | 5.89 |
-| H2S + methane | 38 of 39 | 1 | 186–313 | PPR78 | 8.19 | one paper | 7.96 | 8.19 |
+| N2 + methane | 105 of 105 | 2 | 100–180 | PPR78 | 2.96 | 2.96 | 2.96 | 2.96 |
+| N2 + ethane | 36 of 36 | 1 | 150–270 | +0.053 | 5.49 | one paper | 5.49 | 5.00 |
+| N2 + propane | 61 of 61 | 2 | 114–330 | +0.080 | 16.85 | 16.85 | 16.85 | 11.56 |
+| N2 + isobutane | 63 of 63 | 2 | 180–394 | PPR78 | 7.64 | 7.64 | 7.64 | 7.64 |
+| N2 + n-butane | 60 of 60 | 3 | 250–411 | +0.097 | 12.84 | 8.41 | 7.55 | 7.35 |
+| H2S + methane | 39 of 39 | 1 | 186–313 | PPR78 | 8.06 | one paper | 7.84 | 8.06 |
 | H2S + ethane | 5 of 6 | 1 | 182–182 | PPR78 | 2.92 | one paper | 2.92 | 2.92 |
 | H2S + propane | 123 of 123 | 2 | 182–273 | PPR78 | 3.26 | 3.26 | 3.26 | 3.26 |
-| H2S + isobutane | 62 of 84 | 2 | 278–398 | PPR78 | 3.97 | 3.28 | 3.36 | 3.97 |
-| H2S + n-butane | 158 of 175 | 3 | 182–418 | +0.071 | 5.42 | 5.18 | 3.45 | 3.41 |
+| H2S + isobutane | 77 of 84 | 2 | 278–398 | PPR78 | 4.12 | 3.44 | 3.42 | 4.12 |
+| H2S + n-butane | 167 of 175 | 3 | 182–418 | +0.071 | 5.28 | 5.02 | 3.39 | 3.35 |
 
 ## What this does not show
 
@@ -79,8 +79,8 @@ Average error, percent, on the states every column solves.
 - The fitted values belong to this engine's Peng-Robinson constants and
   should not be used with another equation of state.
 - States that are not solved are counted, never scored as zero error. In
-  the median their measured liquid and vapour differ by only 0.07 in mole
-  fraction, against 0.34 for solved states: they lie near the critical point.
+  the median their measured liquid and vapour differ by only 0.02 in mole
+  fraction, against 0.31 for solved states: they lie near the critical point.
 - CO2 + H2S, N2 + ethane, N2 + propane: the fitted value rests on
   one paper, so no second laboratory checks it.
 

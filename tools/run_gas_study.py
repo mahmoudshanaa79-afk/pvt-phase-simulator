@@ -88,6 +88,18 @@ SOURCES: Final[Mapping[str, tuple[str, tuple[int, ...], tuple[int, ...]]]] = {
     "han2012": ("10.1021/je201299u", (3,), (4,)),
     "janisch2007": ("10.1021/je700210n", (1, 2, 5, 6), (4, 8)),
 }
+#: (source, data set) whose record gives the liquid fraction to the wrong
+#: component, with the reason. The two fractions are exchanged on extraction.
+EXCHANGED: Final[Mapping[tuple[str, int], str]] = {
+    ("ahmad2014", 8): (
+        "The two components of the CO2 + methane liquid were exchanged: the record "
+        "gives 5.27 and 2.6 % CO2, and 94.73 and 97.4 % is used. The states are at "
+        "278 to 302 K, far above the critical temperature of methane (190.6 K), "
+        "where a liquid of 95 or 97 % methane cannot exist. The paper is about "
+        "impurities in captured CO2, and its CO2 + N2 liquids have 94.5 and "
+        "97.52 % CO2. The printed table has not been seen."
+    ),
+}
 POINT_FIELDS: Final = (
     "point_id",
     "source_id",
@@ -206,6 +218,8 @@ def extract(records: Path) -> tuple[list[dict[str, str]], dict[str, Any]]:
         for number in liquid_sets:
             pair, rows = _data_set(document, number)
             for row in rows:
+                if (source, number) in EXCHANGED:
+                    row["liquid"] = 1.0 - row["liquid"]
                 if not 0.0 < row["liquid"] < 1.0:
                     continue
                 count += 1
@@ -241,6 +255,13 @@ def extract(records: Path) -> tuple[list[dict[str, str]], dict[str, Any]]:
                 "mixture_points": count,
             }
         )
+        corrections = [
+            {"data_set": number, "what": EXCHANGED[source, number]}
+            for number in liquid_sets
+            if (source, number) in EXCHANGED
+        ]
+        if corrections:
+            sources[-1]["corrections"] = corrections
     return points, {
         "status": "Investigation data only; not part of data/ or the validation gates.",
         "access_date": "2026-12-21",
@@ -463,6 +484,10 @@ def render(
             f"- `{source['source_id']}`: {authors}{more} ({source['year']}), "
             f"{source['title'].rstrip('.')}, doi:{source['doi']} "
             f"({source['mixture_points']} states)."
+            + "".join(
+                f" Corrected here: {item['what'][0].lower()}{item['what'][1:]}"
+                for item in source.get("corrections", ())
+            )
         )
     return "\n".join(lines) + "\n"
 

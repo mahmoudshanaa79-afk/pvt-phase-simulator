@@ -759,7 +759,9 @@ def _render_model_scope_panel() -> None:
             "**Supported calculations.** Phase stability and isothermal flash; "
             "bubble/dew phase-envelope tracing; mixture critical-point solving and "
             "criticality scans; bounded pressure/temperature flash sweeps; and "
-            "repository-backed validation figures, diagnostics, and exports."
+            "repository-backed validation figures, diagnostics, and exports. "
+            "**Reservoir Oil** describes a black oil with C7+ and calculates its "
+            "laboratory tests; **Second Model** compares with GERG-2008."
         )
         st.markdown(
             f"**Validation scope.** The protected Module 17 artifact contains "
@@ -777,8 +779,8 @@ def _render_model_scope_panel() -> None:
             "unavailable branches or structured terminations. Unavailable values "
             "remain unavailable and are never fabricated or interpolated. Only "
             "`CriticalPointStatus.CONVERGED` is a certified critical point. The "
-            "application provides no reservoir depletion, CCE/CVD, separator "
-            "trains, pseudocomponents or C7+, EOS tuning, kij fitting, new-component "
+            "application provides no gas condensates with C7+, reservoir depletion "
+            "(CVD), viscosity, general EOS tuning, kij fitting, new-component "
             "support, or arbitrary reservoir-fluid validation. Inputs are limited "
             f"to the supported range of {MINIMUM_TEMPERATURE_K:g}–"
             f"{MAXIMUM_TEMPERATURE_K:g} K and {MINIMUM_PRESSURE_PA:g} Pa–"
@@ -845,7 +847,7 @@ def render_overview(inputs: ScientificInputs | None) -> None:
                 f"{view.failure_reason or 'No failure reason supplied'}",
                 icon=":material/error:",
             )
-    state_columns = st.columns(4, vertical_alignment="center")
+    state_columns = st.columns(4, vertical_alignment="top")
     state_columns[0].metric(
         "Temperature",
         f"{_display_temperature(view.temperature_k, units):.6g} "
@@ -861,7 +863,7 @@ def render_overview(inputs: ScientificInputs | None) -> None:
         _interaction_label(_result_assumption("flash")),
     )
     _kij_result_note("flash")
-    phase_columns = st.columns(4, vertical_alignment="center")
+    phase_columns = st.columns(4, vertical_alignment="top")
     phase_columns[0].metric("Vapor fraction", _optional(view.vapor_fraction))
     phase_columns[1].metric("Liquid fraction", _optional(view.liquid_fraction))
     phase_columns[2].metric("Vapor Z", _optional(view.vapor_z))
@@ -1663,7 +1665,8 @@ def render_validation() -> None:
     units = unit_preferences()
     st.info(
         f"{validation_dataset_sentence(_model_scope())} "
-        "Production predictions use kij = 0 with no fitted interaction parameters. "
+        "The predictions on this page use kij = 0 with no fitted interaction "
+        "parameters. "
         "Figures report only fields present in the protected Module 17 records."
     )
     submitted = session().get("submitted_inputs")

@@ -295,7 +295,11 @@ TOPICS: Final[dict[PageName, LearnTopic]] = {
             "`HIDDEN_SATURATION_ROOT` with `MULTIPLE_SATURATION_ROOTS`: there are "
             "two possible answers, so no pressure is reported. "
             "`SATURATION_ROOT_UNBRACKETED`: a root was found but could not be "
-            "bracketed, so no number is reported."
+            "bracketed, so no number is reported. "
+            "`SATURATION_BUBBLE_CURVE_FOLLOWED`: the bubble point was found by "
+            "following its curve, and it passed every check. "
+            "`SATURATION_BEYOND_CRITICAL_POINT`: that curve ends at a critical point "
+            "before it reaches this composition, so there is no number."
         ),
         exercises=(
             "Run the default flash and open this page. The flash converges in "

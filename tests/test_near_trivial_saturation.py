@@ -269,7 +269,7 @@ def test_canonical_noncritical_states_remain_accepted(
 
 
 def test_verified_property_260k_bubble_is_a_known_safe_bracketing_gap() -> None:
-    """Report the unbracketed root, without accepting a wrong or trivial branch.
+    """The search alone reports the unbracketed root, and no wrong branch.
 
     Since P8 the boundary check finds the bubble point at about 6.736 MPa with a
     bounded Newton solve (vapour CH4 0.582, continuing the converged 257-258 K
@@ -281,6 +281,7 @@ def test_verified_property_260k_bubble_is_a_known_safe_bracketing_gap() -> None:
         BINARY,
         260.0,
         SaturationKind.BUBBLE_POINT,
+        follow_bubble_curve=False,
     )
     assert result.status is SaturationStatus.INCONCLUSIVE
     assert result.failure_reason is not None
@@ -294,6 +295,16 @@ def test_verified_property_260k_bubble_is_a_known_safe_bracketing_gap() -> None:
     assert result.parent_phase is None and result.incipient_phase is None
     assert result.incipient_composition == ()
     assert result.k_values == ()
+
+
+def test_the_260k_gap_is_closed_by_following_the_bubble_curve() -> None:
+    """The pressure the search could name but not report is the one reported."""
+
+    result = calculate_saturation_pressure(BINARY, 260.0, SaturationKind.BUBBLE_POINT)
+    assert result.status is SaturationStatus.CONVERGED
+    assert result.pressure_pa == pytest.approx(6.73579e6, rel=1e-5)
+    assert result.incipient_composition[0] == pytest.approx(0.582, abs=5e-4)
+    assert "SATURATION_BUBBLE_CURVE_FOLLOWED" in {d.code for d in result.diagnostics}
 
 
 @pytest.mark.parametrize(

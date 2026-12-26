@@ -12,6 +12,10 @@ from scipy.optimize import brentq  # type: ignore[import-untyped]
 
 from pvt_phase_simulator._validation import require_finite as _require_finite
 from pvt_phase_simulator._validation import require_positive as _require_positive
+from pvt_phase_simulator.eos.bubble_curve import (
+    BubbleCurveEnd,
+    follow_bubble_curves,
+)
 from pvt_phase_simulator.eos.derivatives import (
     calculate_fixed_root_mixture_fugacity_derivatives,
 )
@@ -46,7 +50,9 @@ from pvt_phase_simulator.eos.peng_robinson import (
 )
 from pvt_phase_simulator.eos.phase_stability import (
     WILSON_COEFFICIENT,
+    PhaseStabilityStatus,
     PhaseTrialKind,
+    analyze_mixture_phase_stability,
     calculate_wilson_k_values,
     detect_phase_root_switch,
 )
@@ -90,6 +96,20 @@ TRIVIAL_STATE_DIAGNOSTIC_CODE: Final = "SATURATION_TRIVIAL_STATE"
 PHASE_ROLE_INVERTED_DIAGNOSTIC_CODE: Final = "SATURATION_PHASE_ROLE_INVERTED"
 PHASES_INDISTINGUISHABLE_DIAGNOSTIC_CODE: Final = "SATURATION_PHASES_INDISTINGUISHABLE"
 INITIAL_LOG_K_PHASE_ROLE_DIAGNOSTIC_CODE: Final = "SATURATION_INITIAL_LOG_K_PHASE_ROLE"
+#: The pressure search found no bubble point, but following the bubble-point curve
+#: from the pure components did. See ``bubble_curve``.
+BUBBLE_CURVE_DIAGNOSTIC_CODE: Final = "SATURATION_BUBBLE_CURVE_FOLLOWED"
+#: Every followed curve ends at a critical point before it reaches the feed.
+BEYOND_CRITICAL_DIAGNOSTIC_CODE: Final = "SATURATION_BEYOND_CRITICAL_POINT"
+#: Endings of the pressure search after which the curve is followed. A search that
+#: saw several roots is not among them: the curve never chooses between answers.
+BUBBLE_CURVE_SEARCH_FAILURES: Final = frozenset(
+    {"SATURATION_BRACKET_NOT_FOUND", "SATURATION_ROOT_UNBRACKETED"}
+)
+#: Two followed curves give the same bubble point within this relative difference.
+BUBBLE_CURVE_PRESSURE_TOLERANCE: Final = 1e-6
+#: The final solve may move this far (as a ratio) from the followed pressure.
+BUBBLE_CURVE_PRESSURE_FACTOR: Final = 1.001
 DEFAULT_MAXIMUM_INNER_ITERATIONS: Final = 100
 DEFAULT_PRESSURE_SEARCH_POINTS: Final = 81
 #: Steps used to walk from a converged grid node toward a neighbouring node whose
@@ -2084,6 +2104,141 @@ def _build_newton_saturation_result(
     )
 
 
+def _follow_bubble_curve_to_feed(
+    mixture: FluidMixture,
+    temperature_k: float,
+    minimum_pressure_pa: float,
+    maximum_pressure_pa: float,
+    binary_interactions: BinaryInteractionMapping | None,
+    binary_interaction_policy: BinaryInteractionPolicy,
+    searched: SaturationPressureResult,
+) -> SaturationPressureResult:
+    """Answer a failed bubble-point search from the bubble-point curve.
+
+    A pressure is reported only when the followed curves have one bubble point at
+    the feed, the engine's own Newton solve converges to it and passes every
+    final gate, and the liquid just above that pressure is stable. When every
+    curve ends at a critical point before the feed, ``searched`` is returned with
+    a diagnostic that says so. Otherwise it is returned unchanged.
+    """
+
+    active_mixture, active_indices = _active_newton_mixture(mixture)
+    if len(active_indices) < 2:
+        return searched
+    try:
+        with np.errstate(all="ignore"):
+            curves = follow_bubble_curves(
+                calculate_peng_robinson_mixture_parameters(
+                    active_mixture,
+                    temperature_k,
+                    minimum_pressure_pa,
+                    _active_interactions(binary_interactions, active_mixture),
+                    binary_interaction_policy,
+                )
+            )
+    except (ArithmeticError, ValueError):
+        # Includes numpy's LinAlgError: the search's own failure stands.
+        return searched
+    states = [state for curve in curves for state in curve.feed_states]
+    if not states:
+        ends = [
+            curve
+            for curve in curves
+            if curve.end is not BubbleCurveEnd.SUPERCRITICAL_START
+        ]
+        if not ends or any(
+            curve.end is not BubbleCurveEnd.CRITICAL_POINT for curve in ends
+        ):
+            return searched
+        return replace(
+            searched,
+            diagnostics=(
+                *searched.diagnostics,
+                EOSDiagnostic(
+                    code=BEYOND_CRITICAL_DIAGNOSTIC_CODE,
+                    severity=DiagnosticSeverity.WARNING,
+                    category=DiagnosticCategory.MODEL_APPLICABILITY,
+                    message=(
+                        "Followed from each pure component that can boil at this "
+                        "temperature, the model's bubble-point curve ends at a "
+                        "critical point before it reaches this composition."
+                    ),
+                ),
+            ),
+        )
+    state = states[0]
+    if any(
+        not isclose(
+            other.pressure_pa,
+            state.pressure_pa,
+            rel_tol=BUBBLE_CURVE_PRESSURE_TOLERANCE,
+        )
+        for other in states
+    ):
+        return searched
+    log_k_values = [0.0] * len(mixture.components)
+    for index, value in zip(active_indices, state.log_k_values, strict=True):
+        log_k_values[index] = value
+    attempt, solved, estimate = _attempt_saturation_newton(
+        mixture,
+        temperature_k,
+        SaturationKind.BUBBLE_POINT,
+        state.pressure_pa / BUBBLE_CURVE_PRESSURE_FACTOR,
+        state.pressure_pa * BUBBLE_CURVE_PRESSURE_FACTOR,
+        binary_interactions,
+        binary_interaction_policy,
+        tuple(log_k_values),
+        DEFAULT_MAXIMUM_NEWTON_ITERATIONS,
+        DEFAULT_MAXIMUM_NEWTON_JACOBIAN_CONDITION_NUMBER,
+        DEFAULT_NEWTON_LINE_SEARCH_REDUCTION_FACTOR,
+        DEFAULT_MINIMUM_NEWTON_LINE_SEARCH_FACTOR,
+        DEFAULT_MAXIMUM_NEWTON_BACKTRACKING_ITERATIONS,
+    )
+    if not attempt.converged or solved is None or estimate is None:
+        return searched
+    try:
+        result = _build_newton_saturation_result(
+            mixture,
+            temperature_k,
+            SaturationKind.BUBBLE_POINT,
+            minimum_pressure_pa,
+            maximum_pressure_pa,
+            binary_interactions,
+            binary_interaction_policy,
+            attempt,
+            solved,
+            estimate,
+        )
+        above = analyze_mixture_phase_stability(
+            mixture,
+            temperature_k,
+            solved.pressure_pa * BUBBLE_CURVE_PRESSURE_FACTOR,
+            binary_interactions,
+            binary_interaction_policy,
+        )
+    except (ArithmeticError, TypeError, ValueError):
+        return searched
+    if above.status is not PhaseStabilityStatus.STABLE:
+        return searched
+    return replace(
+        result,
+        evaluation_history=(*searched.evaluation_history, *result.evaluation_history),
+        diagnostics=(
+            *result.diagnostics,
+            EOSDiagnostic(
+                code=BUBBLE_CURVE_DIAGNOSTIC_CODE,
+                severity=DiagnosticSeverity.INFO,
+                category=DiagnosticCategory.NUMERICAL_CONDITIONING,
+                message=(
+                    "The pressure search did not settle on a bubble point. Following "
+                    "the bubble-point curve from the pure components found one, and "
+                    "it passed every convergence check and a stability check."
+                ),
+            ),
+        ),
+    )
+
+
 def calculate_saturation_pressure(
     mixture: FluidMixture,
     temperature_k: float,
@@ -2115,8 +2270,15 @@ def calculate_saturation_pressure(
     newton_max_backtracking_iterations: int = (
         DEFAULT_MAXIMUM_NEWTON_BACKTRACKING_ITERATIONS
     ),
+    follow_bubble_curve: bool = True,
 ) -> SaturationPressureResult:
-    """Calculate saturation pressure with an optional local Newton first layer."""
+    """Calculate saturation pressure with an optional local Newton first layer.
+
+    With ``follow_bubble_curve``, a bubble point that the full pressure search
+    cannot find is looked for on the bubble-point curve (``bubble_curve``). The
+    search's own answers are never changed. A caller that gives a starting guess
+    or a lower inner iteration limit gets the search's outcome only.
+    """
 
     binary_interactions = resolve_binary_interactions(
         binary_interactions, temperature_k
@@ -2149,7 +2311,7 @@ def calculate_saturation_pressure(
         return replace(result, diagnostics=(*result.diagnostics, seed_diagnostic))
 
     def historical(*, discard_caller_seed: bool = False) -> SaturationPressureResult:
-        return with_seed_diagnostic(
+        searched = with_seed_diagnostic(
             _calculate_saturation_pressure_historical(
                 mixture,
                 temperature_k,
@@ -2171,6 +2333,26 @@ def calculate_saturation_pressure(
                     successive_substitution_acceleration_enabled
                 ),
             )
+        )
+        if (
+            not follow_bubble_curve
+            or saturation_kind is not SaturationKind.BUBBLE_POINT
+            or initial_log_k_values is not None
+            or maximum_inner_iterations < DEFAULT_MAXIMUM_INNER_ITERATIONS
+            or not any(
+                item.code in BUBBLE_CURVE_SEARCH_FAILURES
+                for item in searched.diagnostics
+            )
+        ):
+            return searched
+        return _follow_bubble_curve_to_feed(
+            mixture,
+            temperature_k,
+            minimum_pressure_pa,
+            maximum_pressure_pa,
+            binary_interactions,
+            binary_interaction_policy,
+            searched,
         )
 
     if not saturation_newton_enabled:

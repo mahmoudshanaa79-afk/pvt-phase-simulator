@@ -1,4 +1,4 @@
-"""Narrow CSS: the phase-split bar and a visible keyboard-focus ring."""
+"""Narrow CSS: phase-split bar, keyboard-focus ring and uncut result cards."""
 
 from __future__ import annotations
 
@@ -27,11 +27,30 @@ FOCUS_STYLE = """
 </style>
 """
 
+#: Streamlit cuts a result that is wider than its card ("8.6715 ..."), which hides
+#: digits and the unit. Let it continue on a second line instead.
+METRIC_STYLE = """
+<style>
+[data-testid="stMetric"] [data-testid="stMetricValue"] p,
+[data-testid="stMetric"] [data-testid="stMetricLabel"] p {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+}
+[data-testid="stMetricValue"] {
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+</style>
+"""
 
-def apply_focus_styles() -> None:
-    """Add the keyboard-focus ring to the current page."""
+
+def apply_page_styles() -> None:
+    """Add the keyboard-focus ring and the uncut result cards to the page."""
 
     st.html(FOCUS_STYLE)
+    st.html(METRIC_STYLE)
 
 
 def phase_split_bar(vapor_fraction: float, liquid_fraction: float) -> None:

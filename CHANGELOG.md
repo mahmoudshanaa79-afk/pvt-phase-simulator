@@ -6,6 +6,30 @@ Peng–Robinson equation with classical mixing. kij = 0 is the default between
 hydrocarbons; from 1.9.0, pairs with CO2, N2 or H2S use a fitted or predicted kij.
 Engine changes are made only with the owner's approval and are named below.
 
+## Unreleased
+
+- **Near-critical bubble points are found** (engine change P15). When the pressure
+  search fails, the solver follows the bubble-point curve from the pure components to
+  the mixture. Of 1521 measured two-component gas states,
+  16 now have no answer (160 before); of 234 three-component states, none (16 before).
+  15 of the 16 lie beyond the model's own critical point, and the app now says so;
+  the other has several roots.
+  Every answer from before is unchanged
+  ([design](docs/SATURATION_PRESSURE_DESIGN.md)).
+- The averages now include these harder states. Each paper left out of the fit when
+  it is tested: 4.5 % for two components (4.6 % before) and 4.0 % for three (3.6 %
+  before).
+- 11 rows of one published table (`ahmad2014`) had CO2 and methane exchanged; this is
+  corrected and recorded. No kij changed.
+- **Thirteen more published oils test the Reservoir Oil page** (Jaubert et al.,
+  2002), calculated without changing the method. The untuned bubble point has an
+  average error of 6.0 %, usually too low. They also show that the number matched to
+  one oil's bubble point does not carry over to other oils
+  ([results](docs/investigations/thirteen_oils_study.md)). No calculation changed.
+- App: result cards no longer cut off digits and units in a small window. The Overview
+  and the report no longer say that C7+ and laboratory tests are missing, and the
+  Validation page says that kij = 0 holds for its own predictions.
+
 ## 1.9.0 (25 December 2026)
 
 Full notes: [`docs/release_notes/v1.9.0.md`](docs/release_notes/v1.9.0.md).

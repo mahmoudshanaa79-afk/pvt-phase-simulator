@@ -6,7 +6,7 @@ import csv
 import json
 import re
 from pathlib import Path
-from statistics import fmean, median
+from statistics import fmean
 
 from pvt_phase_simulator.eos.critical_point import solve_mixture_critical_point
 from pvt_phase_simulator.eos.fitted_kij import FITTED_KIJ
@@ -39,6 +39,22 @@ CHANGELOG = " ".join(
     .split()
 )
 NUMBER_WORDS = {8: "Eight", 10: "ten"}
+#: Codes the engine gained after v1.9.0. The v1.9.0 notes describe v1.9.0.
+CODES_ADDED_AFTER_V1_9 = frozenset(
+    {"SATURATION_BUBBLE_CURVE_FOLLOWED", "SATURATION_BEYOND_CRITICAL_POINT"}
+)
+#: The gas studies as they were in v1.9.0. They were calculated again after it,
+#: when the engine learned to solve most near-critical states (P15), so their
+#: averages now cover more states. ``git show v1.9.0:docs/investigations/`` has
+#: the files behind these numbers: average (median) errors in percent.
+V1_9_UNSOLVED = 161
+V1_9_TWO = {"unseen_paper": (4.6, 2.5), "ppr78": 5.4}
+V1_9_THREE = {"unseen_paper": 3.6, "ppr78": 6.4}
+V1_9_NITROGEN_PROPANE = 16.95
+V1_9_SECOND_MODEL = {
+    "Two components with CO2, N2 or H2S": (4.54, 2.94),
+    "Three components with CO2, N2 or H2S": (3.61, 4.81),
+}
 
 
 def _quoted(*texts: str, changelog: bool = False) -> None:
@@ -62,16 +78,6 @@ def _validation(system: str, kind: str) -> dict[str, object]:
     return dict(found[f"production_selected_{kind}_metrics"])
 
 
-def _shared_errors(
-    points: list[dict[str, str]], rows: list[dict[str, str]], names: tuple[str, ...]
-) -> dict[str, list[float]]:
-    """Errors on the states that every compared kij choice solves."""
-
-    every = {name: kij_study.errors(points, rows, name) for name in names}
-    common = set.intersection(*(set(values) for values in every.values()))
-    return {name: [every[name][point] for point in common] for name in names}
-
-
 def test_the_fingerprint_and_glossary_counts() -> None:
     every = cases()
     critical = [arguments for _, kind, arguments in every if kind == "critical"]
@@ -79,8 +85,9 @@ def test_the_fingerprint_and_glossary_counts() -> None:
     _quoted(
         f"on the {len(every)} methane, ethane and propane cases",
         f"{len(every) - len(critical)} results are byte-identical",
-        f"explains all {len(CODE_GLOSSARY)} codes",
+        f"explains all {len(set(CODE_GLOSSARY) - CODES_ADDED_AFTER_V1_9)} codes",
     )
+    assert set(CODE_GLOSSARY) >= CODES_ADDED_AFTER_V1_9
 
 
 def test_the_critical_points_that_v1_8_did_not_find() -> None:
@@ -106,16 +113,12 @@ def test_the_critical_points_that_v1_8_did_not_find() -> None:
 
 def test_the_gas_pairs_and_their_errors() -> None:
     points = kij_study.two_component_points(ROOT)
-    rows = read_points(ROOT / kij_study.RESULTS)
     three_points = read_points(ROOT / kij_study.THREE_POINTS)
-    three_rows = read_points(ROOT / kij_study.THREE_RESULTS)
     pairs = {frozenset((p["component_1"], p["component_2"])) for p in points}
     papers = {point["source_id"] for point in points}
     fitted = len(FITTED_KIJ)
-    two = _shared_errors(points, rows, kij_study.CHOICES)
-    three = _shared_errors(three_points, three_rows, kij_study.THREE_CHOICES)
-    unsolved = sum(not row["unseen_paper_kpa"] for row in rows)
-    average = f"{fmean(two['unseen_paper']):.1f} %"
+    size, middle = V1_9_TWO["unseen_paper"]
+    average = f"{size} %"
     _quoted(
         f"{NUMBER_WORDS[fitted]} of the {len(pairs)} gas pairs",
         f"{len(points)} measured bubble pressures",
@@ -126,14 +129,13 @@ def test_the_gas_pairs_and_their_errors() -> None:
     _quoted(
         f"The other {NUMBER_WORDS[len(pairs) - fitted]} use the predicted PPR78",
         f"two-component mixtures from {len(papers)} papers",
-        f"{average} (median {median(two['unseen_paper']):.1f} %), against "
-        f"{fmean(two['ppr78']):.1f} % with PPR78 alone",
+        f"{average} (median {middle} %), against {V1_9_TWO['ppr78']} % with PPR78 "
+        "alone",
         f"On {len(three_points)} states of three-component mixtures",
-        f"it is {fmean(three['unseen_paper']):.1f} %, against "
-        f"{fmean(three['ppr78']):.1f} %",
-        f"In this test {unsolved} of the {len(points)} states had no answer",
+        f"it is {V1_9_THREE['unseen_paper']} %, against {V1_9_THREE['ppr78']} %",
+        f"In this test {V1_9_UNSOLVED} of the {len(points)} states had no answer",
     )
-    assert 0.08 < unsolved / len(points) < 0.12  # "about one in ten"
+    assert 0.08 < V1_9_UNSOLVED / len(points) < 0.12  # "about one in ten"
     _quoted("About one measured gas state in ten has none")
 
 
@@ -146,19 +148,17 @@ def test_the_largest_error_of_a_gas_pair() -> None:
     }
     worst = max(pairs, key=lambda name: pairs[name])
     assert worst == "Nitrogen + Propane"
-    _quoted(f"Nitrogen + propane has the largest error, {pairs[worst]:.2f} %")
+    _quoted(f"Nitrogen + propane has the largest error, {V1_9_NITROGEN_PROPANE} %")
 
 
 def test_the_second_model_table() -> None:
     rows = model_study.read(ROOT / model_study.RESULTS)
-    groups = model_study.summaries(rows)
     butane = model_study.by_system(rows)["Methane + n-Butane"]
-    for label, item in (
-        ("Two components with CO2, N2 or H2S", groups["two"]),
-        ("Three components with CO2, N2 or H2S", groups["three"]),
-        ("Methane + n-butane", butane),
+    for label, (ours, gerg) in (
+        *V1_9_SECOND_MODEL.items(),
+        ("Methane + n-butane", (butane.peng_robinson[0], butane.gerg[0])),
     ):
-        _quoted(f"| {label} | {item.peng_robinson[0]:.2f} % | {item.gerg[0]:.2f} % |")
+        _quoted(f"| {label} | {ours:.2f} % | {gerg:.2f} % |")
 
 
 def test_the_hydrocarbon_errors() -> None:

@@ -73,8 +73,9 @@ INTRODUCTION: Final = (
 )
 UNTUNED_NOTE: Final = (
     "This bubble point is a prediction without tuning. On all three published oils "
-    "on this page, that prediction is too low, by 8 to 10 %. If you have a measured "
-    "bubble point, enter it and match it."
+    "on this page, that prediction is too low, by 8 to 10 %. On thirteen other "
+    "published oils its average error is 6 %, and at worst it is 13.5 % too low. If "
+    "you have a measured bubble point, enter it and match it."
 )
 LIMITS: Final = (
     "For black oils only: a gas condensate is refused. Not included: water, wax, "
