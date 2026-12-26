@@ -21,6 +21,11 @@ Engine changes are made only with the owner's approval and are named below.
   before).
 - 11 rows of one published table (`ahmad2014`) had CO2 and methane exchanged; this is
   corrected and recorded. No kij changed.
+- **Thirteen more published oils test the Reservoir Oil page** (Jaubert et al.,
+  2002), calculated without changing the method. The untuned bubble point has an
+  average error of 6.0 %, usually too low. They also show that the number matched to
+  one oil's bubble point does not carry over to other oils
+  ([results](docs/investigations/thirteen_oils_study.md)). No calculation changed.
 
 ## 1.9.0 (December 2026)
 

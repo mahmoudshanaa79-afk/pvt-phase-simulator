@@ -18,7 +18,7 @@ state, 300 K and 5 MPa: inside the envelope, so gas and liquid coexist.*
   liquid or both, and how much of each.
 - Eight components: methane to n-butane, CO2, N2 and H2S.
 - A separate page for a real reservoir oil with C7+: bubble point, density and
-  three standard laboratory tests, compared with three published reports.
+  three standard laboratory tests, compared with sixteen published oils.
 - Compared with 1521 measured bubble pressures of gas mixtures from 28 published
   papers: 4.5 % average error, with each paper left out of the fit when it is
   tested.
@@ -151,8 +151,11 @@ measurements; the gas in solution, Rs, is too high.*
 | Bo, separator test | 0.2 to 2.1 % | 0.6 to 2.5 % |
 | Gas/oil ratio, separator test | 0.6 to 3.0 % | 0.9 to 3.1 % |
 
-Rs in the differential test is the weak point. Three oils are few, and none is a
-heavy oil.
+[Thirteen more published oils](docs/investigations/thirteen_oils_study.md) were then
+calculated without changing anything: the untuned bubble point has an average error
+of 6.0 % and is usually too low. With it matched, volumes below it are within 1.3 %
+and densities within 2.9 % on average. Rs in the differential test is the weak point,
+and none of the sixteen is a heavy oil.
 
 ## Known limits
 

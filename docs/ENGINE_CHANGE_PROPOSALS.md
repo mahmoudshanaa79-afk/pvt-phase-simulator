@@ -573,8 +573,7 @@ for P9: a byte-identical engine fingerprint, golden master and validation record
 
 ## P15. Follow the bubble-point curve when the search fails near a critical point
 
-**Status: owner approved building it as a draft on 26 December 2026; applied in
-the draft pull request, to be merged only with the owner's approval.** Design:
+**Status: approved by the owner on 26 December 2026 and applied in PR 93.** Design:
 `docs/SATURATION_PRESSURE_DESIGN.md`; code: `eos/bubble_curve.py`; tests:
 `tests/test_bubble_curve.py`.
 
