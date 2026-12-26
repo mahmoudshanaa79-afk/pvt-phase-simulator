@@ -54,8 +54,8 @@ re-checked.
 
 **A second model.** The Second Model page compares Peng–Robinson with GERG-2008
 (CoolProp 6.6.0). On the measured bubble pressures that both solve, the average
-errors are 4.54 % and 2.94 % for two-component gas mixtures, but 3.61 % and
-4.81 % for three-component ones and 3.55 % and 9.03 % for methane + n-butane.
+errors are 4.38 % and 2.88 % for two-component gas mixtures, but 3.73 % and
+4.67 % for three-component ones and 3.55 % and 9.03 % for methane + n-butane.
 Neither model is always closer
 ([comparison](investigations/reference_model_study.md)).
 

@@ -957,6 +957,7 @@ def trace_pseudo_arclength_branch(
             binary_interactions,
             binary_interaction_policy,
             saturation_newton_enabled=True,
+            follow_bubble_curve=False,
         )
         for temperature in (
             start_temperature_k,

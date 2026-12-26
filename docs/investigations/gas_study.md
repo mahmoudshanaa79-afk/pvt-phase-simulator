@@ -11,12 +11,12 @@ contain one of the three gases, 14 papers.**
 
 ## Result on the states both choices solve
 
-722 states. Error of the bubble pressure, percent.
+798 states. Error of the bubble pressure, percent.
 
 | kij | average size | median size | worst | states solved |
 |---|---|---|---|---|
-| 0 (engine default) | 15.67 | 13.07 | -69.2 | 737 of 801 |
-| PPR78 (predicted) | 3.82 | 2.20 | +74.7 | 735 of 801 |
+| 0 (engine default) | 14.61 | 11.39 | -69.2 | 801 of 801 |
+| PPR78 (predicted) | 3.61 | 1.98 | +74.7 | 798 of 801 |
 
 ## By pair, PPR78
 
@@ -25,13 +25,13 @@ uncertainty of the measured pressure, where the record gives one.
 
 | Pair | T (K) | U % | average size | median size | worst | solved | average size at kij = 0 |
 |---|---|---|---|---|---|---|---|
-| CO2 + N2 | 223–303 | 1.8 | 4.84 | 4.02 | -19.3 | 80 of 104 | 3.4 |
+| CO2 + N2 | 223–303 | 1.8 | 4.43 | 3.29 | -19.3 | 104 of 104 | 3.8 |
 | CO2 + H2S | 258–313 | 2.3 | 1.41 | 1.10 | -3.2 | 23 of 23 | 17.8 |
-| CO2 + methane | 233–303 | 1.5 | 0.55 | 0.46 | -1.3 | 22 of 56 | 7.6 |
-| CO2 + propane | 253–330 | 2.4 | 1.27 | 0.90 | -6.9 | 155 of 157 | 21.9 |
+| CO2 + methane | 233–303 | 1.5 | 0.80 | 0.37 | +5.1 | 54 of 56 | 4.7 |
+| CO2 + propane | 253–330 | 2.4 | 1.26 | 0.88 | -6.9 | 157 of 157 | 21.9 |
 | CO2 + isobutane | 300–330 | 2.2 | 5.64 | 5.30 | -12.4 | 28 of 28 | 20.4 |
-| N2 + methane | 100–180 | 3.7 | 3.02 | 2.71 | +14.2 | 101 of 105 | 7.2 |
-| N2 + ethane | 150–270 | 10.6 | 5.54 | 4.21 | +17.0 | 35 of 36 | 16.3 |
+| N2 + methane | 100–180 | 3.7 | 2.96 | 2.54 | +14.2 | 105 of 105 | 7.1 |
+| N2 + ethane | 150–270 | 10.6 | 5.49 | 4.20 | +17.0 | 36 of 36 | 15.9 |
 | H2S + methane | 186–313 | 25.0 | 8.06 | 6.46 | +74.7 | 39 of 39 | 42.6 |
 | H2S + ethane | 182–182 | 0.4 | 2.92 | 3.17 | -5.6 | 5 of 6 | 28.4 |
 | H2S + propane | 182–273 | 1.6 | 3.26 | 1.81 | -24.0 | 123 of 123 | 12.6 |
@@ -40,7 +40,7 @@ uncertainty of the measured pressure, where the record gives one.
 ## What is not covered
 
 - No bubble pressures were found for 7 pairs: CO2 + ethane, CO2 + n-butane, N2 + H2S, N2 + propane, N2 + isobutane, N2 + n-butane, H2S + isobutane. PPR78 predicts a kij for them; its accuracy there is not checked here, but in the later [fitted kij study](fitted_kij_study.md).
-- Every solver outcome with PPR78: converged 735, inconclusive 16, not_found 50. States that are not solved are counted, never scored as zero error.
+- Every solver outcome with PPR78: converged 798, inconclusive 1, not_found 2. States that are not solved are counted, never scored as zero error.
 - The worst state, `coquelet2014_004` (methane + H2S at 186 K, +75 %), is
   not a failed solve: the new phase the engine finds there is dense
   (compressibility about 0.20), a second liquid. Below about 200 K the
@@ -59,7 +59,7 @@ uncertainty of the measured pressure, where the record gives one.
 - `tanaka2009`: Tanaka, Higashi, Akasaka and others (2009), Measurements of the Vapor-Liquid Equilibrium for the CO2 + R290 Mixture, doi:10.1021/je800938s (33 states).
 - `nagata2011`: Nagata, Mizutani, Miyamoto (2011), The precise measurement of the (vapour + liquid) equilibrium properties for (CO2 + isobutane) binary mixtures, doi:10.1016/j.jct.2010.09.004 (42 states).
 - `petropoulou2018`: Petropoulou, Voutsas, Westman and others (2018), Vapor - liquid equilibrium of the carbon dioxide/methane mixture at three isotherms, doi:10.1016/j.fluid.2018.01.011 (37 states).
-- `ahmad2014`: Ahmad, Gernert, Wilbers (2014), Effect of impurities in captured CO2 on liquid-vapor equilibrium, doi:10.1016/j.fluid.2013.11.009 (21 states).
+- `ahmad2014`: Ahmad, Gernert, Wilbers (2014), Effect of impurities in captured CO2 on liquid-vapor equilibrium, doi:10.1016/j.fluid.2013.11.009 (21 states). Corrected here: the two components of the CO2 + methane liquid were exchanged: the record gives 5.27 and 2.6 % CO2, and 94.73 and 97.4 % is used. The states are at 278 to 302 K, far above the critical temperature of methane (190.6 K), where a liquid of 95 or 97 % methane cannot exist. The paper is about impurities in captured CO2, and its CO2 + N2 liquids have 94.5 and 97.52 % CO2. The printed table has not been seen.
 - `susial2019`: Susial, Gomez-Hernandez, Lozano-Martin and others (2019), A novel technique based in a cylindrical microwave resonator for high pressure phase equilibrium determination, doi:10.1016/j.jct.2019.03.027 (8 states).
 - `westman2016`: Westman, Stang, Lovseth and others (2016), Vapor-liquid equilibrium data for the carbon dioxide and nitrogen (CO2+N2 ) system at the temperatures 223, 270, 298 and 303 K and pressures up to 18 MPa, doi:10.1016/j.fluid.2015.09.034 (36 states).
 - `lasala2016`: Lasala, Chiesa, Privat and others (2016), VLE properties of CO2 - based binary systems containing N2, O2 and Ar: Experimental measurements and modelling results with advanced cubic equations of state, doi:10.1016/j.fluid.2016.05.015 (58 states).

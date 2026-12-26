@@ -12,6 +12,11 @@ import pytest
 
 from pvt_phase_simulator.component_database import get_component
 from pvt_phase_simulator.eos.fitted_kij import FITTED_KIJ
+from pvt_phase_simulator.eos.saturation_pressure import (
+    SaturationKind,
+    calculate_saturation_pressure,
+)
+from pvt_phase_simulator.fluid_models import FluidMixture, MixtureComponent
 from tools import run_fitted_kij_study as study
 from tools.fast_bubble import bubble_pressures_kpa
 from tools.run_gas_study import read
@@ -134,6 +139,50 @@ def test_a_sample_of_states_resolves_to_the_committed_numbers(number: int) -> No
     assert status == row["engine_status"]
     assert pressure == row["engine_kpa"]
     assert vapour[0] == row["engine_vapour"]
+
+
+UNSOLVED = {
+    f"{point['point_id']}-{choice}": (point, row, choice)
+    for point, row in zip(POINTS, ROWS, strict=True)
+    for choice in ("unseen_paper", "engine")
+    if row[f"{choice}_status"] != "converged"
+}
+#: 0.013 mol % before the model's critical point, and a state with several roots.
+OTHER_REASONS = {"ahmad2014_021", "lobo2006_005"}
+
+
+def test_nearly_all_unsolved_states_are_beyond_the_critical_point() -> None:
+    """The counts that the README, the changelog and the app rest on."""
+
+    for choice, unsolved in (("unseen_paper", 19), ("engine", 17)):
+        names = {p["point_id"] for p, _, c in UNSOLVED.values() if c == choice}
+        assert len(names) == unsolved and names > OTHER_REASONS
+
+
+@pytest.mark.parametrize("name", UNSOLVED)
+def test_an_unsolved_state_carries_its_reason(name: str) -> None:
+    point, row, choice = UNSOLVED[name]
+    components = [get_component(point[f"component_{n}"]) for n in (1, 2)]
+    first = float(point["liquid_fraction_1"])
+    kij = float(row[f"{choice}_kij"])
+    one, two = (component.name for component in components)
+    result = calculate_saturation_pressure(
+        FluidMixture(
+            (
+                MixtureComponent(components[0], first),
+                MixtureComponent(components[1], 1.0 - first),
+            )
+        ),
+        float(point["temperature_k"]),
+        SaturationKind.BUBBLE_POINT,
+        binary_interactions={(one, two): kij, (two, one): kij},
+    )
+    assert result.status.value == row[f"{choice}_status"]
+    codes = {item.code for item in result.diagnostics}
+    beyond = "SATURATION_BEYOND_CRITICAL_POINT" in codes
+    assert beyond is (point["point_id"] not in OTHER_REASONS)
+    if point["point_id"] == "lobo2006_005":
+        assert "MULTIPLE_SATURATION_ROOTS" in codes
 
 
 def test_the_report_is_rendered_from_the_committed_files() -> None:

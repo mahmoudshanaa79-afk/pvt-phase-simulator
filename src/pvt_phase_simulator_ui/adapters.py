@@ -75,9 +75,10 @@ GAS_NOTE: Final = (
     "that was better on data left out of the fit; the other 10 use a predicted kij "
     "(PPR78). Hydrocarbon pairs keep kij = 0. Tested on 1521 measured two-component "
     "bubble pressures, each with its own paper left out of the fit, the error is "
-    "4.6 % on average (median 2.5 %); on 234 three-component states it is 3.6 %. "
-    "About one measured state in ten, mostly near the critical point, has no "
-    "converged bubble pressure here and is not in these averages. The weakest case "
+    "4.5 % on average (median 2.4 %); on 234 three-component states it is 4.0 %. "
+    "19 of the 1521 states have no converged bubble pressure here, nearly all "
+    "because the critical point of the model comes first, and are not in these "
+    "averages. The weakest case "
     "is N2 + propane below 200 K (20 %). Mixtures with CO2 are refused below "
     "216.6 K, where solid CO2 can form."
 )

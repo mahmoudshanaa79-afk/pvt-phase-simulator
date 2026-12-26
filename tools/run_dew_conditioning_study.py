@@ -113,6 +113,8 @@ def _bubble(
         SaturationKind.BUBBLE_POINT,
         binary_interactions=_interactions(heavy, kij),
         saturation_newton_enabled=True,
+        # The committed study was made with the pressure search alone.
+        follow_bubble_curve=False,
     )
     if result.status is not SaturationStatus.CONVERGED or result.pressure_pa is None:
         return None

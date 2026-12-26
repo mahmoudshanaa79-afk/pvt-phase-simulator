@@ -80,17 +80,17 @@ class Accuracy:
 ACCURACY: Final[dict[str, Accuracy]] = {
     "two": Accuracy(
         "CO2, N2 or H2S with one other component: bubble",
-        4.5,
+        4.4,
         2.9,
-        161,
-        46,
+        19,
+        26,
         1521,
     ),
     "three": Accuracy(
         "Three-component mixtures with CO2: bubble",
-        3.6,
-        4.8,
-        16,
+        3.7,
+        4.7,
+        0,
         2,
         234,
     ),
@@ -128,7 +128,7 @@ ACCURACY: Final[dict[str, Accuracy]] = {
     ),
 }
 ACCURACY_SUMMARY: Final = (
-    "**GERG-2008** finds an answer more often. It is closer on average for bubble "
+    "**GERG-2008** finds a dew pressure more often. It is closer on average for bubble "
     "pressures of two components when one of them is CO2, N2 or H2S. "
     "**Peng–Robinson** is closer on average for the other sets, and clearly so for "
     "methane + n-butane."

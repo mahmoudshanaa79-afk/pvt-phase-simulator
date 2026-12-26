@@ -239,13 +239,15 @@ and retain their existing schemas and serialization.
 Structured statuses such as `LINE_SEARCH_FAILED`, `JACOBIAN_FAILED`,
 `NOT_FOUND`, and `BRANCH_LOST` remain failures or information.
 
-The saturation codes added by proposals P2, P7 and P8 get one plain-language
+The saturation codes added by proposals P2, P7, P8 and P15 get one plain-language
 sentence each (`src/pvt_phase_simulator_ui/solver_codes.py`), always next to the
 engine's own code: `BOUNDARY_SATURATION_ROOT` (a converged, bracketed root found
 next to a failed grid point), `HIDDEN_SATURATION_ROOT` with
-`MULTIPLE_SATURATION_ROOTS` (two possible answers, so no pressure) and
+`MULTIPLE_SATURATION_ROOTS` (two possible answers, so no pressure),
 `SATURATION_ROOT_UNBRACKETED` (a root that could not be bracketed, so no
-number). They appear on the Phase Envelope and Diagnostics pages, in the
+number), `SATURATION_BUBBLE_CURVE_FOLLOWED` (a bubble point found by following
+its curve) and `SATURATION_BEYOND_CRITICAL_POINT` (that curve ends at a critical
+point first, so no number). They appear on the Phase Envelope and Diagnostics pages, in the
 Validation page's table of record states that carry them, in the JSON/CSV
 export (`diagnostic_codes`, `diagnostic_explanations`; export schema 1.2.0) and
 in the HTML report. Overview, Critical Point and Engineering Sweeps show no

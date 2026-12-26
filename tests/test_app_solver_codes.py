@@ -1,4 +1,4 @@
-"""Plain-language text for the saturation solver codes added by P2, P7 and P8.
+"""Plain-language text for the saturation solver codes added by P2, P7, P8 and P15.
 
 Each code is exercised with a real state that the engine reports with it, both
 directly and through the app (Phase Envelope and Diagnostics pages, the
@@ -33,8 +33,10 @@ from pvt_phase_simulator_ui.exports import build_export_document, export_json_by
 from pvt_phase_simulator_ui.model_scope import load_model_scope
 from pvt_phase_simulator_ui.reports import export_engineering_report_html
 from pvt_phase_simulator_ui.solver_codes import (
+    BEYOND_CRITICAL,
     BOUNDARY,
     EXPLANATIONS,
+    FOLLOWED,
     HIDDEN,
     MULTIPLE,
     UNBRACKETED,
@@ -51,7 +53,11 @@ STATES = {
     "boundary": ((50.0, 50.0, 0.0), 250.0, "bubble", (BOUNDARY,), "converged"),
     "unbracketed": ((50.0, 50.0, 0.0), 260.0, "bubble", (UNBRACKETED,), "inconclusive"),
     "hidden": ((71.23, 28.77, 0.0), 243.6, "dew", (HIDDEN, MULTIPLE), "inconclusive"),
+    "followed": ((50.0, 50.0, 0.0), 260.0, "bubble", (FOLLOWED,), "converged"),
+    "beyond": ((50.0, 50.0, 0.0), 270.0, "bubble", (BEYOND_CRITICAL,), "not_found"),
 }
+#: The pressure search alone. Since P15 the curve answers this state ("followed").
+SEARCH_ALONE = {"unbracketed"}
 
 
 @cache
@@ -60,7 +66,10 @@ def _solve(name: str) -> tuple[SaturationPressureResult, SaturationPressureResul
     mixture = validate_scientific_inputs(composition, temperature, 5.0).mixture()
     return (
         calculate_saturation_pressure(
-            mixture, temperature, SaturationKind.BUBBLE_POINT
+            mixture,
+            temperature,
+            SaturationKind.BUBBLE_POINT,
+            follow_bubble_curve=name not in SEARCH_ALONE,
         ),
         calculate_saturation_pressure(mixture, temperature, SaturationKind.DEW_POINT),
     )
@@ -169,7 +178,8 @@ def test_the_phase_envelope_page_explains_the_code_next_to_the_code(
     if result.status is SaturationStatus.CONVERGED:
         assert row["Value"].endswith("MPa")
     else:
-        assert row["Value"] == "No pressure reported (Inconclusive)"
+        shown = result.status.value.replace("_", " ").capitalize()
+        assert row["Value"] == f"No pressure reported ({shown})"
         assert result.failure_reason in row["Units / meaning"]
     for code in group:
         assert code in row["Units / meaning"]

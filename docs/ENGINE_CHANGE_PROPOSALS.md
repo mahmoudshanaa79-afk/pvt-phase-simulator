@@ -568,3 +568,67 @@ with the prototype, with the same point counts and stop reasons on both branches
 
 The arithmetic and its order do not change. The condition would be the one used
 for P9: a byte-identical engine fingerprint, golden master and validation record.
+
+---
+
+## P15. Follow the bubble-point curve when the search fails near a critical point
+
+**Status: owner approved building it as a draft on 26 December 2026; applied in
+the draft pull request, to be merged only with the owner's approval.** Design:
+`docs/SATURATION_PRESSURE_DESIGN.md`; code: `eos/bubble_curve.py`; tests:
+`tests/test_bubble_curve.py`.
+
+**Problem.** 160 of the 1521 measured two-component gas states, and 16 of the 234
+three-component ones, had no answer. Almost all are close to a critical point,
+where the liquid and the vapour are nearly alike and a search over pressure loses
+the bubble point. Each failure was reported honestly; no wrong answer was shown.
+
+**Causes found.**
+
+| States | Cause |
+|---:|---|
+| 133 + 16 | The model has a bubble point and the search missed it |
+| 15 | The model's own critical point comes before the measured composition: there is no bubble point to find |
+| 11 | The data: CO2 and methane were exchanged in one table (`ahmad2014`). Corrected, 10 are solved. The other (97.40 % CO2 at 302.15 K) lies 0.013 mol % before the model's critical point, where the two phases are too alike for the last solve |
+| 1 | H2S + ethane at 182.33 K: several roots, and the liquid is unstable in the model |
+
+**Change.** Only after such a failure, the bubble-point curve is followed from the
+boiling pure components to the feed. A pressure is reported only if there is one,
+the engine's own Newton solve converges to it, every existing final gate passes,
+and the liquid just above it is stable. No tolerance and no gate was changed. The
+15 states keep their failure and now also say why.
+
+**Checks.**
+
+- All 149 new answers: the liquid is stable just above the pressure and splits just
+  below it, from the tangent plane distance without the saturation solver.
+- When two pure components can start the curve, both give the same pressure.
+- The critical points where curves end agree with the engine's critical-point
+  solver within 0.004 K in the 29 cases where that solver converged (it failed in 2).
+- Engine fingerprint, 801 cases: 34 differ, and all 34 were
+  failures before: 6 now have an answer and 28 now carry the new reason. No earlier
+  answer and no envelope changed. The golden master and the validation record are
+  untouched.
+
+**Effect on the study** (`investigations/fitted_kij_study.md`), each paper left out
+of the fit when it is tested:
+
+| | Before | Now |
+|---|---:|---:|
+| Two components, solved with the shipped kij | 1361 of 1521 | 1504 of 1521 |
+| Two components, average error | 4.58 % | 4.45 % |
+| Three components, solved | 218 of 234 | 234 of 234 |
+| Three components, average error | 3.61 % | 4.00 % |
+
+The three-component average rises because the 16 new states are the hardest ones:
+their average error is 9.4 % with the shipped kij. That is the model's error near a
+critical point, which the failures used to hide.
+
+**Not changed.** Phase envelopes use the search alone, as before
+(`follow_bubble_curve=False`). Dew points are untouched: near a critical point they
+can have two answers, which is a different problem.
+
+**The corrected rows.** The published record of `ahmad2014` gives 5.27 % and 2.60 %
+CO2 in a liquid that can only be 94.73 % and 97.40 % CO2 at those temperatures and
+pressures. `tools/run_gas_study.py` exchanges the two columns and the manifest says
+so. With them the fitting rule gives the same eight kij, so no constant changed.

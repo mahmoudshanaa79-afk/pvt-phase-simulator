@@ -187,7 +187,7 @@ kim2005_093,two,1656.6,converged,1672.3,converged,1627.14,Started from Peng-Robi
 kim2005_093,two_dew,1656.6,converged,1653.83,converged,1629.74,Started from Peng-Robinson
 kim2005_094,two,3569.3,converged,3597.06,converged,3538.6,Started from Peng-Robinson
 kim2005_094,two_dew,3569.3,converged,3529.79,converged,3494.58,Started from Peng-Robinson
-kim2005_095,two,6311.4,not_found,,converged,6366.87,Warmed up from a cold start
+kim2005_095,two,6311.4,converged,6287.1,converged,6366.87,Started from Peng-Robinson
 kim2005_095,two_dew,6311.4,not_found,,converged,6098.41,Warmed up from a cold start
 kim2005_096,two,5398.9,converged,5434.18,converged,5415.47,Started from Peng-Robinson
 kim2005_096,two_dew,5398.9,converged,5513.98,converged,5420.46,Started from Peng-Robinson
@@ -197,7 +197,7 @@ kim2005_098,two,2881.6,converged,2909.51,converged,2849.24,Started from Peng-Rob
 kim2005_098,two_dew,2881.6,converged,2891.41,converged,2856.32,Started from Peng-Robinson
 kim2005_099,two,2241.8,converged,2261.01,converged,2207.19,Started from Peng-Robinson
 kim2005_099,two_dew,2241.8,converged,2244.42,converged,2213.48,Started from Peng-Robinson
-kim2005_100,two,6434.3,not_found,,converged,6494.24,Warmed up from a cold start
+kim2005_100,two,6434.3,converged,6405.34,converged,6494.24,Started from Peng-Robinson
 kim2005_100,two_dew,6434.3,not_found,,converged,6190.13,Warmed up from a cold start
 kim2005_101,two,5523.0,converged,5534.08,converged,5511.38,Started from Peng-Robinson
 kim2005_101,two_dew,5523.0,converged,5573.22,converged,5477.33,Started from Peng-Robinson
@@ -375,66 +375,66 @@ petropoulou2018_003,two,6645.9,converged,6589.48,converged,6620.48,Started from 
 petropoulou2018_004,two,6840.1,converged,6771.33,converged,6811.89,Started from Peng-Robinson
 petropoulou2018_005,two,6975.6,converged,6897.56,converged,6944.75,Started from Peng-Robinson
 petropoulou2018_006,two,7118.3,converged,7032.69,converged,7086.97,Started from Peng-Robinson
-petropoulou2018_007,two,7350.8,not_found,,converged,7320.75,Warmed up from a cold start
+petropoulou2018_007,two,7350.8,converged,7255,converged,7320.75,Started from Peng-Robinson
 petropoulou2018_008,two,7575.8,converged,7479.49,converged,7556.26,Started from Peng-Robinson
 petropoulou2018_009,two,7796.2,converged,7723.38,converged,7810.68,Started from Peng-Robinson
 petropoulou2018_010,two,7909.1,converged,7896.09,converged,7989.72,Started from Peng-Robinson
 petropoulou2018_011,two,7913.5,converged,7907.61,converged,8001.67,Started from Peng-Robinson
-petropoulou2018_012,two,7917.9,inconclusive,,converged,8013.88,CoolProp search
-petropoulou2018_013,two,7921.9,inconclusive,,converged,8027.25,CoolProp search
-petropoulou2018_014,two,7926.6,inconclusive,,converged,8046.3,CoolProp search
-petropoulou2018_015,two,7930.8,not_found,,converged,8072.43,CoolProp search
+petropoulou2018_012,two,7917.9,converged,7919.36,converged,8013.88,Started from Peng-Robinson
+petropoulou2018_013,two,7921.9,converged,7932.22,converged,8027.25,Started from Peng-Robinson
+petropoulou2018_014,two,7926.6,converged,7950.5,converged,8046.3,Started from Peng-Robinson
+petropoulou2018_015,two,7930.8,converged,7975.5,converged,8072.43,Started from Peng-Robinson
 petropoulou2018_016,two,6431.6,converged,6448.86,not_certified,,
 petropoulou2018_017,two,6641.1,converged,6636.75,converged,6636.26,Started from Peng-Robinson
 petropoulou2018_018,two,6975.5,converged,6937.42,converged,6961.31,Started from Peng-Robinson
-petropoulou2018_019,two,7311.4,not_found,,converged,7294.5,Warmed up from a cold start
-petropoulou2018_020,two,7507.9,not_found,,converged,7497.97,Warmed up from a cold start
+petropoulou2018_019,two,7311.4,converged,7245.87,converged,7294.5,Started from Peng-Robinson
+petropoulou2018_020,two,7507.9,converged,7434.65,converged,7497.97,Started from Peng-Robinson
 petropoulou2018_021,two,7625.0,converged,7562.27,converged,7635.3,Started from Peng-Robinson
 petropoulou2018_022,two,7659.9,converged,7608.34,converged,7684.96,Started from Peng-Robinson
 petropoulou2018_023,two,7678.3,converged,7637.54,converged,7716.52,Started from Peng-Robinson
 petropoulou2018_024,two,7688.6,converged,7657.96,converged,7738.68,Started from Peng-Robinson
 petropoulou2018_025,two,7693.8,converged,7671.62,converged,7753.54,Started from Peng-Robinson
-petropoulou2018_026,two,7697.8,inconclusive,,converged,7767.6,Warmed up from a cold start
+petropoulou2018_026,two,7697.8,converged,7684.49,converged,7767.6,Started from Peng-Robinson
 petropoulou2018_027,two,7212.1,converged,7218.9,not_certified,,
-petropoulou2018_028,two,7262.5,not_found,,not_certified,,
-petropoulou2018_029,two,7306.4,not_found,,converged,7304.37,Warmed up from a cold start
-petropoulou2018_030,two,7361.1,not_found,,converged,7359.14,Warmed up from a cold start
-petropoulou2018_031,two,7415.6,not_found,,converged,7417.54,Warmed up from a cold start
-petropoulou2018_032,two,7425.6,not_found,,converged,7430.76,Warmed up from a cold start
-petropoulou2018_033,two,7428.9,not_found,,converged,7435.01,Warmed up from a cold start
-petropoulou2018_034,two,7430.6,not_found,,converged,7437.63,Warmed up from a cold start
-petropoulou2018_035,two,7431.8,not_found,,converged,7440.04,Warmed up from a cold start
-petropoulou2018_036,two,7433.1,not_found,,converged,7442.65,Warmed up from a cold start
-petropoulou2018_037,two,7434.1,not_found,,converged,7445.7,Warmed up from a cold start
+petropoulou2018_028,two,7262.5,converged,7261.7,not_certified,,
+petropoulou2018_029,two,7306.4,converged,7300.21,converged,7304.37,Started from Peng-Robinson
+petropoulou2018_030,two,7361.1,converged,7348.68,converged,7359.14,Started from Peng-Robinson
+petropoulou2018_031,two,7415.6,converged,7399.8,converged,7417.54,Started from Peng-Robinson
+petropoulou2018_032,two,7425.6,converged,7411.17,converged,7430.76,Started from Peng-Robinson
+petropoulou2018_033,two,7428.9,converged,7414.8,converged,7435.01,Started from Peng-Robinson
+petropoulou2018_034,two,7430.6,converged,7417.02,converged,7437.63,Started from Peng-Robinson
+petropoulou2018_035,two,7431.8,converged,7419.07,converged,7440.04,Started from Peng-Robinson
+petropoulou2018_036,two,7433.1,converged,7421.27,converged,7442.65,Started from Peng-Robinson
+petropoulou2018_037,two,7434.1,converged,7423.82,converged,7445.7,Started from Peng-Robinson
 ahmad2014_001,two,7340.0,converged,6312.26,converged,6670.51,Started from Peng-Robinson
 ahmad2014_002,two,7750.0,converged,6722.85,converged,7078.73,Started from Peng-Robinson
 ahmad2014_003,two,8110.0,converged,7162.73,converged,7508.98,Started from Peng-Robinson
 ahmad2014_004,two,8410.0,converged,7618.58,converged,7938.26,Started from Peng-Robinson
-ahmad2014_005,two,8160.0,not_found,,converged,8258.42,Warmed up from a cold start
+ahmad2014_005,two,8160.0,converged,8035.83,converged,8258.42,Started from Peng-Robinson
 ahmad2014_006,two,5040.0,converged,5059.52,converged,5265.78,Started from Peng-Robinson
 ahmad2014_007,two,5600.0,converged,5543.93,converged,5746.51,Started from Peng-Robinson
 ahmad2014_008,two,6210.0,converged,6072.03,converged,6269.28,Started from Peng-Robinson
 ahmad2014_009,two,6930.0,converged,6641.83,converged,6831.32,Started from Peng-Robinson
-ahmad2014_010,two,7490.0,not_found,,converged,7417.03,Warmed up from a cold start
-ahmad2014_011,two,5190.0,not_found,,not_found,,
-ahmad2014_012,two,5730.0,not_found,,not_found,,
-ahmad2014_013,two,6210.0,not_found,,not_found,,
-ahmad2014_014,two,6690.0,not_found,,not_found,,
-ahmad2014_015,two,7260.0,not_found,,not_found,,
-ahmad2014_016,two,4590.0,not_found,,not_found,,
-ahmad2014_017,two,5140.0,not_found,,not_found,,
-ahmad2014_018,two,5690.0,not_found,,not_found,,
-ahmad2014_019,two,6270.0,not_found,,not_found,,
-ahmad2014_020,two,6950.0,not_found,,not_found,,
-ahmad2014_021,two,7540.0,not_found,,not_found,,
-susial2019_001,two,8872.0,not_found,,converged,8908.98,CoolProp search
-susial2019_002,two,8656.0,not_found,,converged,8668.75,Warmed up from a cold start
+ahmad2014_010,two,7490.0,converged,7242.85,converged,7417.03,Started from Peng-Robinson
+ahmad2014_011,two,5190.0,converged,5304.03,converged,5326.73,Started from Peng-Robinson
+ahmad2014_012,two,5730.0,converged,5868.94,converged,5895.88,Started from Peng-Robinson
+ahmad2014_013,two,6210.0,converged,6395.42,converged,6430.87,Started from Peng-Robinson
+ahmad2014_014,two,6690.0,converged,6936.16,converged,6985.82,Started from Peng-Robinson
+ahmad2014_015,two,7260.0,converged,7627.45,converged,7703.69,Started from Peng-Robinson
+ahmad2014_016,two,4590.0,converged,4642.68,converged,4658.22,Started from Peng-Robinson
+ahmad2014_017,two,5140.0,converged,5229.53,converged,5243.29,Started from Peng-Robinson
+ahmad2014_018,two,5690.0,converged,5775.01,converged,5789.67,Started from Peng-Robinson
+ahmad2014_019,two,6270.0,converged,6399.39,converged,6419.25,Started from Peng-Robinson
+ahmad2014_020,two,6950.0,converged,6995.05,converged,7025.81,Started from Peng-Robinson
+ahmad2014_021,two,7540.0,not_found,,converged,7600.08,Warmed up from a cold start
+susial2019_001,two,8872.0,converged,8897.66,converged,8908.98,Started from Peng-Robinson
+susial2019_002,two,8656.0,converged,8670.79,converged,8668.75,Started from Peng-Robinson
 susial2019_003,two,8268.0,converged,8343.74,converged,8326.69,Started from Peng-Robinson
 susial2019_004,two,7528.0,converged,7553.13,converged,7516.12,Started from Peng-Robinson
 susial2019_005,two,6702.0,converged,6694.85,converged,6666.54,Started from Peng-Robinson
-susial2019_006,two,7913.0,not_found,,converged,7977.11,CoolProp search
-susial2019_007,two,7839.0,not_found,,converged,7831.33,Warmed up from a cold start
-susial2019_008,two,7508.0,not_found,,converged,7578.52,Warmed up from a cold start
+susial2019_006,two,7913.0,converged,7974.69,converged,7977.11,CoolProp search
+susial2019_007,two,7839.0,converged,7828.68,converged,7831.33,Started from Peng-Robinson
+susial2019_008,two,7508.0,converged,7576.23,converged,7578.52,Started from Peng-Robinson
 westman2016_001,two,1935.4,converged,1847.91,converged,2022.44,Started from Peng-Robinson
 westman2016_002,two,4346.8,converged,4187.76,converged,4544.77,Started from Peng-Robinson
 westman2016_003,two,5028.7,converged,4873.74,converged,5249.2,Started from Peng-Robinson
@@ -449,28 +449,28 @@ westman2016_011,two,10877.9,converged,11061.4,converged,10988.2,Started from Pen
 westman2016_012,two,12010.6,converged,12390.5,converged,12098.1,Started from Peng-Robinson
 westman2016_013,two,14922.8,converged,16130,converged,15039.4,Started from Peng-Robinson
 westman2016_014,two,15955.4,converged,17652.1,converged,16169.9,Started from Peng-Robinson
-westman2016_015,two,17191.1,inconclusive,,converged,17657.7,CoolProp search
-westman2016_016,two,18156.0,not_found,,not_found,,
+westman2016_015,two,17191.1,converged,19730.7,converged,17657.7,Started from Peng-Robinson
+westman2016_016,two,18156.0,converged,21926.3,not_certified,,
 westman2016_017,two,9582.4,converged,9569.84,converged,9491.83,Started from Peng-Robinson
 westman2016_018,two,6709.0,converged,6682.64,converged,6709.96,Started from Peng-Robinson
 westman2016_019,two,6719.2,converged,6691.8,converged,6720.67,Started from Peng-Robinson
-westman2016_020,two,7100.3,not_found,,converged,7101.14,Warmed up from a cold start
-westman2016_021,two,7419.1,not_found,,converged,7416.67,Warmed up from a cold start
+westman2016_020,two,7100.3,converged,7020.12,converged,7101.14,Started from Peng-Robinson
+westman2016_021,two,7419.1,converged,7301.1,converged,7416.67,Started from Peng-Robinson
 westman2016_022,two,7894.6,converged,7745.29,converged,7886.8,Started from Peng-Robinson
 westman2016_023,two,8078.2,converged,7937.09,converged,8073.02,Started from Peng-Robinson
-westman2016_024,two,8147.9,not_found,,converged,8147.14,Warmed up from a cold start
-westman2016_025,two,8154.4,not_found,,converged,8159.18,Warmed up from a cold start
-westman2016_026,two,8253.1,not_found,,converged,8286,Warmed up from a cold start
-westman2016_027,two,8274.3,not_found,,converged,8322.35,Warmed up from a cold start
-westman2016_028,two,8286.2,not_found,,converged,8341.22,Warmed up from a cold start
-westman2016_029,two,8297.1,not_found,,not_certified,,
-westman2016_030,two,7403.5,not_found,,converged,7403.51,Warmed up from a cold start
-westman2016_031,two,7521.6,not_found,,converged,7527.43,Warmed up from a cold start
-westman2016_032,two,7534.5,not_found,,converged,7544.32,Warmed up from a cold start
-westman2016_033,two,7545.2,not_found,,converged,7560.01,Warmed up from a cold start
-westman2016_034,two,7553.1,inconclusive,,converged,7572.08,Warmed up from a cold start
-westman2016_035,two,7553.9,inconclusive,,converged,7569.16,Warmed up from a cold start
-westman2016_036,two,7557.5,not_found,,converged,7583.33,Warmed up from a cold start
+westman2016_024,two,8147.9,converged,8017.74,converged,8147.14,Started from Peng-Robinson
+westman2016_025,two,8154.4,converged,8031.17,converged,8159.18,Started from Peng-Robinson
+westman2016_026,two,8253.1,converged,8178.97,converged,8286,Started from Peng-Robinson
+westman2016_027,two,8274.3,converged,8224.73,converged,8322.35,Started from Peng-Robinson
+westman2016_028,two,8286.2,converged,8249.57,converged,8341.22,Started from Peng-Robinson
+westman2016_029,two,8297.1,converged,8300.94,converged,8377.55,Started from Peng-Robinson
+westman2016_030,two,7403.5,converged,7375.83,converged,7403.51,Started from Peng-Robinson
+westman2016_031,two,7521.6,converged,7480,converged,7527.43,Started from Peng-Robinson
+westman2016_032,two,7534.5,converged,7494.34,converged,7544.32,Started from Peng-Robinson
+westman2016_033,two,7545.2,converged,7507.62,converged,7560.01,Started from Peng-Robinson
+westman2016_034,two,7553.1,converged,7517.83,converged,7572.08,Started from Peng-Robinson
+westman2016_035,two,7553.9,converged,7515.36,converged,7569.16,Started from Peng-Robinson
+westman2016_036,two,7557.5,converged,7527.32,converged,7583.33,Warmed up from a cold start
 lasala2016_001,two,5983.0,converged,5991.17,converged,6041.77,Started from Peng-Robinson
 lasala2016_001,two_dew,5983.0,converged,6052.67,converged,6045.39,Started from Peng-Robinson
 lasala2016_002,two,6486.4,converged,6408.09,converged,6552.76,Started from Peng-Robinson
@@ -479,7 +479,7 @@ lasala2016_003,two,6977.2,converged,6807.24,converged,7027.4,Started from Peng-R
 lasala2016_003,two_dew,6977.2,converged,7120.96,converged,7169.74,Started from Peng-Robinson
 lasala2016_004,two,7473.7,converged,7222.84,converged,7504.65,Started from Peng-Robinson
 lasala2016_004,two_dew,7473.7,converged,7594.91,converged,7707.46,Started from Peng-Robinson
-lasala2016_005,two,8986.9,inconclusive,,not_certified,,
+lasala2016_005,two,8986.9,converged,9021.29,not_certified,,
 lasala2016_005,two_dew,8986.9,converged,7643.97,converged,7766.69,Started from Peng-Robinson
 lasala2016_006,two,8919.8,converged,8762.1,converged,8985.72,Started from Peng-Robinson
 lasala2016_006,two_dew,8919.8,converged,7971.81,converged,8207.25,Started from Peng-Robinson
@@ -513,9 +513,9 @@ lasala2016_020,two,11084.6,converged,10599.8,converged,10872.4,Started from Peng
 lasala2016_020,two_dew,11084.6,inconclusive,,converged,8659.37,Warmed up from a cold start
 lasala2016_021,two,11410.5,converged,11098.7,converged,11268.6,Started from Peng-Robinson
 lasala2016_021,two_dew,11410.5,inconclusive,,converged,7847.37,Warmed up from a cold start
-lasala2016_022,two,11802.0,inconclusive,,not_certified,,
+lasala2016_022,two,11802.0,converged,12060,converged,11892.9,Started from Peng-Robinson
 lasala2016_022,two_dew,11802.0,converged,5807.25,converged,5925.1,Started from Peng-Robinson
-lasala2016_023,two,11629.5,inconclusive,,not_certified,,
+lasala2016_023,two,11629.5,converged,11557,converged,11595.8,Started from Peng-Robinson
 lasala2016_023,two_dew,11629.5,converged,6990.77,converged,7194.4,Started from Peng-Robinson
 lasala2016_024,two,2575.4,converged,2509.91,converged,2624.76,Started from Peng-Robinson
 lasala2016_024,two_dew,2575.4,converged,2617.12,converged,2660.98,Started from Peng-Robinson
@@ -565,9 +565,9 @@ lasala2016_046,two,12919.1,converged,12892.7,converged,12903.2,Started from Peng
 lasala2016_046,two_dew,12919.1,inconclusive,,converged,6018.47,Warmed up from a cold start
 lasala2016_047,two,14387.6,converged,14868.4,converged,14556.6,Started from Peng-Robinson
 lasala2016_047,two_dew,14387.6,inconclusive,,converged,4878.4,Warmed up from a cold start
-lasala2016_048,two,15481.1,inconclusive,,converged,15890,CoolProp search
+lasala2016_048,two,15481.1,converged,16536.9,converged,15890,Started from Peng-Robinson
 lasala2016_048,two_dew,15481.1,inconclusive,,converged,4044.91,Warmed up from a cold start
-lasala2016_049,two,15920.6,inconclusive,,converged,16554.2,CoolProp search
+lasala2016_049,two,15920.6,converged,17405.5,converged,16554.2,Started from Peng-Robinson
 lasala2016_049,two_dew,15920.6,converged,3431.87,converged,3497.91,Started from Peng-Robinson
 lasala2016_050,two,2798.3,converged,2257.41,converged,2530.76,Started from Peng-Robinson
 lasala2016_050,two_dew,2798.3,inconclusive,,converged,3023.43,Warmed up from a cold start
@@ -1124,8 +1124,8 @@ janisch2007_015,two,4718.3,converged,4642.89,converged,4634.55,Started from Peng
 janisch2007_016,two,4933.4,converged,4891.13,converged,4867.89,Started from Peng-Robinson
 janisch2007_016,two_dew,4933.4,not_found,,not_certified,,
 janisch2007_017,two,4438.5,converged,4389.9,converged,4385.59,Started from Peng-Robinson
-janisch2007_018,two,4672.2,not_found,,converged,4577.91,Warmed up from a cold start
-janisch2007_019,two,5061.5,inconclusive,,converged,4959.97,CoolProp search
+janisch2007_018,two,4672.2,converged,4560.99,converged,4577.91,Started from Peng-Robinson
+janisch2007_019,two,5061.5,converged,4981.46,converged,4959.97,CoolProp search
 janisch2007_019,two_dew,5061.5,converged,4634,converged,4576.77,Started from Peng-Robinson
 janisch2007_020,two,1789.2,converged,1797.87,converged,1787.13,Started from Peng-Robinson
 janisch2007_020,two_dew,1789.2,converged,1787.64,converged,1773.95,Started from Peng-Robinson
@@ -1135,7 +1135,7 @@ janisch2007_022,two,613.7,converged,577.321,converged,578.28,Started from Peng-R
 janisch2007_022,two_dew,613.7,converged,572.37,converged,573.11,Started from Peng-Robinson
 janisch2007_023,two,3973.9,converged,3922.4,converged,3916.94,Started from Peng-Robinson
 janisch2007_023,two_dew,3973.9,converged,4041.7,converged,3971.61,Started from Peng-Robinson
-janisch2007_024,two,5061.5,inconclusive,,converged,4959.97,CoolProp search
+janisch2007_024,two,5061.5,converged,4981.46,converged,4959.97,CoolProp search
 janisch2007_024,two_dew,5061.5,converged,4634,converged,4576.77,Started from Peng-Robinson
 janisch2007_025,two,4505.8,converged,4437.35,converged,4432.54,Started from Peng-Robinson
 janisch2007_025,two_dew,4505.8,converged,4573.16,converged,4462.83,Started from Peng-Robinson
@@ -1147,7 +1147,7 @@ janisch2007_028,two,4840.6,converged,4789.04,converged,4774.11,Started from Peng
 janisch2007_028,two_dew,4840.6,not_found,,not_certified,,
 janisch2007_029,two,4933.4,converged,4891.13,converged,4867.89,Started from Peng-Robinson
 janisch2007_029,two_dew,4933.4,not_found,,not_certified,,
-janisch2007_030,two,4973.5,inconclusive,,converged,4972.65,Warmed up from a cold start
+janisch2007_030,two,4973.5,converged,5011.94,converged,4972.65,Started from Peng-Robinson
 janisch2007_030,two_dew,4973.5,inconclusive,,converged,4690.92,Warmed up from a cold start
 janisch2007_031,two,4302.7,converged,4291.67,converged,4262.29,Started from Peng-Robinson
 janisch2007_031,two_dew,4302.7,inconclusive,,converged,4238.28,Warmed up from a cold start
@@ -1180,7 +1180,7 @@ janisch2007_045,two,8014.7,converged,7764.9,converged,7971.28,Started from Peng-
 janisch2007_045,two_dew,8014.7,inconclusive,,converged,6821.22,Warmed up from a cold start
 janisch2007_046,two,3268.1,converged,3166.69,converged,3261.75,Started from Peng-Robinson
 janisch2007_046,two_dew,3268.1,converged,3295,converged,3282.4,Started from Peng-Robinson
-janisch2007_047,two,10104.3,not_found,,not_certified,,
+janisch2007_047,two,10104.3,converged,10469.8,not_certified,,
 janisch2007_048,two,8922.9,converged,8927.23,converged,9031.33,Started from Peng-Robinson
 janisch2007_049,two,4186.4,converged,4063.56,converged,4228.48,Started from Peng-Robinson
 janisch2007_049,two_dew,4186.4,converged,4233.4,converged,4202.39,Started from Peng-Robinson
@@ -1288,7 +1288,7 @@ besserer1975a_029,two,5089.71,converged,4891.29,converged,5242.32,Started from P
 besserer1975a_029,two_dew,5089.71,converged,5283.99,converged,5379.93,Started from Peng-Robinson
 besserer1975a_030,two,5432.379,converged,5257.2,converged,5614.56,Started from Peng-Robinson
 besserer1975a_030,two_dew,5432.379,converged,5537.05,converged,5640.32,Started from Peng-Robinson
-besserer1975a_031,two,5597.164,not_found,,converged,5711.17,Warmed up from a cold start
+besserer1975a_031,two,5597.164,converged,5353.37,converged,5711.17,Started from Peng-Robinson
 besserer1975a_031,two_dew,5597.164,converged,5605.87,converged,5710.31,Started from Peng-Robinson
 besserer1975a_032,two,5977.754,converged,5770.35,converged,6126.45,Started from Peng-Robinson
 besserer1975a_032,two_dew,5977.754,not_found,,converged,6089.48,Warmed up from a cold start
@@ -1628,7 +1628,7 @@ kalra1978_028,two,3668.011,converged,3689.79,converged,3834.03,Started from Peng
 kalra1978_028,two_dew,3668.011,converged,3927.52,converged,3610.66,Started from Peng-Robinson
 kalra1978_029,two,10438.662,converged,10894.3,converged,10940.2,Started from Peng-Robinson
 kalra1978_029,two_dew,10438.662,inconclusive,,converged,7469.82,Warmed up from a cold start
-kalra1978_030,two,17030.05,inconclusive,,not_found,,
+kalra1978_030,two,17030.05,converged,20337.6,converged,19317.2,Started from Peng-Robinson
 kalra1978_030,two_dew,17030.05,converged,4568.86,converged,4147.54,Started from Peng-Robinson
 kalra1978_031,two,6812.02,converged,6606.46,converged,7028.47,Started from Peng-Robinson
 kalra1978_031,two_dew,6812.02,converged,6486.53,converged,5423.7,Started from Peng-Robinson
@@ -1636,11 +1636,11 @@ kalra1978_032,two,3902.432,converged,3899.39,converged,4051.73,Started from Peng
 kalra1978_032,two_dew,3902.432,converged,3944.55,converged,3764.81,Started from Peng-Robinson
 kalra1978_033,two,5102.12,converged,5023.08,converged,5458.1,Started from Peng-Robinson
 kalra1978_033,two_dew,5102.12,converged,5072.21,converged,4509.12,Started from Peng-Robinson
-kalra1978_034,two,6088.07,inconclusive,,converged,6653.94,Warmed up from a cold start
+kalra1978_034,two,6088.07,converged,5917.01,converged,6653.94,Started from Peng-Robinson
 kalra1978_034,two_dew,6088.07,converged,5760.65,converged,4859.87,Started from Peng-Robinson
-kalra1978_035,two,6439.703,inconclusive,,converged,7418.34,Warmed up from a cold start
+kalra1978_035,two,6439.703,converged,6449.18,converged,7418.34,Started from Peng-Robinson
 kalra1978_035,two_dew,6439.703,converged,5404.24,converged,4689.48,Started from Peng-Robinson
-kalra1978_036,two,6494.861,not_found,,converged,7630.58,Warmed up from a cold start
+kalra1978_036,two,6494.861,converged,6589.38,converged,7630.58,Started from Peng-Robinson
 kalra1978_036,two_dew,6494.861,converged,5361.92,converged,4667.6,Started from Peng-Robinson
 leu1989_001,two,1269.0,converged,1237.86,converged,1243.89,Started from Peng-Robinson
 leu1989_001,two_dew,1269.0,converged,1258.76,converged,1264.2,Started from Peng-Robinson
@@ -1688,7 +1688,7 @@ leu1989_022,two,3820.0,converged,3553.49,converged,3684.18,Started from Peng-Rob
 leu1989_022,two_dew,3820.0,converged,3762.74,converged,3813.58,Started from Peng-Robinson
 leu1989_023,two,5488.0,converged,5228.61,converged,5359.2,Started from Peng-Robinson
 leu1989_023,two_dew,5488.0,converged,5295.53,converged,5424.31,Started from Peng-Robinson
-leu1989_024,two,7308.0,not_found,,converged,7210.13,Warmed up from a cold start
+leu1989_024,two,7308.0,not_found,,converged,7210.13,Started from Peng-Robinson
 leu1989_024,two_dew,7308.0,not_found,,converged,7294.1,Warmed up from a cold start
 leu1989_025,two,7784.0,not_found,,converged,7753.29,Warmed up from a cold start
 leu1989_025,two_dew,7784.0,not_found,,converged,7716.96,Warmed up from a cold start
@@ -1696,7 +1696,7 @@ leu1989_026,two,8260.0,not_found,,converged,8212.68,Warmed up from a cold start
 leu1989_026,two_dew,8260.0,not_found,,converged,8223.02,Warmed up from a cold start
 leu1989_027,two,8350.0,not_found,,converged,8284.34,Warmed up from a cold start
 leu1989_027,two_dew,8350.0,not_found,,converged,8281.86,Warmed up from a cold start
-leu1989_028,two,8618.0,not_found,,converged,8594.9,Started from Peng-Robinson
+leu1989_028,two,8618.0,converged,8644.95,converged,8594.9,Started from Peng-Robinson
 leu1989_028,two_dew,8618.0,not_found,,converged,8585.02,Warmed up from a cold start
 leu1989_029,two,7419.0,not_found,,converged,7318.11,Warmed up from a cold start
 leu1989_029,two_dew,7419.0,not_found,,converged,7326.41,Warmed up from a cold start
@@ -1704,7 +1704,7 @@ leu1989_030,two,7936.0,not_found,,converged,7818.34,Warmed up from a cold start
 leu1989_030,two_dew,7936.0,not_found,,converged,7826.01,Warmed up from a cold start
 leu1989_031,two,8598.0,not_found,,converged,8524.97,Warmed up from a cold start
 leu1989_031,two_dew,8598.0,not_found,,converged,8526.71,Warmed up from a cold start
-leu1989_032,two,8812.0,not_found,,converged,8759.14,Warmed up from a cold start
+leu1989_032,two,8812.0,converged,8798.64,converged,8759.14,Warmed up from a cold start
 leu1989_032,two_dew,8812.0,not_found,,not_certified,,
 leu1989_033,two,8887.0,converged,8855.35,not_certified,,
 leu1989_033,two_dew,8887.0,not_found,,not_certified,,
@@ -1720,27 +1720,27 @@ leu1989_038,two,4502.0,converged,4232.14,converged,4414.11,Started from Peng-Rob
 leu1989_038,two_dew,4502.0,converged,4377.81,converged,4410.33,Started from Peng-Robinson
 leu1989_039,two,5371.0,converged,5087.88,converged,5345.63,Started from Peng-Robinson
 leu1989_039,two_dew,5371.0,converged,5344.41,converged,5384.63,Warmed up from a cold start
-leu1989_040,two,5681.0,not_found,,converged,5638.24,Warmed up from a cold start
+leu1989_040,two,5681.0,converged,5352.68,converged,5638.24,Started from Peng-Robinson
 leu1989_040,two_dew,5681.0,converged,5657.36,converged,5667.71,Warmed up from a cold start
-leu1989_041,two,5916.0,not_found,,converged,5927.48,Warmed up from a cold start
+leu1989_041,two,5916.0,converged,5595.7,converged,5927.48,Started from Peng-Robinson
 leu1989_041,two_dew,5916.0,not_found,,converged,5743.29,Warmed up from a cold start
-leu1989_042,two,6026.0,not_found,,converged,6066.36,Warmed up from a cold start
+leu1989_042,two,6026.0,converged,5686.04,converged,6066.36,Started from Peng-Robinson
 leu1989_042,two_dew,6026.0,converged,5642.04,converged,5655.32,Warmed up from a cold start
 leu1989_043,two,3116.0,converged,3130.59,converged,3122.16,Started from Peng-Robinson
 leu1989_043,two_dew,3116.0,converged,3135.04,converged,3125.69,Started from Peng-Robinson
 leu1989_044,two,3206.0,converged,3195.98,converged,3193.7,Started from Peng-Robinson
 leu1989_044,two_dew,3206.0,converged,3208.55,converged,3202.67,Started from Peng-Robinson
-leu1989_045,two,3434.0,not_found,,converged,3356.56,Started from Peng-Robinson
+leu1989_045,two,3434.0,converged,3343.16,converged,3356.56,Started from Peng-Robinson
 leu1989_045,two_dew,3434.0,converged,3370.57,converged,3371.02,Started from Peng-Robinson
-leu1989_046,two,3751.0,not_found,,converged,3626.26,Warmed up from a cold start
+leu1989_046,two,3751.0,converged,3582.19,converged,3626.26,Started from Peng-Robinson
 leu1989_046,two_dew,3751.0,converged,3632.31,converged,3638.92,Started from Peng-Robinson
-leu1989_047,two,3992.0,not_found,,converged,3881.5,Started from Peng-Robinson
+leu1989_047,two,3992.0,converged,3803.42,converged,3881.5,Started from Peng-Robinson
 leu1989_047,two_dew,3992.0,not_found,,converged,3891.05,Warmed up from a cold start
-leu1989_048,two,4351.0,not_found,,converged,4191.06,Warmed up from a cold start
+leu1989_048,two,4351.0,converged,4064.65,converged,4191.06,Started from Peng-Robinson
 leu1989_048,two_dew,4351.0,converged,4172.64,converged,4169,Warmed up from a cold start
 leu1989_049,two,4557.0,converged,4254.42,converged,4425.15,Started from Peng-Robinson
 leu1989_049,two_dew,4557.0,not_found,,converged,4347.34,Warmed up from a cold start
-leu1989_050,two,4723.0,not_found,,converged,4657.22,Warmed up from a cold start
+leu1989_050,two,4723.0,converged,4426.76,converged,4657.22,Started from Peng-Robinson
 leu1989_050,two_dew,4723.0,not_found,,converged,4442.48,Warmed up from a cold start
 leu1989_051,two,1482.0,converged,1434.91,converged,1440.37,Started from Peng-Robinson
 leu1989_051,two_dew,1482.0,converged,1441.47,converged,1438.03,Started from Peng-Robinson
@@ -1796,7 +1796,7 @@ leu1989_076,two,3854.0,converged,3780.87,converged,3941.98,Started from Peng-Rob
 leu1989_076,two_dew,3854.0,converged,4078.74,converged,4037.77,Started from Peng-Robinson
 leu1989_077,two,5316.0,converged,5148.19,converged,5352.3,Started from Peng-Robinson
 leu1989_077,two_dew,5316.0,converged,5616.95,converged,5460.97,Started from Peng-Robinson
-leu1989_078,two,6695.0,converged,6630.72,converged,6905.52,Warmed up from a cold start
+leu1989_078,two,6695.0,converged,6630.72,converged,6905.52,Started from Peng-Robinson
 leu1989_078,two_dew,6695.0,not_found,,converged,7264.07,Warmed up from a cold start
 leu1989_079,two,7102.0,not_found,,converged,7440.63,Warmed up from a cold start
 leu1989_079,two_dew,7102.0,not_found,,not_certified,,
@@ -1812,9 +1812,9 @@ leu1989_084,two,3454.0,converged,3290.85,converged,3385.87,Started from Peng-Rob
 leu1989_084,two_dew,3454.0,converged,3490.31,converged,3478.25,Started from Peng-Robinson
 leu1989_085,two,4337.0,converged,4255.15,converged,4442.17,Started from Peng-Robinson
 leu1989_085,two_dew,4337.0,converged,4563.39,converged,4505.37,Started from Peng-Robinson
-leu1989_086,two,5667.0,not_found,,converged,5823.69,Warmed up from a cold start
+leu1989_086,two,5667.0,converged,5522.87,converged,5823.69,Started from Peng-Robinson
 leu1989_086,two_dew,5667.0,not_found,,converged,5813.75,Warmed up from a cold start
-leu1989_087,two,6088.0,not_found,,converged,6365.33,Warmed up from a cold start
+leu1989_087,two,6088.0,converged,5982.59,converged,6365.33,Started from Peng-Robinson
 leu1989_087,two_dew,6088.0,not_found,,converged,6358.16,Warmed up from a cold start
 leu1989_088,two,6481.0,not_found,,converged,6715.16,Warmed up from a cold start
 leu1989_088,two_dew,6481.0,not_found,,not_certified,,
@@ -1826,21 +1826,21 @@ leu1989_091,two,3489.0,converged,3399.44,converged,3445.06,Started from Peng-Rob
 leu1989_091,two_dew,3489.0,converged,3501.59,converged,3492.39,Started from Peng-Robinson
 leu1989_092,two,4040.0,converged,3899.26,converged,4009.01,Started from Peng-Robinson
 leu1989_092,two_dew,4040.0,converged,4068.56,converged,4057.02,Started from Peng-Robinson
-leu1989_093,two,4930.0,not_found,,converged,4964.66,Warmed up from a cold start
+leu1989_093,two,4930.0,converged,4742.6,converged,4964.66,Started from Peng-Robinson
 leu1989_093,two_dew,4930.0,not_found,,converged,5154.32,Warmed up from a cold start
-leu1989_094,two,5233.0,inconclusive,,converged,5289.07,Warmed up from a cold start
+leu1989_094,two,5233.0,converged,5018.73,converged,5289.07,Started from Peng-Robinson
 leu1989_094,two_dew,5233.0,not_found,,not_certified,,
 leu1989_095,two,5495.0,not_found,,converged,5578.9,Warmed up from a cold start
 leu1989_095,two_dew,5495.0,not_found,,not_certified,,
-leu1989_096,two,3475.0,not_found,,converged,3479.64,Warmed up from a cold start
+leu1989_096,two,3475.0,converged,3482.4,converged,3479.64,Started from Peng-Robinson
 leu1989_096,two_dew,3475.0,converged,3500.34,converged,3488.34,Started from Peng-Robinson
 leu1989_097,two,3696.0,converged,3683.25,converged,3711.23,Started from Peng-Robinson
 leu1989_097,two_dew,3696.0,not_found,,converged,3743.03,Warmed up from a cold start
-leu1989_098,two,4033.0,not_found,,converged,4038.26,Warmed up from a cold start
+leu1989_098,two,4033.0,converged,3967.18,converged,4038.26,Started from Peng-Robinson
 leu1989_098,two_dew,4033.0,converged,4107.39,converged,4106.27,Started from Peng-Robinson
-leu1989_099,two,4295.0,not_found,,converged,4299.05,Warmed up from a cold start
+leu1989_099,two,4295.0,converged,4192.97,converged,4299.05,Started from Peng-Robinson
 leu1989_099,two_dew,4295.0,not_found,,converged,4436.08,Warmed up from a cold start
-leu1989_100,two,4557.0,not_found,,converged,4539.33,Warmed up from a cold start
+leu1989_100,two,4557.0,converged,4389.04,converged,4539.33,Started from Peng-Robinson
 leu1989_100,two_dew,4557.0,not_found,,not_certified,,
 leu1989_101,two,4640.0,not_found,,converged,4656.55,CoolProp search
 leu1989_101,two_dew,4640.0,not_found,,not_certified,,
@@ -1878,9 +1878,9 @@ malewski1989_016,two,19995.0,converged,22358.2,converged,20975.3,Started from Pe
 malewski1989_016,two_dew,19995.0,converged,4720.89,converged,4280.39,Started from Peng-Robinson
 malewski1989_017,two,20629.0,converged,23646.2,converged,22059.3,Started from Peng-Robinson
 malewski1989_017,two_dew,20629.0,converged,4418.44,converged,4028.17,Started from Peng-Robinson
-malewski1989_018,two,21518.0,inconclusive,,not_found,,
+malewski1989_018,two,21518.0,converged,25466.5,converged,23564.8,Started from Peng-Robinson
 malewski1989_018,two_dew,21518.0,converged,3815.01,converged,3516.27,Started from Peng-Robinson
-malewski1989_019,two,22105.0,not_found,,not_found,,
+malewski1989_019,two,22105.0,converged,27703.2,converged,25367.3,Started from Peng-Robinson
 malewski1989_019,two_dew,22105.0,converged,3165.35,converged,2953.21,Started from Peng-Robinson
 malewski1989_020,two,2427.0,converged,2550.38,converged,2561.36,Started from Peng-Robinson
 malewski1989_020,two_dew,2427.0,converged,2409.71,converged,2351.24,Started from Peng-Robinson
@@ -1898,11 +1898,11 @@ malewski1989_026,two,10342.0,converged,10025.6,converged,10391.1,Started from Pe
 malewski1989_026,two_dew,10342.0,converged,7773.59,converged,6256.51,Started from Peng-Robinson
 malewski1989_027,two,12404.0,converged,12799.3,converged,13269.1,Started from Peng-Robinson
 malewski1989_027,two_dew,12404.0,converged,6830.99,converged,5696.45,Started from Peng-Robinson
-malewski1989_028,two,13066.0,inconclusive,,not_found,,
+malewski1989_028,two,13066.0,converged,13822.6,converged,14334.2,Started from Peng-Robinson
 malewski1989_028,two_dew,13066.0,converged,6237.3,converged,5310.86,Started from Peng-Robinson
-malewski1989_029,two,13445.0,inconclusive,,not_found,,
+malewski1989_029,two,13445.0,converged,14850.4,converged,15410.9,Started from Peng-Robinson
 malewski1989_029,two_dew,13445.0,converged,5504.06,converged,4804.15,Started from Peng-Robinson
-malewski1989_030,two,13576.0,not_found,,not_found,,
+malewski1989_030,two,13576.0,converged,15567.3,converged,16170.1,Started from Peng-Robinson
 malewski1989_030,two_dew,13576.0,converged,5221.73,converged,4600.84,Started from Peng-Robinson
 poonlu_001,two,150.306,converged,130.792,converged,156.877,Started from Peng-Robinson
 poonlu_001,two_dew,150.306,converged,2.46295,converged,1.76141,Started from Peng-Robinson
@@ -2039,9 +2039,9 @@ pozo1989_040,two,6894.7,converged,6814.81,converged,6726.74,Started from Peng-Ro
 pozo1989_040,two_dew,6894.7,not_found,,converged,7122.03,Warmed up from a cold start
 pozo1989_041,two,7239.5,converged,7101,converged,7051.58,Started from Peng-Robinson
 pozo1989_041,two_dew,7239.5,not_found,,converged,7174.56,Started from Wilson's estimate
-pozo1989_042,two,7556.6,converged,7375.89,converged,7387.8,Warmed up from a cold start
+pozo1989_042,two,7556.6,converged,7375.89,converged,7387.8,Started from Peng-Robinson
 pozo1989_042,two_dew,7556.6,not_found,,converged,6610.64,Warmed up from a cold start
-pozo1989_043,two,7749.7,inconclusive,,converged,7599.72,Warmed up from a cold start
+pozo1989_043,two,7749.7,converged,7530.45,converged,7599.72,Started from Peng-Robinson
 pozo1989_043,two_dew,7749.7,not_found,,converged,5875.02,Warmed up from a cold start
 pozo1989_044,two,1172.1,converged,1165.07,converged,1163.13,Started from Peng-Robinson
 pozo1989_044,two_dew,1172.1,converged,1184.23,converged,1188.74,Started from Peng-Robinson
@@ -2069,7 +2069,7 @@ pozo1989_055,two,7225.7,converged,7052.59,converged,7042.32,Started from Peng-Ro
 pozo1989_055,two_dew,7225.7,converged,6537.78,converged,5621.35,Started from Peng-Robinson
 pozo1989_056,two,7825.5,converged,7572.45,converged,7574.76,Started from Peng-Robinson
 pozo1989_056,two_dew,7825.5,inconclusive,,converged,5459.41,Warmed up from a cold start
-pozo1989_057,two,8066.8,inconclusive,,converged,7838.51,Warmed up from a cold start
+pozo1989_057,two,8066.8,converged,7808.47,converged,7838.51,Started from Peng-Robinson
 pozo1989_057,two_dew,8066.8,inconclusive,,converged,4748.37,Warmed up from a cold start
 pozo1989_058,two,1482.4,converged,1487.97,converged,1480.74,Started from Peng-Robinson
 pozo1989_058,two_dew,1482.4,converged,1505.34,converged,1507.03,Started from Peng-Robinson
@@ -2095,9 +2095,9 @@ pozo1989_068,two,7067.1,converged,6980.47,converged,7069.44,Started from Peng-Ro
 pozo1989_068,two_dew,7067.1,not_found,,converged,6521.74,Warmed up from a cold start
 pozo1989_069,two,7542.8,converged,7384.59,converged,7468.87,Started from Peng-Robinson
 pozo1989_069,two_dew,7542.8,not_found,,converged,6299.57,Warmed up from a cold start
-pozo1989_070,two,7791.0,inconclusive,,converged,7720.94,Warmed up from a cold start
+pozo1989_070,two,7791.0,converged,7631.97,converged,7720.94,Started from Peng-Robinson
 pozo1989_070,two_dew,7791.0,inconclusive,,converged,5567.51,Warmed up from a cold start
-pozo1989_071,two,7928.9,inconclusive,,converged,7798.83,Warmed up from a cold start
+pozo1989_071,two,7928.9,converged,7706.14,converged,7798.83,Started from Peng-Robinson
 pozo1989_071,two_dew,7928.9,inconclusive,,converged,5217.81,Warmed up from a cold start
 pozo1989_072,two,1958.1,converged,1971.83,converged,1958.58,Started from Peng-Robinson
 pozo1989_072,two_dew,1958.1,converged,1992.72,converged,1984.49,Started from Peng-Robinson
@@ -2119,9 +2119,9 @@ pozo1989_080,two,6860.3,converged,6631.44,converged,6812.5,Started from Peng-Rob
 pozo1989_080,two_dew,6860.3,not_found,,converged,5788.06,Warmed up from a cold start
 pozo1989_081,two,7046.4,converged,6776.27,converged,6962.12,Started from Peng-Robinson
 pozo1989_081,two_dew,7046.4,not_found,,converged,5673.98,Warmed up from a cold start
-pozo1989_082,two,7225.7,inconclusive,,converged,7234.79,Warmed up from a cold start
+pozo1989_082,two,7225.7,converged,7038.36,converged,7234.79,Started from Peng-Robinson
 pozo1989_082,two_dew,7225.7,inconclusive,,converged,5377.62,Warmed up from a cold start
-pozo1989_083,two,7391.2,inconclusive,,converged,7275.19,Warmed up from a cold start
+pozo1989_083,two,7391.2,converged,7076.76,converged,7275.19,Started from Peng-Robinson
 pozo1989_083,two_dew,7391.2,inconclusive,,converged,5089.62,Warmed up from a cold start
 pozo1989_084,two,2626.9,converged,2606.74,converged,2590.93,Started from Peng-Robinson
 pozo1989_084,two_dew,2626.9,converged,2669.05,converged,2657.67,Started from Peng-Robinson
@@ -2141,9 +2141,9 @@ pozo1989_091,two,6212.2,converged,6007.2,converged,6163.92,Started from Peng-Rob
 pozo1989_091,two_dew,6212.2,not_found,,converged,5654.1,Warmed up from a cold start
 pozo1989_092,two,6494.8,converged,6241.21,converged,6412.12,Started from Peng-Robinson
 pozo1989_092,two_dew,6494.8,not_found,,converged,5651.34,Warmed up from a cold start
-pozo1989_093,two,6722.4,inconclusive,,converged,6669.13,Warmed up from a cold start
+pozo1989_093,two,6722.4,converged,6482.5,converged,6669.13,Started from Peng-Robinson
 pozo1989_093,two_dew,6722.4,inconclusive,,converged,5493.68,Warmed up from a cold start
-pozo1989_094,two,6805.1,inconclusive,,converged,6729.28,Warmed up from a cold start
+pozo1989_094,two,6805.1,converged,6538.54,converged,6729.28,Started from Peng-Robinson
 pozo1989_094,two_dew,6805.1,inconclusive,,converged,5344.08,Warmed up from a cold start
 pozo1989_095,two,2923.4,converged,2940.76,converged,2927.7,Started from Peng-Robinson
 pozo1989_095,two_dew,2923.4,converged,2982.55,converged,2964.27,Started from Peng-Robinson
@@ -2163,17 +2163,17 @@ pozo1989_102,two,5860.5,converged,5620.43,converged,5731.84,Started from Peng-Ro
 pozo1989_102,two_dew,5860.5,not_found,,converged,5481.21,Warmed up from a cold start
 pozo1989_103,two,5998.4,converged,5685.1,converged,5800.39,Started from Peng-Robinson
 pozo1989_103,two_dew,5998.4,not_found,,converged,5434.04,Warmed up from a cold start
-pozo1989_104,two,6219.0,inconclusive,,converged,6028.38,Warmed up from a cold start
+pozo1989_104,two,6219.0,converged,5899.64,converged,6028.38,Started from Peng-Robinson
 pozo1989_104,two_dew,6219.0,converged,5403.68,converged,5192.16,Started from Peng-Robinson
 pozo1989_105,two,3771.4,converged,3733.3,converged,3742.66,Started from Peng-Robinson
 pozo1989_105,two_dew,3771.4,not_found,,converged,3788.87,Warmed up from a cold start
-pozo1989_106,two,3909.3,not_found,,converged,3868.51,Warmed up from a cold start
+pozo1989_106,two,3909.3,converged,3851.59,converged,3868.51,Started from Peng-Robinson
 pozo1989_106,two_dew,3909.3,not_found,,converged,3904.26,Warmed up from a cold start
-pozo1989_107,two,4026.5,not_found,,converged,3979.99,Warmed up from a cold start
+pozo1989_107,two,4026.5,converged,3957.36,converged,3979.99,Started from Peng-Robinson
 pozo1989_107,two_dew,4026.5,converged,4077.41,converged,4068.88,Started from Peng-Robinson
-pozo1989_108,two,4171.3,not_found,,converged,4100.31,Warmed up from a cold start
+pozo1989_108,two,4171.3,converged,4073.03,converged,4100.31,Started from Peng-Robinson
 pozo1989_108,two_dew,4171.3,converged,4201.44,converged,4201.01,Started from Peng-Robinson
-pozo1989_109,two,4302.3,not_found,,converged,4201.3,Warmed up from a cold start
+pozo1989_109,two,4302.3,converged,4171.97,converged,4201.3,Started from Peng-Robinson
 pozo1989_109,two_dew,4302.3,not_found,,converged,4279.69,Warmed up from a cold start
 shibata1989_001,two,698.0,converged,660.297,converged,655.059,Started from Peng-Robinson
 shibata1989_001,two_dew,698.0,converged,685.733,converged,689.959,Started from Peng-Robinson
@@ -2195,7 +2195,7 @@ shibata1989_009,two,6197.0,converged,6274.53,converged,6122.08,Started from Peng
 shibata1989_009,two_dew,6197.0,converged,6965.85,converged,6234.13,Started from Peng-Robinson
 shibata1989_010,two,6893.0,converged,6890.9,converged,6853.48,Started from Peng-Robinson
 shibata1989_010,two_dew,6893.0,not_found,,converged,6771.31,Warmed up from a cold start
-shibata1989_011,two,7231.0,not_found,,converged,7174.12,Warmed up from a cold start
+shibata1989_011,two,7231.0,converged,7145.67,converged,7174.12,Started from Peng-Robinson
 shibata1989_011,two_dew,7231.0,not_found,,converged,6946.34,Warmed up from a cold start
 shibata1989_012,two,7396.0,not_found,,converged,7312.89,Warmed up from a cold start
 shibata1989_012,two_dew,7396.0,not_found,,converged,6724.65,Warmed up from a cold start
@@ -2221,9 +2221,9 @@ shibata1989_022,two,6900.0,converged,7056.84,converged,6949.02,Started from Peng
 shibata1989_022,two_dew,6900.0,not_found,,not_certified,,
 shibata1989_023,two,7603.0,converged,7639.1,converged,7560.36,Started from Peng-Robinson
 shibata1989_023,two_dew,7603.0,not_found,,converged,6651.15,Warmed up from a cold start
-shibata1989_024,two,7961.0,inconclusive,,converged,7796.46,Warmed up from a cold start
+shibata1989_024,two,7961.0,converged,7839.7,converged,7796.46,Started from Peng-Robinson
 shibata1989_024,two_dew,7961.0,inconclusive,,converged,5364.58,Warmed up from a cold start
-shibata1989_025,two,8058.0,inconclusive,,converged,8037.16,Warmed up from a cold start
+shibata1989_025,two,8058.0,converged,8011.19,converged,8037.16,Started from Peng-Robinson
 shibata1989_025,two_dew,8058.0,inconclusive,,converged,4845.84,Warmed up from a cold start
 shibata1989_026,two,3194.0,converged,3176.83,converged,3162.87,Started from Peng-Robinson
 shibata1989_026,two_dew,3194.0,converged,3207.09,converged,3183.54,Started from Peng-Robinson
@@ -2231,15 +2231,15 @@ shibata1989_027,two,3451.0,converged,3416.02,converged,3410.94,Started from Peng
 shibata1989_027,two_dew,3451.0,converged,3460.41,converged,3437.59,Started from Peng-Robinson
 shibata1989_028,two,3875.0,converged,3788.03,converged,3796.4,Started from Peng-Robinson
 shibata1989_028,two_dew,3875.0,converged,3899.78,converged,3885.6,Started from Peng-Robinson
-shibata1989_029,two,4170.0,not_found,,converged,4057.45,Warmed up from a cold start
+shibata1989_029,two,4170.0,converged,4039.99,converged,4057.45,Started from Peng-Robinson
 shibata1989_029,two_dew,4170.0,converged,4198.37,converged,4192.53,Started from Peng-Robinson
 shibata1989_030,two,4485.0,converged,4325.74,converged,4352.61,Started from Peng-Robinson
 shibata1989_030,two_dew,4485.0,converged,4484.4,converged,4488.23,Started from Peng-Robinson
-shibata1989_031,two,4880.0,not_found,,converged,4725.9,Warmed up from a cold start
+shibata1989_031,two,4880.0,converged,4691.63,converged,4725.9,Started from Peng-Robinson
 shibata1989_031,two_dew,4880.0,converged,4776.8,converged,4796.71,Started from Peng-Robinson
-shibata1989_032,two,5066.0,inconclusive,,converged,4924.28,Warmed up from a cold start
+shibata1989_032,two,5066.0,converged,4890.82,converged,4924.28,Started from Peng-Robinson
 shibata1989_032,two_dew,5066.0,converged,4773.03,converged,4792.62,Started from Peng-Robinson
-shibata1989_033,two,5161.0,inconclusive,,converged,5101.84,Warmed up from a cold start
+shibata1989_033,two,5161.0,converged,5076.13,converged,5101.83,Started from Peng-Robinson
 shibata1989_033,two_dew,5161.0,converged,4901.98,converged,4938.55,Started from Peng-Robinson
 shibata1989_034,two,1097.0,converged,1012.12,converged,1033.4,Started from Peng-Robinson
 shibata1989_034,two_dew,1097.0,converged,1084.08,converged,1058.21,Started from Peng-Robinson
@@ -2259,9 +2259,9 @@ shibata1989_041,two,20707.0,converged,22428.1,converged,21034.6,Started from Pen
 shibata1989_041,two_dew,20707.0,inconclusive,,converged,3648.12,Warmed up from a cold start
 shibata1989_042,two,24153.0,converged,27626.5,converged,25281.7,Started from Peng-Robinson
 shibata1989_042,two_dew,24153.0,inconclusive,,converged,2827.58,Warmed up from a cold start
-shibata1989_043,two,27689.0,inconclusive,,not_found,,
+shibata1989_043,two,27689.0,converged,35578.8,not_certified,,
 shibata1989_043,two_dew,27689.0,converged,1899.37,converged,1826.05,Started from Peng-Robinson
-shibata1989_044,two,28516.0,not_found,,not_certified,,
+shibata1989_044,two,28516.0,converged,39500.5,not_certified,,
 shibata1989_044,two_dew,28516.0,converged,1551.57,converged,1500.02,Started from Peng-Robinson
 shibata1989_045,two,3493.0,converged,3392.39,converged,3411.54,Started from Peng-Robinson
 shibata1989_045,two_dew,3493.0,converged,3481.43,converged,3420.08,Started from Peng-Robinson
@@ -2277,11 +2277,11 @@ shibata1989_050,two,5914.0,converged,5540.29,converged,5953.85,Started from Peng
 shibata1989_050,two_dew,5914.0,converged,5539.34,converged,4894.77,Started from Peng-Robinson
 shibata1989_051,two,6266.0,converged,5951,converged,6471.54,Started from Peng-Robinson
 shibata1989_051,two_dew,6266.0,converged,5652.17,converged,4958.17,Started from Peng-Robinson
-shibata1989_052,two,6555.0,inconclusive,,converged,6959.59,Warmed up from a cold start
+shibata1989_052,two,6555.0,converged,6328.66,converged,6959.59,Started from Peng-Robinson
 shibata1989_052,two_dew,6555.0,converged,5594.99,converged,4926.28,Started from Peng-Robinson
-shibata1989_053,two,6817.0,inconclusive,,converged,7408.97,Warmed up from a cold start
+shibata1989_053,two,6817.0,converged,6666.71,converged,7408.97,Started from Peng-Robinson
 shibata1989_053,two_dew,6817.0,converged,5447.83,converged,4841.88,Started from Peng-Robinson
-shibata1989_054,two,6941.0,inconclusive,,converged,8077.58,Warmed up from a cold start
+shibata1989_054,two,6941.0,converged,7147.61,converged,8077.58,Started from Peng-Robinson
 shibata1989_054,two_dew,6941.0,converged,5312.05,converged,4761.07,Started from Peng-Robinson
 weber1989_001,two,573.0,converged,576.187,converged,571.559,Started from Peng-Robinson
 weber1989_001,two_dew,573.0,converged,569.477,converged,571.993,Started from Peng-Robinson
@@ -2323,7 +2323,7 @@ weber1989_019,two,6407.0,converged,6395.02,converged,6291.28,Started from Peng-R
 weber1989_019,two_dew,6407.0,not_found,,converged,6220.1,Warmed up from a cold start
 weber1989_020,two,6829.0,converged,6767.83,converged,6730.67,Started from Peng-Robinson
 weber1989_020,two_dew,6829.0,not_found,,converged,6523.93,Warmed up from a cold start
-weber1989_021,two,7042.0,not_found,,converged,6955.44,Warmed up from a cold start
+weber1989_021,two,7042.0,converged,6935.53,converged,6955.44,Warmed up from a cold start
 weber1989_021,two_dew,7042.0,not_found,,converged,6673.06,Warmed up from a cold start
 weber1989_022,two,7205.0,not_found,,converged,7137.98,Warmed up from a cold start
 weber1989_022,two_dew,7205.0,not_found,,converged,6710.09,Warmed up from a cold start
@@ -2359,13 +2359,13 @@ weber1989_037,two,6484.0,converged,6382.01,converged,6477.28,Started from Peng-R
 weber1989_037,two_dew,6484.0,not_found,,converged,5774.87,Warmed up from a cold start
 weber1989_038,two,6844.0,converged,6741.33,converged,6877.37,Started from Peng-Robinson
 weber1989_038,two_dew,6844.0,not_found,,converged,5792.11,Warmed up from a cold start
-weber1989_039,two,7196.0,inconclusive,,converged,7263.66,Warmed up from a cold start
+weber1989_039,two,7196.0,converged,7055.24,converged,7263.66,Started from Peng-Robinson
 weber1989_039,two_dew,7196.0,not_found,,converged,5521.82,Warmed up from a cold start
-weber1989_040,two,7304.0,inconclusive,,converged,7384.78,Warmed up from a cold start
+weber1989_040,two,7304.0,converged,7141.2,converged,7384.78,Started from Peng-Robinson
 weber1989_040,two_dew,7304.0,not_found,,converged,5213.66,Warmed up from a cold start
-weber1989_041,two,7350.0,inconclusive,,converged,7479.65,Warmed up from a cold start
+weber1989_041,two,7350.0,converged,7201.27,converged,7479.65,Started from Peng-Robinson
 weber1989_041,two_dew,7350.0,inconclusive,,converged,4887.68,Warmed up from a cold start
-weber1989_042,two,7400.0,inconclusive,,converged,7555.28,Warmed up from a cold start
+weber1989_042,two,7400.0,converged,7242.56,converged,7555.28,Started from Peng-Robinson
 weber1989_042,two_dew,7400.0,inconclusive,,converged,4763.1,Warmed up from a cold start
 weber1989_043,two,2155.0,converged,2154.49,converged,2145.69,Started from Peng-Robinson
 weber1989_043,two_dew,2155.0,converged,2152.98,converged,2141.24,Started from Peng-Robinson
@@ -2391,11 +2391,11 @@ weber1989_053,two,5985.0,converged,5831.09,converged,6104.74,Started from Peng-R
 weber1989_053,two_dew,5985.0,not_found,,converged,5336.42,Warmed up from a cold start
 weber1989_054,two,6211.0,converged,6038.54,converged,6353.56,Started from Peng-Robinson
 weber1989_054,two_dew,6211.0,not_found,,converged,5251.92,Warmed up from a cold start
-weber1989_055,two,6376.0,inconclusive,,converged,6570.95,Warmed up from a cold start
+weber1989_055,two,6376.0,converged,6211.71,converged,6570.95,Started from Peng-Robinson
 weber1989_055,two_dew,6376.0,not_found,,converged,5207.23,Warmed up from a cold start
-weber1989_056,two,6558.0,inconclusive,,converged,6879.51,Warmed up from a cold start
+weber1989_056,two,6558.0,converged,6433.5,converged,6879.51,Started from Peng-Robinson
 weber1989_056,two_dew,6558.0,converged,5827.96,converged,4904.77,Started from Peng-Robinson
-weber1989_057,two,6609.0,inconclusive,,converged,6924.71,Warmed up from a cold start
+weber1989_057,two,6609.0,converged,6461.98,converged,6924.71,Started from Peng-Robinson
 weber1989_057,two_dew,6609.0,converged,5827.96,converged,4904.77,Started from Peng-Robinson
 weber1989_058,two,3142.0,converged,3136.64,converged,3136.35,Started from Peng-Robinson
 weber1989_058,two_dew,3142.0,converged,3156.15,converged,3134.9,Started from Peng-Robinson
@@ -2403,15 +2403,15 @@ weber1989_059,two,3369.0,converged,3351.39,converged,3364.53,Started from Peng-R
 weber1989_059,two_dew,3369.0,converged,3400.75,converged,3365.6,Started from Peng-Robinson
 weber1989_060,two,3767.0,converged,3714.45,converged,3757.67,Started from Peng-Robinson
 weber1989_060,two_dew,3767.0,converged,3816.58,converged,3741.61,Started from Peng-Robinson
-weber1989_061,two,4109.0,not_found,,converged,4115.2,Warmed up from a cold start
+weber1989_061,two,4109.0,converged,4035.34,converged,4115.2,Started from Peng-Robinson
 weber1989_061,two_dew,4109.0,converged,4199.77,converged,4058.99,Started from Peng-Robinson
 weber1989_062,two,4720.0,converged,4594.03,converged,4779.9,Started from Peng-Robinson
 weber1989_062,two_dew,4720.0,not_found,,converged,4501.57,Warmed up from a cold start
-weber1989_063,two,4872.0,not_found,,converged,4955.23,Warmed up from a cold start
+weber1989_063,two,4872.0,converged,4725.08,converged,4955.23,Started from Peng-Robinson
 weber1989_063,two_dew,4872.0,not_found,,converged,4455.67,Warmed up from a cold start
-weber1989_064,two,4909.0,not_found,,converged,5007.45,Warmed up from a cold start
+weber1989_064,two,4909.0,converged,4761.39,converged,5007.45,Started from Peng-Robinson
 weber1989_064,two_dew,4909.0,not_found,,converged,4593.89,Warmed up from a cold start
-weber1989_065,two,4898.0,not_found,,converged,5004.27,Warmed up from a cold start
+weber1989_065,two,4898.0,converged,4759.23,converged,5004.27,Started from Peng-Robinson
 weber1989_065,two_dew,4898.0,not_found,,converged,4522.66,Warmed up from a cold start
 weber1989_066,two,441.0,converged,395.275,converged,394.589,Started from Peng-Robinson
 weber1989_066,two_dew,441.0,converged,380.299,converged,382.223,Started from Peng-Robinson
@@ -2465,11 +2465,11 @@ weber1989_090,two,7292.0,converged,7297.42,converged,7193.03,Started from Peng-R
 weber1989_090,two_dew,7292.0,not_found,,not_certified,,
 weber1989_091,two,7698.0,converged,7635.52,converged,7556.19,Started from Peng-Robinson
 weber1989_091,two_dew,7698.0,not_found,,converged,6598.79,Warmed up from a cold start
-weber1989_092,two,7944.0,inconclusive,,converged,7813.32,Warmed up from a cold start
+weber1989_092,two,7944.0,converged,7853.15,converged,7813.32,Started from Peng-Robinson
 weber1989_092,two_dew,7944.0,not_found,,converged,5690.89,Warmed up from a cold start
-weber1989_093,two,8046.0,inconclusive,,converged,7937.9,Warmed up from a cold start
+weber1989_093,two,8046.0,converged,7946.78,converged,7937.9,Started from Peng-Robinson
 weber1989_093,two_dew,8046.0,inconclusive,,converged,4927.14,Warmed up from a cold start
-weber1989_094,two,8110.0,inconclusive,,converged,8024.14,Warmed up from a cold start
+weber1989_094,two,8110.0,converged,8003.39,converged,8024.14,Started from Peng-Robinson
 weber1989_094,two_dew,8110.0,inconclusive,,converged,4522.52,Warmed up from a cold start
 weber1989_095,two,1606.0,converged,1602.55,converged,1589.61,Started from Peng-Robinson
 weber1989_095,two_dew,1606.0,converged,1605.03,converged,1599.34,Started from Peng-Robinson
@@ -2489,15 +2489,15 @@ weber1989_102,two,5931.0,converged,5873.9,converged,5953.37,Started from Peng-Ro
 weber1989_102,two_dew,5931.0,not_found,,converged,5935.28,Warmed up from a cold start
 weber1989_103,two,6727.0,converged,6624.37,converged,6709.21,Started from Peng-Robinson
 weber1989_103,two_dew,6727.0,not_found,,not_certified,,
-weber1989_104,two,7501.0,inconclusive,,converged,7431.6,Warmed up from a cold start
+weber1989_104,two,7501.0,converged,7334.43,converged,7431.6,Started from Peng-Robinson
 weber1989_104,two_dew,7501.0,not_found,,converged,6456.62,Warmed up from a cold start
-weber1989_105,two,7854.0,inconclusive,,converged,7806.83,Warmed up from a cold start
+weber1989_105,two,7854.0,converged,7679.1,converged,7806.83,Started from Peng-Robinson
 weber1989_105,two_dew,7854.0,not_found,,converged,5731.28,Warmed up from a cold start
-weber1989_106,two,7951.0,not_found,,converged,7964.88,Warmed up from a cold start
+weber1989_106,two,7951.0,converged,7799.6,converged,7964.88,Started from Peng-Robinson
 weber1989_106,two_dew,7951.0,converged,5108.08,converged,4767.46,Started from Peng-Robinson
-weber1989_107,two,7895.0,not_found,,converged,7852.83,Warmed up from a cold start
+weber1989_107,two,7895.0,converged,7717.36,converged,7852.83,Started from Peng-Robinson
 weber1989_107,two_dew,7895.0,converged,5434.22,converged,5005.87,Started from Peng-Robinson
-weber1989_108,two,7854.0,inconclusive,,converged,7806.83,Warmed up from a cold start
+weber1989_108,two,7854.0,converged,7679.1,converged,7806.83,Started from Peng-Robinson
 weber1989_108,two_dew,7854.0,converged,5611.74,converged,5126.48,Started from Peng-Robinson
 weber1989_109,two,3030.0,converged,3023.34,converged,3002.46,Started from Peng-Robinson
 weber1989_109,two_dew,3030.0,converged,3084.55,converged,3070.19,Started from Peng-Robinson
@@ -2513,17 +2513,17 @@ weber1989_114,two,5544.0,converged,5383,converged,5458.33,Started from Peng-Robi
 weber1989_114,two_dew,5544.0,not_found,,converged,5867.43,Warmed up from a cold start
 weber1989_115,two,6045.0,converged,5864.47,converged,5969.87,Started from Peng-Robinson
 weber1989_115,two_dew,6045.0,not_found,,not_certified,,
-weber1989_116,two,6502.0,inconclusive,,converged,6477.71,Warmed up from a cold start
+weber1989_116,two,6502.0,converged,6334.86,converged,6477.71,Started from Peng-Robinson
 weber1989_116,two_dew,6502.0,converged,5354.17,converged,5120.48,Started from Peng-Robinson
-weber1989_117,two,6487.0,inconclusive,,converged,6470.86,Warmed up from a cold start
+weber1989_117,two,6487.0,converged,6328.7,converged,6470.86,Started from Peng-Robinson
 weber1989_117,two_dew,6487.0,converged,5470.96,converged,5201.14,Started from Peng-Robinson
-weber1989_118,two,6383.0,inconclusive,,converged,6304.68,Warmed up from a cold start
+weber1989_118,two,6383.0,converged,6176.9,converged,6304.68,Started from Peng-Robinson
 weber1989_118,two_dew,6383.0,not_found,,converged,5556.2,Warmed up from a cold start
 weber1989_119,two,6234.0,converged,6027.66,converged,6144.1,Started from Peng-Robinson
 weber1989_119,two_dew,6234.0,not_found,,converged,6003.85,Warmed up from a cold start
 weber1989_120,two,5806.0,converged,5609.13,converged,5698.39,Started from Peng-Robinson
 weber1989_120,two_dew,5806.0,not_found,,converged,6056.32,Warmed up from a cold start
-weber1989_121,two,6555.0,not_found,,converged,6651.71,Warmed up from a cold start
+weber1989_121,two,6555.0,converged,6485.61,converged,6651.71,Started from Peng-Robinson
 weber1989_121,two_dew,6555.0,converged,5202.04,converged,5007.94,Started from Peng-Robinson
 wei1995_001,two,727.0,converged,717.893,converged,715.832,Started from Peng-Robinson
 wei1995_001,two_dew,727.0,converged,720.56,converged,719.634,Started from Peng-Robinson
@@ -2651,7 +2651,7 @@ yucelen1999_026,two,4845.0,converged,4538.94,converged,5121.2,Started from Peng-
 yucelen1999_026,two_dew,4845.0,converged,4791.42,converged,4359.6,Started from Peng-Robinson
 yucelen1999_027,two,6468.0,converged,5865.34,converged,6754.19,Started from Peng-Robinson
 yucelen1999_027,two_dew,6468.0,converged,6436.58,converged,5524.06,Started from Peng-Robinson
-yucelen1999_028,two,12500.0,inconclusive,,converged,13240.4,Warmed up from a cold start
+yucelen1999_028,two,12500.0,converged,11185.4,converged,13240.4,Started from Peng-Robinson
 yucelen1999_028,two_dew,12500.0,inconclusive,,converged,6740.82,Warmed up from a cold start
 yucelen1999_029,two,3518.0,converged,3287.07,converged,3569.49,Started from Peng-Robinson
 yucelen1999_029,two_dew,3518.0,converged,3515.28,converged,3339.8,Started from Peng-Robinson
@@ -2801,11 +2801,11 @@ wei1995_t070,three,5570.0,converged,5629.51,converged,5703.26,Started from Peng-
 wei1995_t070,three_dew,5570.0,converged,5303.37,converged,5629.41,Started from Peng-Robinson
 wei1995_t071,three,5570.0,converged,5679.97,converged,5742.95,Started from Peng-Robinson
 wei1995_t071,three_dew,5570.0,inconclusive,,converged,5470.06,Warmed up from a cold start
-wei1995_t072,three,6490.0,inconclusive,,converged,6503.68,Warmed up from a cold start
+wei1995_t072,three,6490.0,converged,6457.06,converged,6503.68,Started from Peng-Robinson
 wei1995_t072,three_dew,6490.0,converged,4676.08,converged,4770.06,Started from Peng-Robinson
-wei1995_t073,three,6490.0,inconclusive,,converged,6468.32,Warmed up from a cold start
+wei1995_t073,three,6490.0,converged,6425.25,converged,6468.32,Started from Peng-Robinson
 wei1995_t073,three_dew,6490.0,converged,4871.43,converged,5006.48,Started from Peng-Robinson
-wei1995_t074,three,6490.0,inconclusive,,converged,6449.08,Warmed up from a cold start
+wei1995_t074,three,6490.0,converged,6405.78,converged,6449.08,Started from Peng-Robinson
 wei1995_t074,three_dew,6490.0,converged,4781.42,converged,4914.07,Started from Peng-Robinson
 wei1995_t075,three,6490.0,converged,6389.08,converged,6439.72,Started from Peng-Robinson
 wei1995_t075,three_dew,6490.0,converged,4821.84,converged,4956.39,Started from Peng-Robinson
@@ -2937,29 +2937,29 @@ shibata1989_t022,three,13807.0,converged,14390,converged,12321.7,Started from Pe
 shibata1989_t022,three_dew,13807.0,inconclusive,,converged,4888.7,Warmed up from a cold start
 shibata1989_t023,three,13793.0,converged,14413.4,converged,12300.5,Started from Peng-Robinson
 shibata1989_t023,three_dew,13793.0,inconclusive,,converged,4280.61,Warmed up from a cold start
-shibata1989_t024,three,13876.0,inconclusive,,converged,12843.5,Warmed up from a cold start
+shibata1989_t024,three,13876.0,converged,14631.9,converged,12843.5,Warmed up from a cold start
 shibata1989_t024,three_dew,13876.0,converged,3432.75,converged,3333.76,Started from Peng-Robinson
-shibata1989_t025,three,13834.0,inconclusive,,converged,12898,Warmed up from a cold start
+shibata1989_t025,three,13834.0,converged,14502,converged,12898,Warmed up from a cold start
 shibata1989_t025,three_dew,13834.0,converged,2993.23,converged,2923.17,Started from Peng-Robinson
-shibata1989_t026,three,13807.0,inconclusive,,converged,13336.9,Warmed up from a cold start
+shibata1989_t026,three,13807.0,converged,14782.7,converged,13336.9,Warmed up from a cold start
 shibata1989_t026,three_dew,13807.0,converged,2461.43,converged,2417.19,Started from Peng-Robinson
 shibata1989_t027,three,20741.0,converged,23248.5,converged,20061.4,Started from Peng-Robinson
 shibata1989_t027,three_dew,20741.0,inconclusive,,converged,3212.86,Warmed up from a cold start
 shibata1989_t028,three,20714.0,converged,23676.3,converged,19827.5,Started from Peng-Robinson
 shibata1989_t028,three_dew,20714.0,inconclusive,,converged,2890.22,Warmed up from a cold start
-shibata1989_t029,three,20727.0,not_found,,converged,19986.8,Warmed up from a cold start
+shibata1989_t029,three,20727.0,converged,24373.7,converged,19986.8,Warmed up from a cold start
 shibata1989_t029,three_dew,20727.0,inconclusive,,converged,2192.26,Warmed up from a cold start
-shibata1989_t030,three,20700.0,not_found,,converged,20822,Warmed up from a cold start
+shibata1989_t030,three,20700.0,converged,25483,converged,20822,Warmed up from a cold start
 shibata1989_t030,three_dew,20700.0,converged,1910.92,converged,1862.8,Started from Peng-Robinson
-shibata1989_t031,three,27565.0,inconclusive,,not_found,,
+shibata1989_t031,three,27565.0,converged,36311.6,not_certified,,
 shibata1989_t031,three_dew,27565.0,converged,1717.12,converged,1657.99,Started from Peng-Robinson
-shibata1989_t032,three,27531.0,not_found,,not_found,,
+shibata1989_t032,three,27531.0,converged,38063.4,not_certified,,
 shibata1989_t032,three_dew,27531.0,converged,1575.74,converged,1525.55,Started from Peng-Robinson
 shibata1989_t033,three,4169.0,converged,3994.79,converged,4076.74,Started from Peng-Robinson
 shibata1989_t033,three_dew,4169.0,converged,4162.83,converged,3999.8,Started from Peng-Robinson
 shibata1989_t034,three,4143.0,converged,3998.89,converged,4041.21,Started from Peng-Robinson
 shibata1989_t034,three_dew,4143.0,converged,4200.94,converged,4100.77,Started from Peng-Robinson
-shibata1989_t035,three,4142.0,not_found,,converged,4048.31,Warmed up from a cold start
+shibata1989_t035,three,4142.0,converged,4024.99,converged,4048.31,Started from Peng-Robinson
 shibata1989_t035,three_dew,4142.0,converged,4195.83,converged,4158.25,Started from Peng-Robinson
 shibata1989_t036,three,5174.0,converged,4899.71,converged,5110.19,Started from Peng-Robinson
 shibata1989_t036,three_dew,5174.0,converged,5111.16,converged,4697.64,Started from Peng-Robinson
@@ -2971,15 +2971,15 @@ shibata1989_t039,three,5210.0,converged,4982.62,converged,5071.35,Started from P
 shibata1989_t039,three_dew,5210.0,converged,5092.5,converged,4896.45,Started from Peng-Robinson
 shibata1989_t040,three,5212.0,converged,5003.85,converged,5081.03,Started from Peng-Robinson
 shibata1989_t040,three_dew,5212.0,converged,5067.75,converged,4908.59,Started from Peng-Robinson
-shibata1989_t041,three,5182.0,inconclusive,,converged,5071.75,Warmed up from a cold start
+shibata1989_t041,three,5182.0,converged,5025.8,converged,5071.75,Started from Peng-Robinson
 shibata1989_t041,three_dew,5182.0,converged,4934.19,converged,4898.36,Started from Peng-Robinson
 shibata1989_t042,three,6252.0,converged,5911.42,converged,6405.16,Started from Peng-Robinson
 shibata1989_t042,three_dew,6252.0,converged,5686.78,converged,4988.14,Started from Peng-Robinson
-shibata1989_t043,three,6211.0,inconclusive,,converged,6295.91,Warmed up from a cold start
+shibata1989_t043,three,6211.0,converged,5917.57,converged,6295.91,Started from Peng-Robinson
 shibata1989_t043,three_dew,6211.0,converged,5500.56,converged,4961.37,Started from Peng-Robinson
-shibata1989_t044,three,6224.0,inconclusive,,converged,6367.75,Warmed up from a cold start
+shibata1989_t044,three,6224.0,converged,6005.51,converged,6367.75,Started from Peng-Robinson
 shibata1989_t044,three_dew,6224.0,converged,5391.4,converged,4922.41,Started from Peng-Robinson
-shibata1989_t045,three,6224.0,inconclusive,,converged,6449.55,Warmed up from a cold start
+shibata1989_t045,three,6224.0,converged,6102.8,converged,6449.55,Started from Peng-Robinson
 shibata1989_t045,three_dew,6224.0,converged,5137.44,converged,4787.9,Started from Peng-Robinson
 brown1994_t001,three,1502.0,converged,1347.35,converged,1472.82,Started from Peng-Robinson
 brown1994_t001,three_dew,1502.0,inconclusive,,converged,1452.02,Warmed up from a cold start
@@ -3119,7 +3119,7 @@ brown1994_t068,three,13003.0,converged,12508.2,converged,12306.7,Started from Pe
 brown1994_t068,three_dew,13003.0,inconclusive,,converged,2670.48,Warmed up from a cold start
 brown1994_t069,three,13009.0,converged,12611.1,converged,12686.4,Started from Peng-Robinson
 brown1994_t069,three_dew,13009.0,converged,2670.89,converged,2711.62,Started from Peng-Robinson
-brown1994_t070,three,12994.0,inconclusive,,converged,12921.5,Warmed up from a cold start
+brown1994_t070,three,12994.0,converged,12724.7,converged,12921.5,Started from Peng-Robinson
 brown1994_t070,three_dew,12994.0,converged,2721.89,converged,2783.14,Started from Peng-Robinson
 brown1994_t071,three,14009.0,converged,14056.5,converged,11937,Started from Peng-Robinson
 brown1994_t071,three_dew,14009.0,inconclusive,,converged,2966.42,Warmed up from a cold start

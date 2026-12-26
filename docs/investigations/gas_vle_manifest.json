@@ -110,7 +110,13 @@
         8
       ],
       "vapour_data_sets": [],
-      "mixture_points": 21
+      "mixture_points": 21,
+      "corrections": [
+        {
+          "data_set": 8,
+          "what": "The two components of the CO2 + methane liquid were exchanged: the record gives 5.27 and 2.6 % CO2, and 94.73 and 97.4 % is used. The states are at 278 to 302 K, far above the critical temperature of methane (190.6 K), where a liquid of 95 or 97 % methane cannot exist. The paper is about impurities in captured CO2, and its CO2 + N2 liquids have 94.5 and 97.52 % CO2. The printed table has not been seen."
+        }
+      ]
     },
     {
       "source_id": "susial2019",
@@ -319,5 +325,5 @@
       "mixture_points": 71
     }
   ],
-  "points_csv_sha256": "BCF73507789BB9F92F5589AA6DA67023BE329DEDD125DFDA002C7C523E95DE64"
+  "points_csv_sha256": "DD1D297126531456B468C2E93162CCBF8D6EC6392FDB2C87FF979AC450337A06"
 }

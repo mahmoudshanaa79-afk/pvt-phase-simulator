@@ -102,13 +102,7 @@ def both(
 def test_a_converged_answer_is_an_equilibrium(kind: SaturationKind) -> None:
     result = both(NATURAL_GAS, 230.0, kind)
     assert result.status is ReferenceStatus.CONVERGED
-    # The engine reports this bubble pressure as inconclusive, so GERG-2008 has no
-    # start from it.
-    assert result.reason.startswith(
-        reference_model.FROM_COLD
-        if kind is SaturationKind.BUBBLE_POINT
-        else reference_model.FROM_PENG_ROBINSON
-    )
+    assert result.reason.startswith(reference_model.FROM_PENG_ROBINSON)
     assert result.equilibrium_residual is not None
     assert result.equilibrium_residual <= EQUILIBRIUM_TOLERANCE
     assert result.incipient_composition is not None
