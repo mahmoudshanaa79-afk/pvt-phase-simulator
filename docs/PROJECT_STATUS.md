@@ -138,8 +138,9 @@ work and added in that task's PR. Sessions read only the latest few entries.
     page said that production predictions use kij = 0, true only for that page.
   - Result cards cut off digits and units in a small window ("8.6715 ..."). They now
     continue on a second line. `tests/test_app_overall_check.py` fails without the fixes.
-  - `tools/browser_walk.py` opened a list while the page was still refreshing. It now
-    waits first, as its other steps do.
+  - `tools/browser_walk.py` failed at the example list: its click scrolled the sidebar,
+    and scrolling closes an open list. It now scrolls first. The app is not at fault: a
+    list that is already in view opens at the first click.
   - No calculation changed.
 
 - **2026-12-26, desktop (P15, near-critical bubble points; PR 93, merged with the owner's yes):**
