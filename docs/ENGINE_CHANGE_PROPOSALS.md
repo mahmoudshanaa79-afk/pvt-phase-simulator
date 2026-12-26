@@ -589,7 +589,7 @@ the bubble point. Each failure was reported honestly; no wrong answer was shown.
 |---:|---|
 | 133 + 16 | The model has a bubble point and the search missed it |
 | 15 | The model's own critical point comes before the measured composition: there is no bubble point to find |
-| 11 | The data: CO2 and methane were exchanged in one table (`ahmad2014`). Corrected, 10 are solved. The other (97.40 % CO2 at 302.15 K) lies 0.013 mol % before the model's critical point, where the two phases are too alike for the last solve |
+| 11 | The data: CO2 and methane were exchanged in one table (`ahmad2014`). Corrected, all 11 are solved, also the one 0.013 mol % before the model's critical point (97.40 % CO2 at 302.15 K) |
 | 1 | H2S + ethane at 182.33 K: several roots, and the liquid is unstable in the model |
 
 **Change.** Only after such a failure, the bubble-point curve is followed from the
@@ -602,6 +602,11 @@ and the liquid just above it is stable. No tolerance and no gate was changed. Th
 
 - All 149 new answers: the liquid is stable just above the pressure and splits just
   below it, from the tangent plane distance without the saturation solver.
+- Rounding: each of the 299 cases that the curve decides (shipped kij, and each paper
+  left out) was followed at nine temperatures one last digit apart. No outcome changes,
+  and no pressure by more than 2e-10. This was added after the first CI run solved one
+  state less than Windows did: the curve's corrector asked for less than the rounding
+  error near a critical point.
 - When two pure components can start the curve, both give the same pressure.
 - The critical points where curves end agree with the engine's critical-point
   solver within 0.004 K in the 29 cases where that solver converged (it failed in 2).
@@ -615,7 +620,7 @@ of the fit when it is tested:
 
 | | Before | Now |
 |---|---:|---:|
-| Two components, solved with the shipped kij | 1361 of 1521 | 1504 of 1521 |
+| Two components, solved with the shipped kij | 1361 of 1521 | 1505 of 1521 |
 | Two components, average error | 4.58 % | 4.45 % |
 | Three components, solved | 218 of 234 | 234 of 234 |
 | Three components, average error | 3.61 % | 4.00 % |

@@ -22,7 +22,7 @@ state, 300 K and 5 MPa: inside the envelope, so gas and liquid coexist.*
 - Compared with 1521 measured bubble pressures of gas mixtures from 28 published
   papers: 4.5 % average error, with each paper left out of the fit when it is
   tested.
-- 19 of those 1521 states have no converged answer, nearly all because the model's
+- 18 of those 1521 states have no converged answer, nearly all because the model's
   own critical point comes first. The app then shows the solver's own reason instead
   of a guess.
 
@@ -174,7 +174,7 @@ heavy oil.
   temperature. On 1521 measured two-component bubble pressures, each tested with
   its own paper left out of the fit, the error is 4.5 % on average (median
   2.4 %), against 5.1 % for PPR78 alone; on 234 three-component states it is
-  4.0 %, against 6.2 %. 19 of the 1521 have no converged answer, nearly all
+  4.0 %, against 6.2 %. 18 of the 1521 have no converged answer, nearly all
   because the model's own critical point comes first
   ([`docs/investigations/fitted_kij_study.md`](docs/investigations/fitted_kij_study.md)).
   Mixtures with CO2 are refused below 216.6 K, where solid CO2 can form.

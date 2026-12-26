@@ -11,12 +11,12 @@ contain one of the three gases, 14 papers.**
 
 ## Result on the states both choices solve
 
-798 states. Error of the bubble pressure, percent.
+800 states. Error of the bubble pressure, percent.
 
 | kij | average size | median size | worst | states solved |
 |---|---|---|---|---|
-| 0 (engine default) | 14.61 | 11.39 | -69.2 | 801 of 801 |
-| PPR78 (predicted) | 3.61 | 1.98 | +74.7 | 798 of 801 |
+| 0 (engine default) | 14.58 | 11.36 | -69.2 | 801 of 801 |
+| PPR78 (predicted) | 3.60 | 1.97 | +74.7 | 800 of 801 |
 
 ## By pair, PPR78
 
@@ -27,7 +27,7 @@ uncertainty of the measured pressure, where the record gives one.
 |---|---|---|---|---|---|---|---|
 | CO2 + N2 | 223–303 | 1.8 | 4.43 | 3.29 | -19.3 | 104 of 104 | 3.8 |
 | CO2 + H2S | 258–313 | 2.3 | 1.41 | 1.10 | -3.2 | 23 of 23 | 17.8 |
-| CO2 + methane | 233–303 | 1.5 | 0.80 | 0.37 | +5.1 | 54 of 56 | 4.7 |
+| CO2 + methane | 233–303 | 1.5 | 0.78 | 0.37 | +5.1 | 56 of 56 | 4.7 |
 | CO2 + propane | 253–330 | 2.4 | 1.26 | 0.88 | -6.9 | 157 of 157 | 21.9 |
 | CO2 + isobutane | 300–330 | 2.2 | 5.64 | 5.30 | -12.4 | 28 of 28 | 20.4 |
 | N2 + methane | 100–180 | 3.7 | 2.96 | 2.54 | +14.2 | 105 of 105 | 7.1 |
@@ -40,7 +40,7 @@ uncertainty of the measured pressure, where the record gives one.
 ## What is not covered
 
 - No bubble pressures were found for 7 pairs: CO2 + ethane, CO2 + n-butane, N2 + H2S, N2 + propane, N2 + isobutane, N2 + n-butane, H2S + isobutane. PPR78 predicts a kij for them; its accuracy there is not checked here, but in the later [fitted kij study](fitted_kij_study.md).
-- Every solver outcome with PPR78: converged 798, inconclusive 1, not_found 2. States that are not solved are counted, never scored as zero error.
+- Every solver outcome with PPR78: converged 800, inconclusive 1. States that are not solved are counted, never scored as zero error.
 - The worst state, `coquelet2014_004` (methane + H2S at 186 K, +75 %), is
   not a failed solve: the new phase the engine finds there is dense
   (compressibility about 0.20), a second liquid. Below about 200 K the

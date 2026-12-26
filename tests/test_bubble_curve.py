@@ -56,6 +56,20 @@ NEAR_CRITICAL: tuple[State, ...] = (
 )
 #: A measured state that lies beyond the critical composition of the model.
 BEYOND: State = (("hydrogen_sulfide", "n_butane"), (0.802, 0.198), 376.45, (0.071,))
+#: A measured state 0.013 mol % before the critical composition of the model.
+ALMOST_CRITICAL: State = (
+    ("carbon_dioxide", "methane"),
+    (0.974, 0.026),
+    302.15,
+    (0.11189,),
+)
+#: Beyond the critical composition, on a curve where rounding used to matter.
+JUST_BEYOND: State = (
+    ("hydrogen_sulfide", "isobutane"),
+    (0.8786, 0.1214),
+    371.15,
+    (0.048,),
+)
 #: Ordinary states, far from critical, that the pressure search solves.
 ORDINARY: tuple[State, ...] = (
     (("propane", "n_butane"), (0.4, 0.6), 300.0, (0.0,)),
@@ -160,7 +174,7 @@ def _tangent_plane_distance(
     )
 
 
-@pytest.mark.parametrize("state", NEAR_CRITICAL, ids=_names)
+@pytest.mark.parametrize("state", (*NEAR_CRITICAL, ALMOST_CRITICAL), ids=_names)
 def test_a_state_the_search_leaves_open_gets_a_true_bubble_point(state: State) -> None:
     search = _bubble(state, follow_bubble_curve=False)
     assert search.status is not SaturationStatus.CONVERGED
@@ -191,6 +205,29 @@ def test_the_curve_gives_the_answer_of_the_search(state: State) -> None:
     for point in found:
         assert point.pressure_pa == pytest.approx(result.pressure_pa, rel=1e-8)
         assert np.exp(point.log_k_values) == pytest.approx(result.k_values, rel=1e-7)
+
+
+@pytest.mark.parametrize(
+    ("state", "found"),
+    [(NEAR_CRITICAL[1], True), (ALMOST_CRITICAL, True), (JUST_BEYOND, False)],
+)
+def test_the_result_does_not_depend_on_rounding(state: State, found: bool) -> None:
+    """Computers round differently; so do nine temperatures 1e-13 K apart."""
+
+    ids, fractions, temperature, kij = state
+    pressures = []
+    for last_digits in range(-4, 5):
+        shifted = temperature + last_digits * float(np.spacing(temperature))
+        curves = [
+            curve
+            for curve in _curves((ids, fractions, shifted, kij))
+            if curve.end is not BubbleCurveEnd.SUPERCRITICAL_START
+        ]
+        assert all(curve.end is BubbleCurveEnd.CRITICAL_POINT for curve in curves)
+        pressures += [at.pressure_pa for curve in curves for at in curve.feed_states]
+    assert len(pressures) == (9 if found else 0)
+    if found:
+        assert max(pressures) == pytest.approx(min(pressures), rel=1e-8)
 
 
 def test_two_starts_meet_in_the_same_bubble_point() -> None:

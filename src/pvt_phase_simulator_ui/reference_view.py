@@ -82,7 +82,7 @@ ACCURACY: Final[dict[str, Accuracy]] = {
         "CO2, N2 or H2S with one other component: bubble",
         4.4,
         2.9,
-        19,
+        18,
         26,
         1521,
     ),

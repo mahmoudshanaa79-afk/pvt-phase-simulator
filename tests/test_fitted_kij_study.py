@@ -147,16 +147,16 @@ UNSOLVED = {
     for choice in ("unseen_paper", "engine")
     if row[f"{choice}_status"] != "converged"
 }
-#: 0.013 mol % before the model's critical point, and a state with several roots.
-OTHER_REASONS = {"ahmad2014_021", "lobo2006_005"}
+#: The one state that has several roots instead.
+SEVERAL_ROOTS = "lobo2006_005"
 
 
-def test_nearly_all_unsolved_states_are_beyond_the_critical_point() -> None:
+def test_all_unsolved_states_but_one_are_beyond_the_critical_point() -> None:
     """The counts that the README, the changelog and the app rest on."""
 
-    for choice, unsolved in (("unseen_paper", 19), ("engine", 17)):
+    for choice, unsolved in (("unseen_paper", 18), ("engine", 16)):
         names = {p["point_id"] for p, _, c in UNSOLVED.values() if c == choice}
-        assert len(names) == unsolved and names > OTHER_REASONS
+        assert len(names) == unsolved and SEVERAL_ROOTS in names
 
 
 @pytest.mark.parametrize("name", UNSOLVED)
@@ -179,10 +179,9 @@ def test_an_unsolved_state_carries_its_reason(name: str) -> None:
     )
     assert result.status.value == row[f"{choice}_status"]
     codes = {item.code for item in result.diagnostics}
-    beyond = "SATURATION_BEYOND_CRITICAL_POINT" in codes
-    assert beyond is (point["point_id"] not in OTHER_REASONS)
-    if point["point_id"] == "lobo2006_005":
-        assert "MULTIPLE_SATURATION_ROOTS" in codes
+    several = point["point_id"] == SEVERAL_ROOTS
+    assert ("MULTIPLE_SATURATION_ROOTS" in codes) is several
+    assert ("SATURATION_BEYOND_CRITICAL_POINT" in codes) is not several
 
 
 def test_the_report_is_rendered_from_the_committed_files() -> None:

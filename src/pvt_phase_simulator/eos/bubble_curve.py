@@ -27,7 +27,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
-from math import exp, log, sqrt
+from math import exp, inf, log, sqrt
 from typing import Any, Final
 
 import numpy as np
@@ -45,6 +45,9 @@ _PRESSURE_SCALE: Final = 1.0e6
 #: Imaginary part of the complex-step derivative; exact to rounding.
 _COMPLEX_STEP: Final = 1.0e-30
 _CORRECTOR_TOLERANCE: Final = 1.0e-10
+#: Close to a critical point rounding alone moves the solution by more than that.
+#: A correction below this size that no longer shrinks has reached that limit.
+_ROUNDING_CORRECTION: Final = 1.0e-7
 _CORRECTOR_ITERATIONS: Final = 12
 _INITIAL_STEP: Final = 1.0e-4
 _MINIMUM_STEP: Final = 1.0e-9
@@ -237,6 +240,7 @@ class _Tracer:
         """Newton's method on the curve and the plane ``normal . u = target``."""
 
         unknowns = guess
+        previous = inf
         for _ in range(_CORRECTOR_ITERATIONS):
             values, jacobian = self.linearize(unknowns)
             matrix = np.vstack((jacobian, normal))
@@ -249,8 +253,9 @@ class _Tracer:
                 return None
             size = float(np.abs(step).max())
             unknowns = unknowns + step * min(1.0, 0.5 / size if size else 1.0)
-            if size < _CORRECTOR_TOLERANCE:
+            if size < _CORRECTOR_TOLERANCE or previous <= size < _ROUNDING_CORRECTION:
                 return unknowns
+            previous = size
         return None
 
     def tangent(self, unknowns: Array, previous: Array) -> Array:

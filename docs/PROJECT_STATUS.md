@@ -94,7 +94,7 @@ recomputed from the engine by the tests.
 | Item | Where | Effect |
 |---|---|---|
 | P10 (b): turn off the app envelope's global fallback | `docs/ENGINE_CHANGE_PROPOSALS.md`, `docs/investigations/p10_survey.md` | Survey of 16 cases (15 Nov): identical envelope points and termination reasons on all 32 branches; the fallback never rescued a step; 20.7 % less envelope time. Recommended: approve as a one-line app setting change. |
-| P15: follow the bubble-point curve when the search fails | `docs/ENGINE_CHANGE_PROPOSALS.md`, draft PR of branch `near-critical-bubble-points` | Built as a draft with the owner's yes (26 Dec 2026); the merge is not approved. Measured gas states without a bubble point: 160 -> 17 of 1521 and 16 -> 0 of 234. Every earlier answer is unchanged. |
+| P15: follow the bubble-point curve when the search fails | `docs/ENGINE_CHANGE_PROPOSALS.md`, draft PR of branch `near-critical-bubble-points` | Built as a draft with the owner's yes (26 Dec 2026); the merge is not approved. Measured gas states without a bubble point: 160 -> 16 of 1521 and 16 -> 0 of 234. Every earlier answer is unchanged. |
 | P14: check component names once per evaluation | `docs/ENGINE_CHANGE_PROPOSALS.md` | Gas cases 3 to 5 times faster in a prototype, with identical results. |
 | Release v1.9.0 | Release PR 72, `docs/release_notes/v1.9.0.md` | Everything merged since v1.8.0: five more components, the Reservoir Oil and Second Model pages, P12 (b), P13 and the envelope work |
 | Faculty review | review brief (private artifact) | Six scientific questions for a reviewer |
@@ -133,9 +133,13 @@ work and added in that task's PR. Sessions read only the latest few entries.
   - When the bubble-pressure search fails, the engine now follows the bubble-point
     curve from the pure components to the mixture (`eos/bubble_curve.py`). Its answer
     must still pass the Newton solve, every existing final gate and a stability check.
-  - Measured gas states without an answer, shipped kij: 160 -> 17 of 1521 and 16 -> 0
-    of 234. Of the 17, 15 lie beyond the model's own critical point, and the result
-    says so; one lies almost exactly at it, and one has several roots.
+  - Measured gas states without an answer, shipped kij: 160 -> 16 of 1521 and 16 -> 0
+    of 234. Of the 16, 15 lie beyond the model's own critical point, and the result
+    says so; the other has several roots.
+  - The first CI run failed on one state that this Windows computer had solved: close
+    to a critical point the curve's stopping rule sat below the rounding error. It now
+    stops when a tiny correction no longer shrinks. With nine roundings of each of the
+    299 states that the curve decides, none changes its outcome (six did before).
   - `ahmad2014`: CO2 and methane were exchanged in 11 rows of the published record.
     Corrected and recorded; no kij changed.
   - On papers left out of the fit, average bubble-pressure error 5.13 -> 4.45 % (two

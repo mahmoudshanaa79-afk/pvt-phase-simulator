@@ -6,14 +6,14 @@ models solve.
 
 | Set | states | both solve | Peng-Robinson | GERG-2008 | GERG-2008 closer | not solved: Peng-Robinson | not solved: GERG-2008 |
 |---|---|---|---|---|---|---|---|
-| CO2, N2 and H2S pairs, bubble | 1521 | 1479 | 4.38 (2.39) | 2.88 (1.69) | 916 | 19 | 26 |
+| CO2, N2 and H2S pairs, bubble | 1521 | 1480 | 4.38 (2.39) | 2.88 (1.69) | 916 | 18 | 26 |
 | three-component gas mixtures, bubble | 234 | 232 | 3.73 (2.22) | 4.67 (2.54) | 124 | 0 | 2 |
 | CO2, N2 and H2S pairs, dew | 1139 | 791 | 7.66 (2.06) | 8.45 (2.79) | 280 | 343 | 61 |
 | three-component gas mixtures, dew | 234 | 130 | 9.45 (1.86) | 9.95 (2.13) | 64 | 104 | 1 |
 | methane + ethane or propane, bubble | 40 | 40 | 1.01 (0.81) | 1.46 (1.23) | 17 | 0 | 0 |
 | methane + isobutane or n-butane, bubble | 36 | 36 | 3.49 (3.59) | 6.08 (5.14) | 13 | 0 | 0 |
 
-GERG-2008 outcomes over all sets: converged 3114, not_certified 87, not_found 3. Answers by search: CoolProp search 4, Started from Peng-Robinson 2694, Started from Wilson's estimate 14, Warmed up from a cold start 402.
+GERG-2008 outcomes over all sets: converged 3114, not_certified 87, not_found 3. Answers by search: CoolProp search 4, Started from Peng-Robinson 2695, Started from Wilson's estimate 14, Warmed up from a cold start 401.
 
 ## Bubble pressures by system
 
@@ -26,7 +26,7 @@ in bold.
 | Carbon dioxide + Ethane + Methane | 84 | 1.40 | **1.35** |
 | Carbon dioxide + Hydrogen sulfide | 23 | **1.41** | 1.51 |
 | Carbon dioxide + Isobutane | 92 | **1.65** | 1.77 |
-| Carbon dioxide + Methane | 51 | **0.85** | 0.93 |
+| Carbon dioxide + Methane | 52 | **0.83** | 0.93 |
 | Carbon dioxide + Nitrogen | 102 | 4.08 | **1.83** |
 | Carbon dioxide + Nitrogen + Propane | 32 | 8.37 | **3.61** |
 | Carbon dioxide + Nitrogen + n-Butane | 116 | **4.13** | 7.37 |

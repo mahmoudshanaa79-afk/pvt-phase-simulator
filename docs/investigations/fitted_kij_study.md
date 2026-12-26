@@ -26,10 +26,10 @@ test.
 
 | States | PPR78, nothing fitted | New rule, this paper left out of the fit | New rule, this temperature left out of the fit | New rule as shipped (fitted to these data) |
 |---|---|---|---|---|
-| all, 1502 | 5.13 (2.83) | 4.45 (2.39) | 4.01 (2.13) | 3.81 (2.06) |
-| 200 K and above, 1322 | 4.71 (2.66) | 3.96 (2.20) | 3.45 (1.92) | 3.23 (1.82) |
+| all, 1503 | 5.12 (2.83) | 4.45 (2.38) | 4.00 (2.13) | 3.81 (2.06) |
+| 200 K and above, 1323 | 4.71 (2.65) | 3.96 (2.20) | 3.45 (1.92) | 3.23 (1.82) |
 | below 200 K, 180 | 8.18 (4.59) | 8.07 (4.53) | 8.07 (4.53) | 8.07 (4.53) |
-| not solved, of 1521 | 14 | 19 | 19 | 17 |
+| not solved, of 1521 | 13 | 18 | 18 | 16 |
 
 The last column has seen the data it is scored on, so it is the flattering
 one. The two before it are the honest estimates.
@@ -53,7 +53,7 @@ Average error, percent, on the states every column solves.
 |---|---|---|---|---|---|---|---|---|
 | CO2 + N2 | 104 of 104 | 3 | 223–303 | PPR78 | 4.43 | 4.20 | 3.76 | 4.43 |
 | CO2 + H2S | 23 of 23 | 1 | 258–313 | +0.097 | 1.41 | one paper | 1.32 | 0.99 |
-| CO2 + methane | 55 of 56 | 3 | 233–303 | PPR78 | 0.80 | 0.80 | 0.80 | 0.80 |
+| CO2 + methane | 56 of 56 | 3 | 233–303 | PPR78 | 0.78 | 0.78 | 0.78 | 0.78 |
 | CO2 + ethane | 37 of 37 | 1 | 230–270 | PPR78 | 0.81 | one paper | 0.81 | 0.81 |
 | CO2 + propane | 157 of 157 | 3 | 253–330 | PPR78 | 1.26 | 1.26 | 1.26 | 1.26 |
 | CO2 + isobutane | 92 of 93 | 2 | 300–394 | +0.122 | 4.61 | 1.65 | 1.81 | 1.59 |
