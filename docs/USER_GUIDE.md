@@ -70,8 +70,8 @@ the answer to the new inputs.
   is not used. Choose a published oil, or *My own analysis* to type a laboratory
   analysis, and press **RUN LAB TESTS**. Lines are calculated and circles are
   measured. *Match the measured bubble point* changes one number until the bubble
-  point is right; without a measured one, expect it 8 to 10 % too low. The page
-  says how close each quantity is to real reports.
+  point is right; without a measured one, expect an error of about 6 %, usually too
+  low. The page says how close each quantity is to real reports.
 - **Second Model.** **COMPARE BOTH MODELS** calculates the bubble and dew
   pressure at your temperature with Peng–Robinson and with GERG-2008, a much
   longer equation made for natural gases, and shows the difference. It can take
