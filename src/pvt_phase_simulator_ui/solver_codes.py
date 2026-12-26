@@ -22,6 +22,8 @@ BOUNDARY: Final = "BOUNDARY_SATURATION_ROOT"
 HIDDEN: Final = "HIDDEN_SATURATION_ROOT"
 MULTIPLE: Final = "MULTIPLE_SATURATION_ROOTS"
 UNBRACKETED: Final = "SATURATION_ROOT_UNBRACKETED"
+FOLLOWED: Final = "SATURATION_BUBBLE_CURVE_FOLLOWED"
+BEYOND_CRITICAL: Final = "SATURATION_BEYOND_CRITICAL_POINT"
 
 #: One explanation per code (or code pair). The order is the display order.
 EXPLANATIONS: Final[tuple[tuple[tuple[str, ...], str], ...]] = (
@@ -45,6 +47,17 @@ EXPLANATIONS: Final[tuple[tuple[tuple[str, ...], str], ...]] = (
         (UNBRACKETED,),
         "A root was found next to a failed grid point, but it could not be "
         "bracketed between two converged evaluations, so no number is reported.",
+    ),
+    (
+        (FOLLOWED,),
+        "The usual pressure search did not settle on a bubble point, so the "
+        "bubble-point curve was followed from the pure components. The pressure "
+        "passed every convergence check and a stability check.",
+    ),
+    (
+        (BEYOND_CRITICAL,),
+        "Outside the range of the model: its bubble-point curve ends at a critical "
+        "point before it reaches this composition, so no pressure is reported.",
     ),
 )
 
@@ -177,6 +190,8 @@ CODE_GLOSSARY: Final[dict[str, str]] = {
     ),
     "MULTIPLE_SATURATION_ROOTS": EXPLANATIONS[2][1],
     "SATURATION_ROOT_UNBRACKETED": EXPLANATIONS[3][1],
+    "SATURATION_BUBBLE_CURVE_FOLLOWED": EXPLANATIONS[4][1],
+    "SATURATION_BEYOND_CRITICAL_POINT": EXPLANATIONS[5][1],
     "SATURATION_BRACKET_NOT_FOUND": (
         "No pressure interval that safely contains a saturation pressure was "
         "found in the search range, so no pressure is reported."

@@ -74,6 +74,6 @@ def test_the_summary_sentence_is_true() -> None:
     assert "clearly so for methane + n-butane" in reference_view.ACCURACY_SUMMARY
     for name, s in study.summaries(ROWS).items():
         assert (s.gerg[0] < s.peng_robinson[0]) is (name == "two"), name
-        assert s.unsolved[1] <= s.unsolved[0]
+        assert (s.unsolved[1] < s.unsolved[0]) is name.endswith("dew"), name
     butane = study.by_system(ROWS)["Methane + n-Butane"]
     assert butane.gerg[0] > 2.0 * butane.peng_robinson[0]

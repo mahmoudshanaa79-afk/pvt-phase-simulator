@@ -131,7 +131,8 @@ def test_the_accuracy_note_matches_the_study() -> None:
     triple = shared(three, three_rows, study.THREE_CHOICES)
     assert f"on {len(three)} three-component states it is {fmean(triple):.1f} %" in note
     unsolved = sum(not row["unseen_paper_kpa"] for row in rows)
-    assert 0.095 < unsolved / len(rows) < 0.115 and "one measured state in ten" in note
+    # tests/test_fitted_kij_study.py solves each of them again, and reads the reason.
+    assert f"{unsolved} of the {len(rows)} states have no converged" in note
     cold = {
         p["point_id"]
         for p in points

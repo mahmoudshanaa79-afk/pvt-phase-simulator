@@ -20,10 +20,11 @@ state, 300 K and 5 MPa: inside the envelope, so gas and liquid coexist.*
 - A separate page for a real reservoir oil with C7+: bubble point, density and
   three standard laboratory tests, compared with sixteen published oils.
 - Compared with 1521 measured bubble pressures of gas mixtures from 28 published
-  papers: 4.6 % average error, with each paper left out of the fit when it is
+  papers: 4.5 % average error, with each paper left out of the fit when it is
   tested.
-- About one measured state in ten has no converged answer. The app then shows the
-  solver's own reason instead of a guess.
+- 18 of those 1521 states have no converged answer, nearly all because the model's
+  own critical point comes first. The app then shows the solver's own reason instead
+  of a guess.
 
 ![The Overview page of the app after a flash calculation](docs/images/overview.png)
 
@@ -174,10 +175,10 @@ and none of the sixteen is a heavy oil.
   pairs use a kij fitted to published measurements, because it was better on data
   left out of the fit; the others use the predicted PPR78 kij, which changes with
   temperature. On 1521 measured two-component bubble pressures, each tested with
-  its own paper left out of the fit, the error is 4.6 % on average (median
-  2.5 %), against 5.4 % for PPR78 alone; on 234 three-component states it is
-  3.6 %, against 6.4 %. About one state in ten, mostly near the critical point,
-  has no converged answer
+  its own paper left out of the fit, the error is 4.5 % on average (median
+  2.4 %), against 5.1 % for PPR78 alone; on 234 three-component states it is
+  4.0 %, against 6.2 %. 18 of the 1521 have no converged answer, nearly all
+  because the model's own critical point comes first
   ([`docs/investigations/fitted_kij_study.md`](docs/investigations/fitted_kij_study.md)).
   Mixtures with CO2 are refused below 216.6 K, where solid CO2 can form.
 - **Near a critical point**, the stability test can wrongly call a state

@@ -20,11 +20,12 @@ from pvt_phase_simulator.eos.phase_envelope import (
 from pvt_phase_simulator_ui import views
 from pvt_phase_simulator_ui.adapters import ScientificInputs
 from pvt_phase_simulator_ui.solver_codes import (
+    BEYOND_CRITICAL,
     BOUNDARY,
     EXPLANATIONS,
+    FOLLOWED,
     HIDDEN,
     MULTIPLE,
-    UNBRACKETED,
 )
 from tests._robustness import (
     app_errors,
@@ -44,13 +45,8 @@ TEXT = {group: text for group, text in EXPLANATIONS}
 #: (composition, temperature K, direction, code group, expected status).
 SOLVER_STATES = {
     "boundary": ((50.0, 50.0, 0.0), 250.0, "bubble", (BOUNDARY,), "Converged"),
-    "unbracketed": (
-        (50.0, 50.0, 0.0),
-        260.0,
-        "bubble",
-        (UNBRACKETED,),
-        "Inconclusive",
-    ),
+    "followed": ((50.0, 50.0, 0.0), 260.0, "bubble", (FOLLOWED,), "Converged"),
+    "beyond": ((50.0, 50.0, 0.0), 270.0, "bubble", (BEYOND_CRITICAL,), "Not found"),
     "hidden": ((71.23, 28.77, 0.0), 243.6, "dew", (HIDDEN, MULTIPLE), "Inconclusive"),
 }
 
@@ -90,8 +86,8 @@ def test_solver_outcomes_reach_every_page_in_plain_language(
     assert row["Units / meaning"].startswith(status)
     for code in group:
         assert code in row["Units / meaning"]
-    if status == "Inconclusive":
-        assert row["Value"] == "No pressure reported (Inconclusive)"
+    if status != "Converged":
+        assert row["Value"] == f"No pressure reported ({status})"
 
     go(app, "diagnostics.py")
     assert_clean(app, app_errors, f"{name}: diagnostics")

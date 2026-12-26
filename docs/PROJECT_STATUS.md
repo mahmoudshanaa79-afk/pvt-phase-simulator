@@ -86,6 +86,7 @@ recomputed from the engine by the tests.
 | P12: near-critical false "stable" verdicts | Owner decision of 15 Nov 2026: (b) implemented, (a) not approved. A stable verdict that rests only on trivial trials now carries `STABILITY_TRIVIAL_TRIALS_ONLY` in a new field; the verdict and every pre-existing result field are byte-identical. The Overview shows a short note. |
 | P9: skip repeated validation of the same inputs | Owner-approved (8 Nov 2026) on the condition that every result stays byte-identical; see PR #43 and `tools/engine_fingerprint.py`. |
 | P13: restart a failed flash from the stability result | Done, owner-approved (22 Dec 2026), PR 88. 126 of the 147 flashes that failed for want of a two-phase root in 4000 random states now give a split; results that converged before are byte-identical. |
+| P15: follow the bubble-point curve when the search fails | Done, owner-approved (26 Dec 2026), PR 93. Measured gas states without a bubble point: 160 -> 16 of 1521 and 16 -> 0 of 234. Every earlier answer is unchanged. |
 | Parallel CI | Accepted default: the full suite runs with pytest-xdist (`-n auto --dist loadfile`); every test still runs once. |
 | Supported input range | Accepted default: 50–1000 K and 1 Pa–1 GPa, checked by the form, sweeps and case files (`adapters.py`). |
 
@@ -128,7 +129,25 @@ recomputed from the engine by the tests.
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
 
-- **2026-12-26, desktop (thirteen more oils; draft, waits for the owner's yes):**
+- **2026-12-26, desktop (P15, near-critical bubble points; PR 93, merge approved by the owner):**
+  - When the bubble-pressure search fails, the engine now follows the bubble-point
+    curve from the pure components to the mixture (`eos/bubble_curve.py`). Its answer
+    must still pass the Newton solve, every existing final gate and a stability check.
+  - Measured gas states without an answer, shipped kij: 160 -> 16 of 1521 and 16 -> 0
+    of 234. Of the 16, 15 lie beyond the model's own critical point, and the result
+    says so; the other has several roots.
+  - The first CI run failed on one state that this Windows computer had solved: close
+    to a critical point the curve's stopping rule sat below the rounding error. It now
+    stops when a tiny correction no longer shrinks. With nine roundings of each of the
+    299 states that the curve decides, none changes its outcome (six did before).
+  - `ahmad2014`: CO2 and methane were exchanged in 11 rows of the published record.
+    Corrected and recorded; no kij changed.
+  - On papers left out of the fit, average bubble-pressure error 5.12 -> 4.45 % (two
+    components) and 6.20 -> 4.00 % (three components, never fitted). The last number
+    was 3.61 %: it rises because the 16 hardest states are now counted.
+  - Engine fingerprint: 34 of 801 cases differ, and all 34 were failures before.
+
+- **2026-12-26, desktop (thirteen more oils; PR 92, merged with the owner's yes):**
   - Jaubert et al. (2002), read through the AUB Libraries: 13 oils, 19 bubble points,
     12 expansions and 6 differential tests, calculated with the method as it was.
     `tools/run_thirteen_oils_study.py` writes every value.
@@ -138,7 +157,7 @@ work and added in that task's PR. Sessions read only the latest few entries.
   - Three compositions are misprinted in the paper (two add up to 70 and 90 %, one
     has methane and ethane exchanged). The paper's own separator tables prove the
     right values; the data file keeps the printed ones beside them.
-  - No calculation changed. Next: the owner reads the draft.
+  - No calculation changed.
 
 - **2026-12-24, desktop (release v1.9.0 brought up to date; PR 72):**
   - PRs 89 and 90 were merged with the owner's yes; `master` CI passed at `40c3832`.
