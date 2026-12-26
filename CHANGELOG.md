@@ -26,6 +26,9 @@ Engine changes are made only with the owner's approval and are named below.
   average error of 6.0 %, usually too low. They also show that the number matched to
   one oil's bubble point does not carry over to other oils
   ([results](docs/investigations/thirteen_oils_study.md)). No calculation changed.
+- App: result cards no longer cut off digits and units in a small window. The Overview
+  and the report no longer say that C7+ and laboratory tests are missing, and the
+  Validation page says that kij = 0 holds for its own predictions.
 
 ## 1.9.0 (December 2026)
 

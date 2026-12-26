@@ -561,6 +561,8 @@ class Walk:
         self.click("RUN FLASH")
         message = self.page.get_by_text("Submission unavailable", exact=False).first
         expect(message).to_contain_text("Enter a positive mol % for at least one")
+        # The page is still refreshing: a list opened now would close again.
+        self.wait_idle()
         example = self.page.get_by_role("combobox", name="Example case")
         example.click()
         self.page.get_by_text(
