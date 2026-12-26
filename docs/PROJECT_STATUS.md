@@ -119,14 +119,26 @@ recomputed from the engine by the tests.
 2. **Owner:** approve or decline v1.9.0 (PR 72).
 3. **Owner:** refuse H2S mixtures below the freezing point of H2S, as the app
    already does for CO2, or not.
-4. **Owner:** review the Reservoir Oil page. More reports would make its
-   comparison stronger: three oils are few.
+4. **Owner:** review the Reservoir Oil page. It is now compared with sixteen oils;
+   none of them is a heavy oil.
 5. **Owner:** ask a faculty member to review the evidence.
 
 ## Session log
 
 Newest first. One short entry per task, written by whichever account did the
 work and added in that task's PR. Sessions read only the latest few entries.
+
+- **2026-12-26, desktop (thirteen more oils; draft, waits for the owner's yes):**
+  - Jaubert et al. (2002), read through the AUB Libraries: 13 oils, 19 bubble points,
+    12 expansions and 6 differential tests, calculated with the method as it was.
+    `tools/run_thirteen_oils_study.py` writes every value.
+  - Untuned bubble point: 6.0 % average error, 5.7 % too low on average, 13.5 % at
+    worst. With the average kij of the three earlier reports: 5.0 %, so the earlier
+    "within 2 %" does not carry over to new oils. The guide now says so.
+  - Three compositions are misprinted in the paper (two add up to 70 and 90 %, one
+    has methane and ethane exchanged). The paper's own separator tables prove the
+    right values; the data file keeps the printed ones beside them.
+  - No calculation changed. Next: the owner reads the draft.
 
 - **2026-12-24, desktop (release v1.9.0 brought up to date; PR 72):**
   - PRs 89 and 90 were merged with the owner's yes; `master` CI passed at `40c3832`.

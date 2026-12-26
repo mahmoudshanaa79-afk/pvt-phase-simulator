@@ -45,6 +45,7 @@ run it.
 - [Restarting a failed flash (P13)](investigations/flash_restart_study.md)
 - [Peng–Robinson and GERG-2008 against the same data](investigations/reference_model_study.md)
 - [Reservoir oil against three laboratory reports](investigations/reservoir_oil_study.md)
+- [Reservoir oil: thirteen published oils it had not seen](investigations/thirteen_oils_study.md)
 - [Usability review](investigations/usability_review.md)
 - [Health check, November 2026](investigations/health_check_2026_11.md)
 - The CSV and JSON files next to them are the data each study reads.

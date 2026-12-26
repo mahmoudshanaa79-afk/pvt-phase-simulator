@@ -25,17 +25,41 @@ Each cell is the average error size, from the best oil to the worst.
 number so that the bubble point equals the measured one; the rest is still a
 prediction. All results: [the comparison](investigations/reservoir_oil_study.md).
 
+### A test on thirteen oils it had not seen
+
+After the method was finished, thirteen more oils were typed from Jaubert, Avaullee
+and Souvay (2002) and calculated without changing anything
+([all results](investigations/thirteen_oils_study.md)):
+
+| Quantity | Thirteen new oils |
+|---|---|
+| Bubble point, no tuning | 6.0 % average error, 5.7 % too low on average, 13.5 % at worst |
+| Bubble point, average kij of the three reports above | 5.0 % average error, 11.7 % at worst |
+| Volume below the bubble point, matched | 0.0 to 1.3 % |
+| Oil density, matched | 1.0 to 2.9 % |
+| Rs, differential test, matched | 5.3 to 27.7 % |
+
+Three compositions have printing errors in the paper. They are corrected openly:
+the data file keeps the printed value, the value used, and the reason.
+
 ## What is weak, and why
 
-- **The untuned bubble point is too low on all three oils.** The one number that
-  fixes it, the kij of methane with the heavy groups, comes out similar for all
-  three. With the average of the other two oils, each oil's bubble point is within
-  2 % of the measured one. Three oils are too few to call that value general, so
-  the app does not use it by itself.
-- **Rs in the differential test is too high.** Part of this is how the last step,
-  from the lowest pressure to atmospheric, is made. In one step (the textbook
-  definition, used here) more gas forms than when it is bled off slowly. The
-  reports do not say which was done.
+- **The untuned bubble point is usually too low**, on 14 of the 16 oils. One number
+  fixes it, the kij of methane with the heavy groups, but its value does not carry
+  over to other oils. It looked as if it did: among the three reports, with the
+  average of the other two oils, each oil's bubble point is within 2 % of the
+  measured one. The thirteen new oils need values from -0.005 to 0.065, and with the
+  average of the first three their error only falls from 6.0 to 5.0 %. So the app
+  uses no general value, and a measured bubble point is needed for a good answer.
+- **One kij does not follow the temperature.** Two of the new oils were measured at
+  four temperatures. Matched at reservoir temperature, their bubble points near
+  300 K come out 8 and 12 % too low.
+- **Rs in the differential test is unreliable.** It is too high in both reports
+  above. In the new oils the gas dissolved at the bubble point is between 8.9 % too
+  low and 19.6 % too high. Part of this is how the last step, from the lowest
+  pressure to atmospheric, is made. In one step (the textbook definition, used here)
+  more gas forms than when it is bled off slowly. The reports do not say which was
+  done, and neither choice suits all the oils.
 - **The Core Laboratories report disagrees with itself.** Its differential test
   leaves an oil that is denser than the separator's tank oil, but whose molar mass,
   worked out from the report's own numbers, is smaller. Both cannot be right. The
@@ -97,7 +121,8 @@ its reason. A gas condensate (dew point instead of bubble point) is refused.
 ## Limits
 
 - Black oils only. No gas condensate tests, water, wax, asphaltenes or viscosity.
-- Three oils. None of them is a heavy oil, and none has much CO2 or H2S.
+- Sixteen oils. None of them is a heavy oil, and none has much CO2 (at most 3.6 %)
+  or H2S (at most 2.3 %).
 - Two liquid phases are not looked for.
 - For learning and comparison, not for field decisions.
 
@@ -110,8 +135,13 @@ typed from:
   Table 11-1 (a Core Laboratories report);
 - Pedersen, Christensen and Shaikh (2024), Tables 3.5, 3.6, 3.13, 3.22 and 3.23.
 
-To repeat the comparison:
+The thirteen oils are in `docs/investigations/jaubert2002_oils.json`, typed from
+J.-N. Jaubert, L. Avaullee and J.-F. Souvay, *J. Pet. Sci. Eng.* 34 (2002) 65–107,
+doi:10.1016/S0920-4105(02)00153-5, read through the AUB Libraries.
+
+To repeat the comparisons:
 
 ```bash
 uv run python -m tools.run_reservoir_oil_study
+uv run python -m tools.run_thirteen_oils_study
 ```
