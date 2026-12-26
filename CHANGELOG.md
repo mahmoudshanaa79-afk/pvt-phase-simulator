@@ -30,7 +30,7 @@ Engine changes are made only with the owner's approval and are named below.
   and the report no longer say that C7+ and laboratory tests are missing, and the
   Validation page says that kij = 0 holds for its own predictions.
 
-## 1.9.0 (December 2026)
+## 1.9.0 (25 December 2026)
 
 Full notes: [`docs/release_notes/v1.9.0.md`](docs/release_notes/v1.9.0.md).
 
